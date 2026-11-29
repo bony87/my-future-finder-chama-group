@@ -3740,7 +3740,7 @@ function closeSystemUpdatePopup(){
     <h4 style="margin:14px 0 8px;color:#5b21b6;">Welfare applications by member</h4><div id="ffAdminWelfareSummaryTable" style="overflow-x:auto;"></div>
   </div>
   <div id="ffAdminLoanPenaltyReport" hidden style="margin-top:14px;padding:16px;background:#fff;border:1px solid #fecaca;border-radius:12px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="margin:0;color:#991b1b;">⚠️ Loan Penalties — All Members</h3><button type="button" onclick="ffRenderAdminLoanPenaltyReport()" style="padding:9px 13px;border:0;border-radius:8px;background:#991b1b;color:#fff;font-weight:700;cursor:pointer;">↻ Refresh loan penalties</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h3 style="margin:0;color:#991b1b;">⚠️ Loan Penalties — All Members</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" onclick="ffDownloadAllLoanPenaltyDocuments()" style="padding:9px 13px;border:0;border-radius:8px;background:#166534;color:#fff;font-weight:700;cursor:pointer;">⬇ Download All Penalty Documents (PDF)</button><button type="button" onclick="ffRenderAdminLoanPenaltyReport()" style="padding:9px 13px;border:0;border-radius:8px;background:#991b1b;color:#fff;font-weight:700;cursor:pointer;">↻ Refresh loan penalties</button></div></div>
     <p style="font-size:13px;color:#64748b;">Separate admin report generated from the late-penalty values recorded in each member’s loan records. Penalties are not taken from the Merry-Go-Round register.</p>
     <div id="ffAdminLoanPenaltyTotals" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin:14px 0;"></div>
     <h4 style="margin:14px 0 8px;color:#991b1b;">Loan penalties by member and loan</h4><div id="ffAdminLoanPenaltyTable" style="overflow-x:auto;"></div>
@@ -3794,7 +3794,7 @@ function closeSystemUpdatePopup(){
   <!-- Member Compliance Certificate Register (one row per hard-coded member) -->
   <section id="ffComplianceRegister" style="margin-top:28px;padding:20px;border:1px solid #cbd5e1;border-top:5px solid #0f766e;border-radius:14px;background:#f8fbfd;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-      <div><h3 style="margin:0;color:#12304a;">🏅 Member Compliance Certificate Register</h3><p style="margin:6px 0 0;color:#64748b;font-size:13px;line-height:1.5;">Each member is checked against the published loan records and the official Merry-Go-Round and loan penalty registers. Compliant members can download a named certificate; members who are not compliant see the outstanding reasons.</p></div>
+      <div><h3 style="margin:0;color:#12304a;">🏅 Member Compliance Certificate Register</h3><p style="margin:6px 0 0;color:#64748b;font-size:13px;line-height:1.5;">Each member is checked against the published loan records and the official Merry-Go-Round and loan penalty registers. Every member is assessed against the published records. Both compliant and non-compliant members can download a named PDF; non-compliance certificates list the outstanding reasons.</p></div>
       <button type="button" onclick="ffRenderComplianceRegister()" style="padding:10px 14px;border:0;border-radius:9px;background:#12304a;color:#fff;font-weight:800;cursor:pointer;">↻ Refresh compliance</button>
     </div>
     <div id="ffComplianceTotals" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:15px 0;"></div>
@@ -7858,7 +7858,7 @@ y += 38;
 <h3>Welcome, <span id="memberDisplay"></span>!</h3>
 <div id="ffMemberComplianceShortcut" style="margin:12px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
   <button type="button" aria-controls="ffMemberComplianceCard" aria-expanded="false" onclick="if(typeof window.ffOpenMemberCompliance==='function')window.ffOpenMemberCompliance();else{if(typeof window.ffRefreshMemberComplianceCard==='function')window.ffRefreshMemberComplianceCard();var c=document.getElementById('ffMemberComplianceCard');if(c){c.style.display='block';c.scrollIntoView({behavior:'smooth',block:'center'});}}this.setAttribute('aria-expanded','true');" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(15,118,110,.18);">🏅 Member Financial Compliance Certificate</button>
-  <span style="font-size:12px;color:#64748b;">Check your status and download your certificate when compliant.</span>
+  <span style="font-size:12px;color:#64748b;">Check your status and download the appropriate certificate, including reasons if not compliant.</span>
 </div>
 <div id="ffContractApprovalLoginMessage" role="status" aria-live="polite" style="display:none;position:relative;margin:12px 0 18px;padding:12px 42px 12px 14px;border:1px solid #86efac;border-left:5px solid #16a34a;border-radius:11px;background:linear-gradient(100deg,#f0fdf4,#ffffff);color:#166534;box-shadow:0 3px 12px rgba(22,101,52,.08);font-size:14px;line-height:1.45;"><button type="button" aria-label="Dismiss approval message" onclick="document.getElementById('ffContractApprovalLoginMessage').style.display='none'" style="position:absolute;right:9px;top:8px;border:0;background:transparent;color:#166534;font-size:19px;cursor:pointer;line-height:1;">×</button><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:25px;line-height:1;">🎉</span><div><strong style="display:block;font-size:15px;margin-bottom:2px;">Congratulations! Your contract has been approved.</strong><span id="ffContractApprovalLoginSubtext">Your membership contract is approved and active. Welcome to another successful year with Future Finders!</span></div></div></div>
 
@@ -14618,12 +14618,67 @@ function ffRenderAdminLoanPenaltyReport(){
     ['Penalties paid',money(totalPaid)],
     ['Outstanding loan penalties',money(totalOutstanding)]
   ].map(([label,value])=>`<div style="padding:11px;background:#fff;border:1px solid #fecaca;border-radius:9px;"><div style="font-size:12px;color:#64748b;">${label}</div><strong style="display:block;margin-top:5px;font-size:19px;color:#991b1b;">${value}</strong></div>`).join('');
-  host.innerHTML=entries.length?`<table style="width:100%;border-collapse:collapse;min-width:900px;"><thead><tr style="background:#fee2e2;text-align:left;"><th style="padding:9px;">Member</th><th style="padding:9px;">Loan reference</th><th style="padding:9px;">Loan date</th><th style="padding:9px;">Due date</th><th style="padding:9px;">Loan principal</th><th style="padding:9px;">Penalty charged</th><th style="padding:9px;">Penalty paid</th><th style="padding:9px;">Outstanding penalty</th><th style="padding:9px;">Loan status</th></tr></thead><tbody>${entries.map(r=>`<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${esc(r.member)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.loanNo)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.date)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.due)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.principal)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${money(r.charged)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.paid)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;color:${r.outstanding?'#b91c1c':'#15803d'};">${money(r.outstanding)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.status)}</td></tr>`).join('')}</tbody><tfoot><tr style="background:#fff1f2;font-weight:800;"><td colspan="5" style="padding:10px;text-align:right;">TOTAL</td><td style="padding:10px;">${money(totalCharged)}</td><td style="padding:10px;">${money(totalPaid)}</td><td style="padding:10px;">${money(totalOutstanding)}</td><td></td></tr></tfoot></table>`:'<div style="padding:16px;border:1px dashed #fca5a5;border-radius:10px;background:#fff1f2;color:#7f1d1d;">No approved or disbursed member loans are currently recorded.</div>';
+  host.innerHTML=entries.length?`<table style="width:100%;border-collapse:collapse;min-width:1050px;"><thead><tr style="background:#fee2e2;text-align:left;"><th style="padding:9px;">Member</th><th style="padding:9px;">Loan reference</th><th style="padding:9px;">Loan date</th><th style="padding:9px;">Due date</th><th style="padding:9px;">Loan principal</th><th style="padding:9px;">Penalty charged</th><th style="padding:9px;">Penalty paid</th><th style="padding:9px;">Outstanding penalty</th><th style="padding:9px;">Penalty status</th><th style="padding:9px;">Download</th></tr></thead><tbody>${entries.map((r,i)=>`<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${esc(r.member)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.loanNo)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.date)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.due)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.principal)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${money(r.charged)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.paid)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;color:${r.outstanding?'#b91c1c':'#15803d'};">${money(r.outstanding)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:800;color:${r.charged>0?(r.outstanding>0?'#b91c1c':'#15803d'):'#64748b'};">${r.charged>0?(r.outstanding>0?'OUTSTANDING':'PAID'):'NO PENALTY'}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;"><button type="button" onclick="ffDownloadLoanPenaltyDocument(${i})" style="padding:7px 9px;border:0;border-radius:7px;background:${r.charged>0?(r.outstanding>0?'#b91c1c':'#166534'):'#475569'};color:#fff;font-weight:700;cursor:pointer;">⬇ PDF</button></td></tr>`).join('')}</tbody><tfoot><tr style="background:#fff1f2;font-weight:800;"><td colspan="5" style="padding:10px;text-align:right;">TOTAL</td><td style="padding:10px;">${money(totalCharged)}</td><td style="padding:10px;">${money(totalPaid)}</td><td style="padding:10px;">${money(totalOutstanding)}</td><td colspan="2"></td></tr></tfoot></table>`:'<div style="padding:16px;border:1px dashed #fca5a5;border-radius:10px;background:#fff1f2;color:#7f1d1d;">No approved or disbursed member loans are currently recorded.</div>';
   host.style.setProperty('display','block','important');
   host.style.setProperty('visibility','visible','important');
   host.style.setProperty('width','100%','important');
   host.style.setProperty('overflow-x','auto','important');
 }
+// PDF documents for recorded loan penalties. Paid items are receipts; unpaid items are notices, never proof of payment.
+function ffGetLoanPenaltyDocumentEntries(){
+  const source=(typeof members==='object'&&members)?members:{};const out=[];
+  Object.keys(source).sort((a,b)=>a.localeCompare(b)).forEach(member=>{
+    const loans=Array.isArray(source[member]?.loans)?source[member].loans:[];
+    loans.forEach((loan,index)=>{
+      if(!loan||typeof loan!=='object'||/(reject|declin|cancel|pending|awaiting|under review)/i.test(String(loan.status||'')))return;
+      const principal=Math.max(0,Number(loan.requestedAmount??loan.amount??loan.principal??0)||0);if(!principal)return;
+      const charged=Math.max(0,Number(loan.latePenalty??loan.penalty??0)||0);
+      const expected=Math.max(principal,Number(loan.repaymentAmount??loan.totalRepayment??principal)||principal);
+      const rawPaid=Math.max(0,Number(loan.amountPaid??loan.paid??0)||0);
+      const inferredPaid=Math.min(charged,Math.max(0,rawPaid-expected));
+      const paid=Math.min(charged,Math.max(0,Number(loan.penaltyPaid??loan.latePenaltyPaid??inferredPaid)||0));
+      out.push({member,loanNo:loan.id||('Loan '+(index+1)),date:loan.date||'Not recorded',due:loan.finalRepaymentDate||loan.dueDate||'Not recorded',principal,charged,paid,outstanding:Math.max(0,charged-paid),loanStatus:loan.status||'Not recorded'});
+    });
+  });return out;
+}
+async function ffDownloadLoanPenaltyDocument(index){
+  const rows=ffGetLoanPenaltyDocumentEntries();const r=rows[index];if(!r){alert('Penalty record not found. Please refresh the report.');return;}
+  return ffBuildLoanPenaltyPdf([r],true);
+}
+async function ffDownloadAllLoanPenaltyDocuments(){
+  const rows=ffGetLoanPenaltyDocumentEntries();if(!rows.length){alert('There are no recorded loan penalties to download.');return;}
+  return ffBuildLoanPenaltyPdf(rows,false);
+}
+async function ffBuildLoanPenaltyPdf(rows,single){
+  if(!window.jspdf?.jsPDF){alert('PDF service is not available. Please refresh the page and try again.');return;}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF('p','mm','a4');const W=210,M=13;let y=14;
+  const logoUrl='https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/FUTURE%20FINDERS%20LOGO.jpeg';let logo=null;
+  try{logo=await new Promise((resolve,reject)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);resolve(c.toDataURL('image/png'));};im.onerror=reject;im.src=logoUrl;});}catch(e){console.warn('Penalty PDF logo could not load',e);}
+  const money=n=>'KSh '+(Number(n)||0).toLocaleString('en-KE');
+  const line=(label,value)=>{doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(55);doc.text(label,M,y);doc.setFont('helvetica','normal');doc.text(String(value??'Not recorded'),M+53,y);y+=7;};
+  function header(title,subtitle){if(logo)doc.addImage(logo,'PNG',M,y,22,22);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(15,55,88);doc.text('FUTURE FINDERS CHAMA GROUP',W/2+8,y+7,{align:'center'});doc.setFontSize(11);doc.text(title,W/2+8,y+14,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90);doc.text(subtitle,W/2+8,y+20,{align:'center'});y+=31;doc.setDrawColor(25,80,125);doc.line(M,y,W-M,y);y+=9;}
+  function signatures(){
+    const sigs=[['FAITH KWAMBOKA','CHAIRPERSON'],['BONIFACE CHELLUGET','FOUNDER & CHIEF ADMINISTRATOR'],['SHALIK SHIVERENGE','HEAD OF LOANS & MEMBERSHIP SERVICES']];
+    const gap=3,w=(W-2*M-gap*2)/3;const top=y;
+    sigs.forEach((s,i)=>{const x=M+i*(w+gap);doc.setDrawColor(170);doc.roundedRect(x,top,w,29,2,2);doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(35);doc.text(s[0],x+w/2,top+10,{align:'center',maxWidth:w-3});doc.setDrawColor(130);doc.line(x+4,top+15,x+w-4,top+15);doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.text(s[1],x+w/2,top+22,{align:'center',maxWidth:w-4});});y+=36;
+  }
+  if(single){const r=rows[0];const paid=r.outstanding<=0.009;header(r.charged<=0?'LOAN PENALTY — NO PENALTY RECORDED':(paid?'LOAN PENALTY PAYMENT RECEIPT':'OUTSTANDING LOAN PENALTY NOTICE'),r.charged<=0?'The published loan record shows no penalty charged.':(paid?'Payment is recorded as fully settled.':'This notice is not a payment receipt.'));
+    doc.setFillColor(paid?232:254,paid?248:242,paid?238:242);doc.roundedRect(M,y,W-2*M,13,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(paid?20:150,paid?110:30,paid?55:30);doc.text(r.charged<=0?'STATUS: NO PENALTY RECORDED':(paid?'STATUS: PAID':'STATUS: OUTSTANDING'),W/2,y+8.5,{align:'center'});y+=22;
+    line('Member name',r.member);line('Loan reference',r.loanNo);line('Loan date',r.date);line('Loan due date',r.due);line('Loan principal',money(r.principal));line('Penalty amount charged',money(r.charged));line('Penalty amount paid',money(r.paid));line('Penalty balance outstanding',money(r.outstanding));line('Loan status',r.loanStatus);
+    y+=3;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(85);const note=r.charged<=0?'The published loan record shows KSh 0 penalty charged for this loan. This document confirms that no penalty was recorded in this report as at the generation date.':(paid?'This document confirms that the published loan record shows the penalty as fully paid. Payment date and transaction reference are not displayed unless separately recorded in the website register.':'The published loan record shows an unpaid penalty balance. This is an outstanding notice only and does not confirm or acknowledge payment.');doc.text(doc.splitTextToSize(note,W-2*M),M,y);y+=18;
+  }else{header('ALL MEMBERS — LOAN PENALTY REGISTER','Combined statement of paid and outstanding penalties from published loan records.');
+    const total=rows.reduce((a,r)=>({charged:a.charged+r.charged,paid:a.paid+r.paid,outstanding:a.outstanding+r.outstanding}),{charged:0,paid:0,outstanding:0});
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(40);doc.text('TOTAL CHARGED: '+money(total.charged),M,y);doc.text('PAID: '+money(total.paid),M+65,y);doc.text('OUTSTANDING: '+money(total.outstanding),M+125,y);y+=9;
+    const body=rows.map(r=>[r.member,r.loanNo,money(r.charged),money(r.paid),money(r.outstanding),r.charged<=0?'NO PENALTY':(r.outstanding>0?'OUTSTANDING':'PAID')]);
+    if(typeof doc.autoTable==='function')doc.autoTable({startY:y,head:[['Member','Loan reference','Charged','Paid','Balance','Status']],body,theme:'grid',styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[30,64,95]},margin:{left:M,right:M}});
+    else{body.forEach(row=>{if(y>265){doc.addPage();y=18;}doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text(doc.splitTextToSize(row.join(' | '),W-2*M),M,y);y+=8;});}
+    y=(doc.lastAutoTable?.finalY||y)+12;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(85);doc.text('NO PENALTY means no penalty was recorded for that loan. PAID means the website record shows the penalty as settled. OUTSTANDING means a balance remains. This report is based on published website records and is not an independent M-Pesa or bank reconciliation.',M,y,{maxWidth:W-2*M});y+=15;
+  }
+  if(y>245){doc.addPage();y=20;}doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(45);doc.text('OFFICIAL SYSTEM-GENERATED SIGNATORY ACKNOWLEDGEMENTS',M,y);y+=6;signatures();
+  doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(110);doc.text('Generated: '+new Date().toLocaleString('en-KE',{timeZone:'Africa/Nairobi'}),M,286);doc.text('Future Finders Chama Group | Together We Save. Together We Grow. Together We Succeed.',W/2,291,{align:'center'});
+  const safe=(single?rows[0].member:'All_Members').replace(/[^a-z0-9]+/gi,'_');doc.save('Future_Finders_Loan_Penalty_'+safe+'.pdf');
+}
+
 function getLoggedInMemberMonthlyTableData(year = "2026") {
   if (!loggedInUser) return null;
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -20120,10 +20175,10 @@ function adminLogin() {
                 },
                 shalikManager: {
                   cards: ["dashboard", "members", "loans"],
-                  dashboard: ["All Members’ Loan Summaries", "INTEREST DISTRIBUTION & MMF RETURNS"],
+                  dashboard: ["All Members’ Loan Summaries", "VIEW ALL MEMBERS’ LOAN PENALTIES SUMMARY", "INTEREST DISTRIBUTION & MMF RETURNS"],
                   members: ["Membership Withdrawal & Exit Register", "Member Financial Compliance Certificates"],
                   loans: ["📜 Loan Applications"],
-                  intro: "Shalik Shiverenge — Financial Manager: access includes Loan Applications, All Members’ Loan Summaries, the Membership Withdrawal & Exit Register and download-enabled Member Financial Compliance Certificates."
+                  intro: "Shalik Shiverenge — Head of Loans: access includes Loan Applications, All Members’ Loan Summaries, the full View All Members’ Loan Penalties Summary, the Membership Withdrawal & Exit Register and download-enabled Member Financial Compliance Certificates."
                 },
                 kephaManager: {
                   cards: ["dashboard", "members"],
@@ -20284,13 +20339,20 @@ const HARDCODED_LOAN_APPLICATIONS = [
     firstRepaymentDate: "8 December 2026",
     finalRepaymentDate: "8 December 2026",
     dueDate: "8 December 2026",
-    repaymentSchedule: [
-      { installment: "Full Payment", dueDate: "8 December 2026", amount: 1680, amountPaid: 0, status: "Due" }
+    lastPaymentDate: "27/11/2026",
+    paymentHistory: [
+      { date: "27/11/2026", amount: 1680, note: "Full loan repayment received; loan cleared." }
     ],
-    amountPaid: 0,
-    balance: 1680,
-    outstandingPrincipal: 1500,
-    committeeRemarks: "Approved. Full repayment of KSh 1,680 due on or before 8 December 2026."
+    paymentMethod: "Not specified",
+    repaymentSchedule: [
+      { installment: "Full Payment", dueDate: "8 December 2026", amount: 1680, amountPaid: 1680, status: "PAID IN FULL — 27/11/2026" }
+    ],
+    amountPaid: 1680,
+    balance: 0,
+    latePenalty: 0,
+    outstandingPrincipal: 0,
+    reason: "APPROVED — FULLY REPAID ON 27/11/2026. KSH 1,680 RECEIVED; OUTSTANDING LOAN BALANCE KSH 0.",
+    committeeRemarks: "Approved. Full repayment of KSh 1,680 received and loan cleared on 27 November 2026."
   }
 ];
 
@@ -20392,8 +20454,8 @@ const HARDCODED_LOAN_DECISIONS = {
   },
   "FF-0757905172-261108": {
     "applicationDecision": "APPROVED",
-    "repaymentStatus": "ACTIVE — REPAYMENT ONGOING",
-    "decisionReason": "APPROVED BY THE FUTURE FINDERS LOAN COMMITTEE. FULL REPAYMENT OF KSH 1,680 DUE BY 8 DECEMBER 2026."
+    "repaymentStatus": "FULLY REPAID",
+    "decisionReason": "FULLY REPAID ON 27/11/2026 — KSH 1,680 RECEIVED; BALANCE KSH 0; NO LATE PENALTY."
   }
 };
 
@@ -25311,20 +25373,80 @@ async function downloadIndividualSavingsReportsPDF() {
   window.ffExportDashboardMembers=function(){const list=rows();const data=[['Member','Phone','Savings snapshot (KSh)','Monthly deposit entries','Contract count','Loan count','Member note'],...list.map(x=>[x.name,x.member.phone||'',x.member.savings||0,Array.isArray(x.member.monthly)?x.member.monthly.length:0,Array.isArray(x.member.contracts)?x.member.contracts.length:0,Array.isArray(x.member.loans)?x.member.loans.length:0,x.member.note||''])];download('Future_Finders_Member_Summary.csv',csv(data));};
   window.ffExportDashboardContracts=function(){const data=[['Member','Reference','Contract type','Participation','Fee category','Fee amount (KSh)','Registration fee paid','Signed at','Status','Start date','Expiry date','Admin notes'],...allContracts(rows()).map(c=>[c.member,c.id||'',c.type||'',c.participation||'',c.feeCategory||'',c.contractFee??'',c.registrationFeePaid===true?'Yes':c.registrationFeePaid===false?'No':'Not specified',c.signedAt||'',c.adminStatus||c.status||'',c.startDate||'',c.expiryDate||'',c.adminNotes||''])];download('Future_Finders_Contract_Register.csv',csv(data));};
   function registrationFeeRows(){
-    return allContracts(rows()).map(c=>{
+    return allContracts(rows()).map((c,index)=>{
       const category=String(c.feeCategory||'').toLowerCase();
       let status='unknown';
       if(c.registrationFeePaid===true || /registration fee paid|fee already paid|previously paid|paid in full/.test(category)) status='paid';
       else if(c.registrationFeePaid===false || /outstanding|unpaid|not paid|payable/.test(category)) status='unpaid';
       const amount=Number(c.contractFee||0);
-      return {...c,_feeStatus:status,_feeAmount:Number.isFinite(amount)?amount:0};
+      const declaredText=String(c.feeCategory||'')+' '+String(c.adminNotes||'');
+      const declaredAmount=declaredText.match(/KSh\s*([\d,]+(?:\.\d{1,2})?)/i);
+      const resolvedAmount=Number.isFinite(amount)&&amount>0?amount:(declaredAmount?Number(declaredAmount[1].replace(/,/g,'')):0);
+      return {...c,_feeStatus:status,_feeAmount:Number.isFinite(resolvedAmount)?resolvedAmount:0,_feeRecordIndex:index};
     });
   }
   function feeTable(records,emptyText){
     if(!records.length)return '<p style="padding:14px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">'+esc(emptyText)+'</p>';
-    const body=records.map((c,i)=>'<tr><td>'+ (i+1) +'</td><td>'+esc(c.member)+'</td><td>'+esc(c.id||'—')+'</td><td>'+esc(c.type||'—')+'</td><td>'+esc(c.feeCategory||'—')+'</td><td style="text-align:right;white-space:nowrap;">'+money(c._feeAmount)+'</td><td>'+esc(c.signedAt||'—')+'</td><td>'+esc(c.adminStatus||c.status||'—')+'</td></tr>').join('');
-    return '<table style="width:100%;min-width:1050px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f1f5f9;"><th style="padding:9px;">No.</th><th style="padding:9px;text-align:left;">Member</th><th style="padding:9px;text-align:left;">Contract reference</th><th style="padding:9px;text-align:left;">Contract type</th><th style="padding:9px;text-align:left;">Fee declaration</th><th style="padding:9px;text-align:right;">Fee amount</th><th style="padding:9px;text-align:left;">Signed at</th><th style="padding:9px;text-align:left;">Contract status</th></tr></thead><tbody>'+body+'</tbody></table>';
+    const body=records.map((c,i)=>{
+      const recordIndex=Number(c._feeRecordIndex);
+      const action=c._feeStatus==='paid'
+        ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'paid')" style="padding:8px 10px;border:0;border-radius:7px;background:#166534;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Payment Receipt</button>`
+        : c._feeStatus==='unpaid'
+          ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'unpaid')" style="padding:8px 10px;border:0;border-radius:7px;background:#9a3412;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Outstanding Notice</button>`
+          : `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'unknown')" style="padding:8px 10px;border:1px solid #94a3b8;border-radius:7px;background:#f1f5f9;color:#334155;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Verification Slip</button>`;
+      return '<tr><td>'+ (i+1) +'</td><td>'+esc(c.member)+'</td><td>'+esc(c.id||'—')+'</td><td>'+esc(c.type||'—')+'</td><td>'+esc(c.feeCategory||'—')+'</td><td style="text-align:right;white-space:nowrap;">'+(c._feeAmount>0?money(c._feeAmount):'Not recorded')+'</td><td>'+esc(c.signedAt||'—')+'</td><td>'+esc(c.adminStatus||c.status||'—')+'</td><td>'+action+'</td></tr>';
+    }).join('');
+    return '<table style="width:100%;min-width:1220px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f1f5f9;"><th style="padding:9px;">No.</th><th style="padding:9px;text-align:left;">Member</th><th style="padding:9px;text-align:left;">Contract reference</th><th style="padding:9px;text-align:left;">Contract type</th><th style="padding:9px;text-align:left;">Fee declaration</th><th style="padding:9px;text-align:right;">Fee amount</th><th style="padding:9px;text-align:left;">Signed at</th><th style="padding:9px;text-align:left;">Contract status</th><th style="padding:9px;text-align:left;">Download</th></tr></thead><tbody>'+body+'</tbody></table>';
   }
+  window.ffDownloadRegistrationFeeDocument=async function(recordIndex,mode){
+    const record=registrationFeeRows()[Number(recordIndex)];
+    if(!record){alert('The registration fee record could not be found. Please refresh the report.');return false;}
+    if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF service is unavailable. Please refresh the website and try again.');return false;}
+    const actualMode=String(mode||record._feeStatus);
+    if(actualMode==='paid'&&record._feeStatus!=='paid'){alert('A payment receipt can only be generated for a registration fee recorded as paid.');return false;}
+    if(actualMode==='unpaid'&&record._feeStatus!=='unpaid'){alert('This record is not marked as unpaid / outstanding.');return false;}
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const W=doc.internal.pageSize.getWidth();
+    const safe=String(record.member||'Member').trim().replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'');
+    const issueDate=new Date().toLocaleDateString('en-KE',{day:'2-digit',month:'long',year:'numeric'});
+    const isPaid=actualMode==='paid';
+    const title=isPaid?'REGISTRATION FEE PAYMENT RECEIPT':actualMode==='unpaid'?'REGISTRATION FEE OUTSTANDING NOTICE':'REGISTRATION FEE STATUS VERIFICATION SLIP';
+    const accent=isPaid?[22,101,52]:actualMode==='unpaid'?[154,52,18]:[71,85,105];
+    doc.setDrawColor(18,48,74);doc.setLineWidth(1);doc.rect(9,9,W-18,279);
+    // Load the official group logo into the PDF (with a safe text-only fallback if the image host is unavailable).
+    let headerY=22;
+    try {
+      const logoUrl='https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/FUTURE%20FINDERS%20LOGO.jpeg';
+      const logoData=await new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth||img.width;canvas.height=img.naturalHeight||img.height;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);resolve(canvas.toDataURL('image/jpeg',0.92));}catch(e){reject(e);}};img.onerror=reject;img.src=logoUrl;});
+      doc.addImage(logoData,'JPEG',W/2-12,12,24,18);headerY=36;
+    } catch(logoError) { console.warn('Future Finders receipt logo could not be loaded; using text header.',logoError); }
+    doc.setTextColor(18,48,74);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('FUTURE FINDERS CHAMA GROUP',W/2,headerY,{align:'center'});
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Together We Save. Together We Grow. Together We Succeed.',W/2,headerY+6,{align:'center'});
+    doc.setDrawColor(...accent);doc.setLineWidth(.8);doc.line(20,headerY+12,W-20,headerY+12);
+    doc.setTextColor(...accent);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(title,W/2,headerY+25,{align:'center'});
+    doc.setTextColor(71,85,105);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Document generated: '+issueDate,20,headerY+36);
+    doc.setFont('helvetica','bold');doc.setTextColor(18,48,74);doc.setFontSize(11);doc.text('MEMBER & CONTRACT DETAILS',20,headerY+50);
+    const details=[['Member name',record.member||'Not recorded'],['Contract reference',record.id||'Not recorded'],['Contract type',record.type||'Not recorded'],['Contract signed',record.signedAt||'Not recorded'],['Contract status',record.adminStatus||record.status||'Not recorded'],['Registration fee declaration',record.feeCategory||'Not specified'],['Registration fee amount',record._feeAmount>0?money(record._feeAmount):'Not recorded in contract record']];
+    let y=headerY+60;details.forEach(([label,value])=>{doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(71,85,105);doc.text(label+':',22,y);doc.setFont('helvetica','normal');doc.setTextColor(30,41,59);const lines=doc.splitTextToSize(String(value),W-85);doc.text(lines,78,y);y+=Math.max(8,lines.length*5+2);});
+    y+=8;doc.setDrawColor(...accent);doc.roundedRect(20,y,W-40,actualMode==='unpaid'?39:33,2,2,'S');
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...accent);
+    if(isPaid){doc.text('PAYMENT STATUS: RECORDED AS PAID',W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('The published Contract Submission Register records this member’s registration fee as paid.',W/2,y+20,{align:'center'});doc.text('Payment date and transaction reference were not supplied in the contract record.',W/2,y+26,{align:'center'});}
+    else if(actualMode==='unpaid'){doc.text('PAYMENT STATUS: NOT PAID / OUTSTANDING',W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('The published Contract Submission Register records this registration fee as outstanding.',W/2,y+20,{align:'center'});doc.text('Please settle the fee and retain the official payment confirmation.',W/2,y+27,{align:'center'});doc.text('This notice is not a payment receipt.',W/2,y+34,{align:'center'});}
+    else{doc.text('PAYMENT STATUS: NOT SPECIFIED',W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('The contract record does not clearly state whether the fee was paid.',W/2,y+20,{align:'center'});doc.text('Admin must verify the original payment evidence before issuing a receipt.',W/2,y+26,{align:'center'});}
+    const noteY=y+(actualMode==='unpaid'?51:45);doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text(doc.splitTextToSize('System-generated document based only on the registration fee declaration in the published Future Finders Chama website records. It does not independently verify an M-Pesa, bank or cash transaction. For paid records, this document is a record-based acknowledgement; no missing payment date or transaction code has been invented.',W-40),20,noteY);
+    // Leadership signatories: printed names are system-presented signature blocks, not handwritten signatures.
+    const signY=Math.min(244,Math.max(noteY+20,225));
+    const signatories=[
+      {name:'KEPHA MOMANYI',role:'Head of Registration and Financial Compliance'},
+      {name:'FAITH KWAMBOKA',role:'Chairperson'},
+      {name:'BONIFACE CHELLUGET',role:'Founder & Chief Administrator'}
+    ];
+    const colW=(W-40)/3;
+    signatories.forEach((person,i)=>{const cx=20+colW*i+colW/2;doc.setDrawColor(100,116,139);doc.setLineWidth(.35);doc.line(cx-colW/2+5,signY,cx+colW/2-5,signY);doc.setFont('times','italic');doc.setFontSize(9);doc.setTextColor(18,48,74);doc.text(person.name,cx,signY+7,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(71,85,105);doc.text(doc.splitTextToSize(person.role,colW-8),cx,signY+12,{align:'center'});});
+    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(18,48,74);doc.text('FUTURE FINDERS CHAMA GROUP',W/2,276,{align:'center'});
+    doc.save(safe+'_Registration_Fee_'+(isPaid?'Payment_Receipt':actualMode==='unpaid'?'Outstanding_Notice':'Verification_Slip')+'.pdf');
+    return true;
+  };
   window.ffRenderRegistrationFees=function(){
     const records=registrationFeeRows();
     const paid=records.filter(c=>c._feeStatus==='paid');
@@ -26498,11 +26620,9 @@ document.addEventListener('DOMContentLoaded', function(){
         : '<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:#fee2e2;color:#991b1b;font-weight:900;">✕ NOT COMPLIANT</span><ul style="margin:6px 0 0;padding-left:18px;color:#991b1b;">'+x.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';
       const memberArg=JSON.stringify(x.name).replace(/"/g,'&quot;');
       const permission=ffComplianceDownloadPermission();
-      const action=x.compliant
-        ? (permission.allowed
-          ? '<button type="button" onclick="ffDownloadComplianceCertificate('+memberArg+')" style="padding:8px 11px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Download PDF</button>'
-          : '<button type="button" onclick="ffShowComplianceDownloadRestriction()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#eef2f7;color:#475569;font-weight:800;cursor:pointer;white-space:nowrap;">👁 View only</button>')
-        : '<span style="font-size:12px;color:#991b1b;font-weight:700;">Unavailable until cleared</span>';
+      const action=permission.allowed
+        ? '<button type="button" onclick="ffDownloadComplianceCertificate('+memberArg+')" style="padding:8px 11px;border:0;border-radius:8px;background:'+(x.compliant?'#0f766e':'#b91c1c')+';color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Download '+(x.compliant?'Compliance':'Non-Compliance')+' PDF</button>'
+        : '<button type="button" onclick="ffShowComplianceDownloadRestriction()" style="padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#eef2f7;color:#475569;font-weight:800;cursor:pointer;white-space:nowrap;">👁 View only</button>';
       return '<tr style="border-top:1px solid #e2e8f0;vertical-align:top;">'+
         '<td style="padding:11px;">'+(i+1)+'</td>'+
         '<td style="padding:11px;font-weight:800;color:#12304a;">'+esc(displayMemberName(x.name))+'</td>'+
@@ -26528,8 +26648,8 @@ document.addEventListener('DOMContentLoaded', function(){
     const button=document.getElementById('ffMemberComplianceDownload');
     if(!entry){status.innerHTML='<span style="color:#b91c1c;">Unable to assess compliance: no published member financial record was found. Please contact Admin.</span>';reasons.textContent='';button.style.display='none';return;}
     const result=assess(entry.name,entry.member);
-    if(result.compliant){status.innerHTML='<span style="color:#15803d;">✓ COMPLIANT — You currently have no outstanding loan repayment balance or unpaid penalties in the published Chama records.</span>';reasons.textContent='You may download your Financial Compliance Certificate below.';button.style.display='inline-block';}
-    else{status.innerHTML='<span style="color:#b91c1c;">✕ NOT COMPLIANT — Your certificate is not available yet.</span>';reasons.innerHTML='<strong>Please clear the following:</strong><ul style="margin:6px 0;padding-left:20px;">'+result.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';button.style.display='none';}
+    if(result.compliant){status.innerHTML='<span style="color:#15803d;">✓ COMPLIANT — You currently have no outstanding loan repayment balance or unpaid penalties in the published Chama records.</span>';reasons.textContent='You may download your Financial Compliance Certificate below.';button.textContent='⬇ Download My Compliance Certificate (PDF)';button.style.background='#0f766e';button.style.display='inline-block';}
+    else{status.innerHTML='<span style="color:#b91c1c;">✕ NOT COMPLIANT — You may download your Certificate of Financial Non-Compliance, which lists the outstanding items below.</span>';reasons.innerHTML='<strong>Outstanding reasons to address:</strong><ul style="margin:6px 0;padding-left:20px;">'+result.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>';button.textContent='⬇ Download My Non-Compliance Certificate (PDF)';button.style.background='#b91c1c';button.style.display='inline-block';}
   };
   window.ffOpenMemberCompliance=function(){
     if(typeof window.ffRefreshMemberComplianceCard==='function')window.ffRefreshMemberComplianceCard();
@@ -26548,13 +26668,12 @@ document.addEventListener('DOMContentLoaded', function(){
     const entry=memberRows().find(x=>canonicalRecordName(x.name)===canonicalRecordName(target)||canonicalRecordName(x.recordName)===canonicalRecordName(target));
     if(!entry){alert('No published financial record was found for this member.');return false;}
     const result=assess(entry.name,entry.member);
-    if(!result.compliant){alert('Compliance certificate unavailable for '+entry.name+':\n\n'+result.reasons.map((r,i)=>(i+1)+'. '+r).join('\n'));if(typeof window.ffRenderComplianceRegister==='function')window.ffRenderComplianceRegister();return false;}
     if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF service is unavailable. Please refresh the website and try again.');return false;}
     try{
       const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
       const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
       const now=new Date();const issue=dateText(now);const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
-      const ref='FFC-COMP-'+stamp+'-'+safeFile(entry.name).toUpperCase();
+      const ref=(result.compliant?'FFC-COMP-':'FFC-NONCOMP-')+stamp+'-'+safeFile(entry.name).toUpperCase();
       // Elegant double-line certificate frame.
       doc.setDrawColor(18,48,74);doc.setLineWidth(1.1);doc.rect(7,7,W-14,H-14);
       doc.setDrawColor(15,118,110);doc.setLineWidth(0.35);doc.rect(10,10,W-20,H-20);
@@ -26562,19 +26681,38 @@ document.addEventListener('DOMContentLoaded', function(){
       doc.setTextColor(18,48,74);doc.setFont('helvetica','bold');doc.setFontSize(19);doc.text('FUTURE FINDERS CHAMA GROUP',W/2,25,{align:'center'});
       doc.setFontSize(10);doc.setTextColor(15,118,110);doc.text('UNITY  |  SAVINGS  |  ACCOUNTABILITY',W/2,32,{align:'center'});
       doc.setDrawColor(15,118,110);doc.setLineWidth(0.6);doc.line(55,39,W-55,39);
-      doc.setFont('times','bold');doc.setFontSize(23);doc.setTextColor(18,48,74);doc.text('CERTIFICATE OF FINANCIAL COMPLIANCE',W/2,53,{align:'center'});
+      const certificateTitle=result.compliant?'CERTIFICATE OF FINANCIAL COMPLIANCE':'CERTIFICATE OF FINANCIAL NON-COMPLIANCE';
+      doc.setFont('times','bold');doc.setFontSize(result.compliant?23:21);doc.setTextColor(result.compliant?18:153,result.compliant?48:27,result.compliant?74:27);doc.text(certificateTitle,W/2,53,{align:'center'});
       doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,105,120);doc.text('Certificate Reference: '+ref,17,47);doc.text('Date of Issue: '+issue,W-17,47,{align:'right'});
       doc.setFontSize(11);doc.setTextColor(70,85,100);doc.text('THIS IS TO CERTIFY THAT',W/2,69,{align:'center'});
-      doc.setFont('times','bold');doc.setFontSize(25);doc.setTextColor(15,118,110);doc.text(entry.name,W/2,83,{align:'center'});
+      doc.setFont('times','bold');doc.setFontSize(25);doc.setTextColor(result.compliant?15:185,result.compliant?118:28,result.compliant?110:28);doc.text(entry.name,W/2,83,{align:'center'});
       doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(55,65,81);
-      doc.text('has met the recorded financial compliance requirements of Future Finders Chama Group',W/2,94,{align:'center'});
-      doc.text('as at the date of issue, based on the published member, loan and penalty records.',W/2,101,{align:'center'});
-      // Three verified checks.
-      const checks=[['Loan repayments','No outstanding loan repayment balance'],['Loan penalties','No unpaid loan penalties'],['Merry-Go-Round penalties','No unpaid Merry-Go-Round penalties']];
-      const x=42,y=111,w=W-84,rowH=9;
-      doc.setFillColor(240,253,250);doc.setDrawColor(153,209,197);doc.roundedRect(x,y,w,rowH*3+4,2,2,'FD');
-      checks.forEach((r,i)=>{const yy=y+8+i*rowH;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(18,48,74);doc.text(r[0],x+8,yy);doc.setFont('helvetica','normal');doc.setTextColor(21,128,61);doc.text('CLEARED  -  '+r[1],x+72,yy);});
-      doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text('This certificate confirms the position shown in the website records only. It is not a bank statement or proof of unrecorded transactions.',W/2,148,{align:'center'});
+      if(result.compliant){
+        doc.text('has met the recorded financial compliance requirements of Future Finders Chama Group',W/2,94,{align:'center'});
+        doc.text('as at the date of issue, based on the published member, loan and penalty records.',W/2,101,{align:'center'});
+        const checks=[['Loan repayments','No outstanding loan repayment balance'],['Loan penalties','No unpaid loan penalties'],['Merry-Go-Round penalties','No unpaid Merry-Go-Round penalties']];
+        const x=42,y=111,w=W-84,rowH=9;
+        doc.setFillColor(240,253,250);doc.setDrawColor(153,209,197);doc.roundedRect(x,y,w,rowH*3+4,2,2,'FD');
+        checks.forEach((r,i)=>{const yy=y+8+i*rowH;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(18,48,74);doc.text(r[0],x+8,yy);doc.setFont('helvetica','normal');doc.setTextColor(21,128,61);doc.text('CLEARED  -  '+r[1],x+72,yy);});
+      }else{
+        doc.setTextColor(153,27,27);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('has NOT met all recorded financial compliance requirements.',W/2,94,{align:'center'});
+        doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(70,85,100);doc.text('The following outstanding items were recorded on the issue date:',W/2,103,{align:'center'});
+        const x=24,y=108,w=W-48;let yy=y+8;let lineCount=0;
+        doc.setFillColor(254,242,242);doc.setDrawColor(252,165,165);
+        const wrapped=result.reasons.flatMap((reason,i)=>{const lines=doc.splitTextToSize((i+1)+'. '+reason,w-18);return lines.map((line,j)=>({line,first:j===0}));});
+        const boxH=Math.min(42,Math.max(17,wrapped.length*5.2+8));doc.roundedRect(x,y,w,boxH,2,2,'FD');
+        doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(153,27,27);
+        wrapped.slice(0,7).forEach(item=>{doc.text(item.line,x+8,yy);yy+=5.2;lineCount++;});
+        if(wrapped.length>7){
+          doc.addPage();doc.setDrawColor(18,48,74);doc.setLineWidth(1.1);doc.rect(7,7,W-14,H-14);doc.setDrawColor(185,28,28);doc.setLineWidth(0.35);doc.rect(10,10,W-20,H-20);
+          doc.setFont('times','bold');doc.setFontSize(18);doc.setTextColor(153,27,27);doc.text('OUTSTANDING REASONS — CONTINUED',W/2,27,{align:'center'});
+          doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,105,120);doc.text('Certificate Reference: '+ref,17,35);doc.text('Member: '+entry.name,17,42);
+          doc.setFontSize(9);doc.setTextColor(153,27,27);let moreY=54;
+          wrapped.slice(7).forEach(item=>{const extra=doc.splitTextToSize(item.line,W-42);if(moreY+extra.length*5>H-25){doc.addPage();moreY=25;doc.setFontSize(9);doc.setTextColor(153,27,27);}doc.text(extra,21,moreY);moreY+=extra.length*5+2;});
+          doc.setFont('helvetica','italic');doc.setFontSize(7);doc.setTextColor(100,116,139);doc.text('All listed items are based on the published Chama records on the date of issue.',W/2,H-15,{align:'center'});
+        }
+      }
+      doc.setFont('helvetica','italic');doc.setFontSize(7.5);doc.setTextColor(100,116,139);doc.text('This certificate confirms the position shown in the website records only. It is not a bank statement or proof of unrecorded transactions.',W/2,151,{align:'center'});
       doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(18,48,74);doc.text('AUTHORIZED LEADERSHIP SIGNATORIES',W/2,158,{align:'center'});
       const colW=(W-34)/5;SIGNATORIES.forEach((sig,i)=>{
         const cx=17+colW*i+colW/2;
@@ -26599,7 +26737,7 @@ document.addEventListener('DOMContentLoaded', function(){
       });
       doc.setDrawColor(15,118,110);doc.setLineWidth(0.45);doc.line(17,197,W-17,197);
       doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(100,116,139);doc.text('Electronically generated by the Future Finders Chama Member Compliance Register. No handwritten signature is required for this system-generated copy.',W/2,202,{align:'center'});
-      doc.save(safeFile(entry.name)+'_Financial_Compliance_Certificate_'+stamp+'.pdf');
+      doc.save(safeFile(entry.name)+(result.compliant?'_Financial_Compliance_Certificate_':'_Financial_Non_Compliance_Certificate_')+stamp+'.pdf');
       return true;
     }catch(error){console.error('Compliance certificate generation failed:',error);alert('The compliance certificate could not be generated. Please refresh and try again.');return false;}
   };
