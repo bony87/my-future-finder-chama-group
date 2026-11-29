@@ -3523,6 +3523,15 @@ function closeSystemUpdatePopup(){
 
 <!-- =================== ADMIN PANEL =================== -->
 <section id="admin" style="display:none;">
+  <section id="ffLeaderMemberContacts" style="margin:14px 0 22px;padding:16px;border:1px solid #bbf7d0;border-left:5px solid #16a34a;border-radius:12px;background:#f0fdf4;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;color:#14532d;">📞 Member Phone Directory & WhatsApp Contacts</h3><p style="margin:5px 0 0;color:#475569;font-size:13px;">Available in the Leadership Portal for the five leadership roles. Find a member, call them or open their WhatsApp chat.</p></div>
+      <button type="button" onclick="ffRenderLeaderMemberContacts()" style="padding:9px 12px;border:0;border-radius:8px;background:#166534;color:#fff;font-weight:700;cursor:pointer;">↻ Refresh contacts</button>
+    </div>
+    <input id="ffLeaderContactSearch" type="search" oninput="ffFilterLeaderMemberContacts()" placeholder="Search member name or phone number…" style="width:100%;box-sizing:border-box;margin:12px 0;padding:10px;border:1px solid #bbf7d0;border-radius:8px;">
+    <div id="ffLeaderMemberContactsTable" style="overflow-x:auto;background:#fff;border:1px solid #dcfce7;border-radius:9px;"></div>
+    <p style="margin:9px 0 0;color:#64748b;font-size:11px;line-height:1.5;">WhatsApp opens a chat with a pre-filled message. To send a PDF receipt, download the receipt first, open the member’s WhatsApp chat, then attach the downloaded PDF and press Send. The website cannot send the file automatically or confirm delivery.</p>
+  </section>
   <!-- Logo and Motto -->
   <div style="margin:20px 0; text-align:center;">
     <img alt="Future Finders Logo"
@@ -13774,7 +13783,7 @@ const members = {
   },
 
   "DEFTERS PHOLIUS": {
-    phone: "2026",
+    phone: "0799428688",
     password: "2026",
     savings: 6756,
     monthly: [0, 50, 0, 0, 0, 0, 0, 0, 0],
@@ -14541,7 +14550,7 @@ function ffRenderAdminPenaltyWelfareReports(){
     penaltyHost.innerHTML=rows.length?`
       <table style="width:100%;border-collapse:collapse;min-width:760px;">
         <thead><tr style="background:#ffedd5;text-align:left;">
-          <th style="padding:9px;">Member</th><th style="padding:9px;">Type</th>
+          <th style="padding:9px;">Member</th><th style="padding:9px;">Phone / WhatsApp</th><th style="padding:9px;">Type</th>
           <th style="padding:9px;">No.</th><th style="padding:9px;">Amount each</th>
           <th style="padding:9px;">Penalty date(s)</th><th style="padding:9px;">Paid</th>
           <th style="padding:9px;">Payout</th><th style="padding:9px;">Outstanding</th>
@@ -14551,6 +14560,7 @@ function ffRenderAdminPenaltyWelfareReports(){
           const paidAmount=Math.max(0,Number(r.paidAmount)||p*a);
           return `<tr>
             <td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.member||r.name)}</td>
+            <td style="padding:9px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">${esc(ffPhoneForMember(r.member||r.name)||"Not recorded")}<div style="margin-top:5px;">${ffWhatsAppLink(r.member||r.name,ffPhoneForMember(r.member||r.name),"Hello "+(r.member||r.name)+", this is Future Finders Chama Group regarding your Merry-Go-Round penalty record.")}</div></td>
             <td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.penaltyType||"—")}</td>
             <td style="padding:9px;border-bottom:1px solid #e2e8f0;">${n}</td>
             <td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(a)}</td>
@@ -14562,7 +14572,7 @@ function ffRenderAdminPenaltyWelfareReports(){
         }).join("")}</tbody>
         <tfoot>
           <tr style="background:#fff7ed;font-weight:800;">
-            <td colspan="2" style="padding:10px;text-align:right;">TOTALS (${totals.entries} entries)</td>
+            <td colspan="3" style="padding:10px;text-align:right;">TOTALS (${totals.entries} entries)</td>
             <td style="padding:10px;">${totals.penalties}</td>
             <td style="padding:10px;">${money(totals.assessed)}</td>
             <td style="padding:10px;">All dates</td>
@@ -14581,7 +14591,7 @@ function ffRenderAdminPenaltyWelfareReports(){
       </div>
     `:'<div style="padding:16px;border:1px dashed #f59e0b;border-radius:10px;background:#fff7ed;color:#7c2d12;line-height:1.55;"><strong>⚠ No Merry-Go-Round penalty records found.</strong><p style="margin:7px 0 0;">The register is open and working, but no verified member penalty entries have been loaded into the official penalty records yet. Add the member name, weekly/monthly type, penalty count, amount per penalty and penalty date(s), then click <strong>Refresh records</strong>.</p><p style="margin:7px 0 0;font-size:12px;color:#9a3412;">No penalties or amounts have been assumed or generated.</p></div>';
   }
-  if(welfareHost){const apps=typeof getWelfareApplications==="function"?getWelfareApplications():[];const by={};apps.forEach(a=>{const name=String(a.member||a.applicant?.fullName||"Unknown member");(by[name]??=[]).push(a);});const names=Object.keys(by);welfareHost.innerHTML=names.length?`<table style="width:100%;border-collapse:collapse;min-width:650px;"><thead><tr style="background:#ede9fe;text-align:left;"><th style="padding:9px;">Member</th><th style="padding:9px;">Applications</th><th style="padding:9px;">Approved</th><th style="padding:9px;">Pending</th><th style="padding:9px;">Rejected</th><th style="padding:9px;">Approved amount</th></tr></thead><tbody>${names.map(name=>{const list=by[name],approved=list.filter(a=>/approv/i.test(String(a.status||""))&&!/reject/i.test(String(a.status||""))),pending=list.filter(a=>typeof isWelfarePending==="function"?isWelfarePending(a):!/approv|reject/i.test(String(a.status||""))),rejected=list.filter(a=>/reject/i.test(String(a.status||""))),amount=approved.reduce((n,a)=>n+(Number(a.approvedAmount??a.amountApproved??a.payoutAmount??0)||0),0);return `<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(name)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${list.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${approved.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${pending.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${rejected.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(amount)}</td></tr>`;}).join("")}</tbody></table>`:'<p style="color:#64748b;">No welfare applications have been published yet.</p>';}
+  if(welfareHost){const apps=typeof getWelfareApplications==="function"?getWelfareApplications():[];const by={};apps.forEach(a=>{const name=String(a.member||a.applicant?.fullName||"Unknown member");(by[name]??=[]).push(a);});const names=Object.keys(by);welfareHost.innerHTML=names.length?`<table style="width:100%;border-collapse:collapse;min-width:650px;"><thead><tr style="background:#ede9fe;text-align:left;"><th style="padding:9px;">Member</th><th style="padding:9px;">Phone / WhatsApp</th><th style="padding:9px;">Applications</th><th style="padding:9px;">Approved</th><th style="padding:9px;">Pending</th><th style="padding:9px;">Rejected</th><th style="padding:9px;">Approved amount</th></tr></thead><tbody>${names.map(name=>{const list=by[name],approved=list.filter(a=>/approv/i.test(String(a.status||""))&&!/reject/i.test(String(a.status||""))),pending=list.filter(a=>typeof isWelfarePending==="function"?isWelfarePending(a):!/approv|reject/i.test(String(a.status||""))),rejected=list.filter(a=>/reject/i.test(String(a.status||""))),amount=approved.reduce((n,a)=>n+(Number(a.approvedAmount??a.amountApproved??a.payoutAmount??0)||0),0);return `<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(name)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">${esc(ffPhoneForMember(name)||"Not recorded")}<div style="margin-top:5px;">${ffWhatsAppLink(name,ffPhoneForMember(name),"Hello "+name+", this is Future Finders Chama Group regarding your welfare application.")}</div></td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${list.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${approved.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${pending.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${rejected.length}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(amount)}</td></tr>`;}).join("")}</tbody></table>`:'<p style="color:#64748b;">No welfare applications have been published yet.</p>';}
 
 }
 function ffRenderAdminLoanPenaltyReport(){
@@ -14605,7 +14615,7 @@ function ffRenderAdminLoanPenaltyReport(){
       const rawPaid=Math.max(0,Number(loan.amountPaid??loan.paid??0)||0);
       const inferredPaid=Math.min(charged,Math.max(0,rawPaid-expected));
       const paid=Math.min(charged,Math.max(0,Number(loan.penaltyPaid??loan.latePenaltyPaid??inferredPaid)||0));
-      entries.push({member,loanNo:loan.id||('Loan '+(index+1)),date:loan.date||'—',due:loan.finalRepaymentDate||loan.dueDate||'—',principal,charged,paid,outstanding:Math.max(0,charged-paid),status:loan.status||'—'});
+      entries.push({member,phone:source[member]?.phone||'',loanNo:loan.id||('Loan '+(index+1)),date:loan.date||'—',due:loan.finalRepaymentDate||loan.dueDate||'—',principal,charged,paid,outstanding:Math.max(0,charged-paid),status:loan.status||'—'});
     });
   });
   const penaltyEntries=entries.filter(r=>r.charged>0);
@@ -14618,7 +14628,7 @@ function ffRenderAdminLoanPenaltyReport(){
     ['Penalties paid',money(totalPaid)],
     ['Outstanding loan penalties',money(totalOutstanding)]
   ].map(([label,value])=>`<div style="padding:11px;background:#fff;border:1px solid #fecaca;border-radius:9px;"><div style="font-size:12px;color:#64748b;">${label}</div><strong style="display:block;margin-top:5px;font-size:19px;color:#991b1b;">${value}</strong></div>`).join('');
-  host.innerHTML=entries.length?`<table style="width:100%;border-collapse:collapse;min-width:1050px;"><thead><tr style="background:#fee2e2;text-align:left;"><th style="padding:9px;">Member</th><th style="padding:9px;">Loan reference</th><th style="padding:9px;">Loan date</th><th style="padding:9px;">Due date</th><th style="padding:9px;">Loan principal</th><th style="padding:9px;">Penalty charged</th><th style="padding:9px;">Penalty paid</th><th style="padding:9px;">Outstanding penalty</th><th style="padding:9px;">Penalty status</th><th style="padding:9px;">Download</th></tr></thead><tbody>${entries.map((r,i)=>`<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${esc(r.member)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.loanNo)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.date)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.due)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.principal)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${money(r.charged)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.paid)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;color:${r.outstanding?'#b91c1c':'#15803d'};">${money(r.outstanding)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:800;color:${r.charged>0?(r.outstanding>0?'#b91c1c':'#15803d'):'#64748b'};">${r.charged>0?(r.outstanding>0?'OUTSTANDING':'PAID'):'NO PENALTY'}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;"><button type="button" onclick="ffDownloadLoanPenaltyDocument(${i})" style="padding:7px 9px;border:0;border-radius:7px;background:${r.charged>0?(r.outstanding>0?'#b91c1c':'#166534'):'#475569'};color:#fff;font-weight:700;cursor:pointer;">⬇ PDF</button></td></tr>`).join('')}</tbody><tfoot><tr style="background:#fff1f2;font-weight:800;"><td colspan="5" style="padding:10px;text-align:right;">TOTAL</td><td style="padding:10px;">${money(totalCharged)}</td><td style="padding:10px;">${money(totalPaid)}</td><td style="padding:10px;">${money(totalOutstanding)}</td><td colspan="2"></td></tr></tfoot></table>`:'<div style="padding:16px;border:1px dashed #fca5a5;border-radius:10px;background:#fff1f2;color:#7f1d1d;">No approved or disbursed member loans are currently recorded.</div>';
+  host.innerHTML=entries.length?`<table style="width:100%;border-collapse:collapse;min-width:1050px;"><thead><tr style="background:#fee2e2;text-align:left;"><th style="padding:9px;">Member</th><th style="padding:9px;">Phone / WhatsApp</th><th style="padding:9px;">Loan reference</th><th style="padding:9px;">Loan date</th><th style="padding:9px;">Due date</th><th style="padding:9px;">Loan principal</th><th style="padding:9px;">Penalty charged</th><th style="padding:9px;">Penalty paid</th><th style="padding:9px;">Outstanding penalty</th><th style="padding:9px;">Penalty status</th><th style="padding:9px;">Download</th></tr></thead><tbody>${entries.map((r,i)=>`<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${esc(r.member)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">${esc(r.phone||"Not recorded")}<div style="margin-top:5px;">${ffWhatsAppLink(r.member,r.phone,"Hello "+r.member+", this is Future Finders Chama Group regarding your loan penalty record.")}</div></td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.loanNo)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.date)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${esc(r.due)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.principal)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${money(r.charged)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${money(r.paid)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;color:${r.outstanding?'#b91c1c':'#15803d'};">${money(r.outstanding)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:800;color:${r.charged>0?(r.outstanding>0?'#b91c1c':'#15803d'):'#64748b'};">${r.charged>0?(r.outstanding>0?'OUTSTANDING':'PAID'):'NO PENALTY'}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;"><button type="button" onclick="ffDownloadLoanPenaltyDocument(${i})" style="padding:7px 9px;border:0;border-radius:7px;background:${r.charged>0?(r.outstanding>0?'#b91c1c':'#166534'):'#475569'};color:#fff;font-weight:700;cursor:pointer;">⬇ PDF</button></td></tr>`).join('')}</tbody><tfoot><tr style="background:#fff1f2;font-weight:800;"><td colspan="6" style="padding:10px;text-align:right;">TOTAL</td><td style="padding:10px;">${money(totalCharged)}</td><td style="padding:10px;">${money(totalPaid)}</td><td style="padding:10px;">${money(totalOutstanding)}</td><td colspan="2"></td></tr></tfoot></table>`:'<div style="padding:16px;border:1px dashed #fca5a5;border-radius:10px;background:#fff1f2;color:#7f1d1d;">No approved or disbursed member loans are currently recorded.</div>';
   host.style.setProperty('display','block','important');
   host.style.setProperty('visibility','visible','important');
   host.style.setProperty('width','100%','important');
@@ -14664,13 +14674,13 @@ async function ffBuildLoanPenaltyPdf(rows,single){
   }
   if(single){const r=rows[0];const paid=r.outstanding<=0.009;header(r.charged<=0?'LOAN PENALTY — NO PENALTY RECORDED':(paid?'LOAN PENALTY PAYMENT RECEIPT':'OUTSTANDING LOAN PENALTY NOTICE'),r.charged<=0?'The published loan record shows no penalty charged.':(paid?'Payment is recorded as fully settled.':'This notice is not a payment receipt.'));
     doc.setFillColor(paid?232:254,paid?248:242,paid?238:242);doc.roundedRect(M,y,W-2*M,13,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(paid?20:150,paid?110:30,paid?55:30);doc.text(r.charged<=0?'STATUS: NO PENALTY RECORDED':(paid?'STATUS: PAID':'STATUS: OUTSTANDING'),W/2,y+8.5,{align:'center'});y+=22;
-    line('Member name',r.member);line('Loan reference',r.loanNo);line('Loan date',r.date);line('Loan due date',r.due);line('Loan principal',money(r.principal));line('Penalty amount charged',money(r.charged));line('Penalty amount paid',money(r.paid));line('Penalty balance outstanding',money(r.outstanding));line('Loan status',r.loanStatus);
+    line('Member name',r.member);line('Member phone',ffPhoneForMember(r.member)||'Not recorded');line('Loan reference',r.loanNo);line('Loan date',r.date);line('Loan due date',r.due);line('Loan principal',money(r.principal));line('Penalty amount charged',money(r.charged));line('Penalty amount paid',money(r.paid));line('Penalty balance outstanding',money(r.outstanding));line('Loan status',r.loanStatus);
     y+=3;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(85);const note=r.charged<=0?'The published loan record shows KSh 0 penalty charged for this loan. This document confirms that no penalty was recorded in this report as at the generation date.':(paid?'This document confirms that the published loan record shows the penalty as fully paid. Payment date and transaction reference are not displayed unless separately recorded in the website register.':'The published loan record shows an unpaid penalty balance. This is an outstanding notice only and does not confirm or acknowledge payment.');doc.text(doc.splitTextToSize(note,W-2*M),M,y);y+=18;
   }else{header('ALL MEMBERS — LOAN PENALTY REGISTER','Combined statement of paid and outstanding penalties from published loan records.');
     const total=rows.reduce((a,r)=>({charged:a.charged+r.charged,paid:a.paid+r.paid,outstanding:a.outstanding+r.outstanding}),{charged:0,paid:0,outstanding:0});
     doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(40);doc.text('TOTAL CHARGED: '+money(total.charged),M,y);doc.text('PAID: '+money(total.paid),M+65,y);doc.text('OUTSTANDING: '+money(total.outstanding),M+125,y);y+=9;
-    const body=rows.map(r=>[r.member,r.loanNo,money(r.charged),money(r.paid),money(r.outstanding),r.charged<=0?'NO PENALTY':(r.outstanding>0?'OUTSTANDING':'PAID')]);
-    if(typeof doc.autoTable==='function')doc.autoTable({startY:y,head:[['Member','Loan reference','Charged','Paid','Balance','Status']],body,theme:'grid',styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[30,64,95]},margin:{left:M,right:M}});
+    const body=rows.map(r=>[r.member,ffPhoneForMember(r.member)||'Not recorded',r.loanNo,money(r.charged),money(r.paid),money(r.outstanding),r.charged<=0?'NO PENALTY':(r.outstanding>0?'OUTSTANDING':'PAID')]);
+    if(typeof doc.autoTable==='function')doc.autoTable({startY:y,head:[['Member','Phone','Loan reference','Charged','Paid','Balance','Status']],body,theme:'grid',styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[30,64,95]},margin:{left:M,right:M}});
     else{body.forEach(row=>{if(y>265){doc.addPage();y=18;}doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text(doc.splitTextToSize(row.join(' | '),W-2*M),M,y);y+=8;});}
     y=(doc.lastAutoTable?.finalY||y)+12;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(85);doc.text('NO PENALTY means no penalty was recorded for that loan. PAID means the website record shows the penalty as settled. OUTSTANDING means a balance remains. This report is based on published website records and is not an independent M-Pesa or bank reconciliation.',M,y,{maxWidth:W-2*M});y+=15;
   }
@@ -22399,6 +22409,7 @@ async function downloadMemberLoanReportById(loanId) {
       const safeText = value => String(value ?? "—").replace(/[\r\n]+/g," ").slice(0,100);
       const details = [
         ["Member name", safeText(loan.name || memberName)],
+        ["Member phone", safeText(loan.phone || (typeof members!=="undefined" ? members[String(loan.name || memberName).toUpperCase()]?.phone : "") || "Not recorded")],
         ["Application reference", safeText(loan.applicationNo || loan.id)],
         ["Loan amount approved", `KSh ${Number(loan.approvedAmount ?? loan.requestedAmount ?? loan.amount ?? 0).toLocaleString("en-KE")}`],
         ["Repayment period", safeText(loan.repaymentPeriod || "As agreed")],
@@ -23185,8 +23196,41 @@ function loadNotes() {
 
 
 
+// Leadership member contact directory. Phone numbers come from the same published member register.
+function ffPhoneForMember(name){
+  const source=(typeof members==='object'&&members)?members:{};
+  const target=String(name||'').trim().toUpperCase().replace(/\s+/g,' ');
+  const key=Object.keys(source).find(k=>String(k).trim().toUpperCase().replace(/\s+/g,' ')===target);
+  return key?String(source[key]?.phone||'').trim():'';
+}
+function ffWhatsAppNumber(phone){
+  const digits=String(phone||'').replace(/\D/g,'');
+  if(/^0[17]\d{8}$/.test(digits))return '254'+digits.slice(1);
+  if(/^254[17]\d{8}$/.test(digits))return digits;
+  return '';
+}
+function ffWhatsAppLink(name,phone,message){
+  const number=ffWhatsAppNumber(phone);
+  if(!number)return '<span style="color:#94a3b8;">No valid number</span>';
+  const text=encodeURIComponent(message||('Hello '+name+', this is Future Finders Chama Group.'));
+  return `<a href="https://wa.me/${number}?text=${text}" target="_blank" rel="noopener" style="display:inline-block;padding:6px 9px;border-radius:7px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;">💬 WhatsApp</a>`;
+}
+function ffRenderLeaderMemberContacts(){
+  const host=document.getElementById('ffLeaderMemberContactsTable');if(!host)return;
+  const entries=Object.entries((typeof members==='object'&&members)?members:{}).sort((a,b)=>a[0].localeCompare(b[0]));
+  const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  host.innerHTML=entries.length?`<table style="width:100%;min-width:520px;border-collapse:collapse;font-size:13px;"><thead style="background:#14532d;color:#fff;"><tr><th style="padding:10px;text-align:left;">Member</th><th style="padding:10px;text-align:left;">Phone number</th><th style="padding:10px;text-align:left;">Contact</th></tr></thead><tbody>${entries.map(([name,data])=>{const phone=String(data.phone||'').trim();return `<tr><td style="padding:9px;border-bottom:1px solid #e2e8f0;font-weight:700;">${esc(name)}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">${esc(phone||'Not recorded')}</td><td style="padding:9px;border-bottom:1px solid #e2e8f0;">${ffWhatsAppLink(name,phone,'Hello '+name+', this is Future Finders Chama Group. We are contacting you regarding your member record/receipt.')}</td></tr>`;}).join('')}</tbody></table>`:'<p style="padding:12px;color:#64748b;">No member contacts are currently recorded.</p>';
+  ffFilterLeaderMemberContacts();
+}
+function ffFilterLeaderMemberContacts(){
+  const q=String(document.getElementById('ffLeaderContactSearch')?.value||'').toLowerCase().trim();
+  document.querySelectorAll('#ffLeaderMemberContactsTable tbody tr').forEach(row=>{row.style.display=row.textContent.toLowerCase().includes(q)?'':'none';});
+}
+document.addEventListener('DOMContentLoaded',ffRenderLeaderMemberContacts);
+
 // 🧾 Render members table
 function renderMembersTable() {
+  if(typeof ffRenderLeaderMemberContacts==='function')ffRenderLeaderMemberContacts();
   const tbody = document.getElementById("membersTableBody");
   const totalMembers = Object.keys(members).length;
   let totalSavings = 0;
@@ -23202,7 +23246,7 @@ function renderMembersTable() {
     return `
       <tr>
         <td style="white-space:nowrap;vertical-align:middle;">${data.profileImage ? `<img src="${data.profileImage}" alt="${name} profile photo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" style="width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe;vertical-align:middle;margin-right:9px;">` : ""}<span style="vertical-align:middle;">${name}</span></td>
-        <td>${data.phone}</td>
+        <td style="white-space:nowrap;">${data.phone||"—"}<div style="margin-top:5px;">${ffWhatsAppLink(name,data.phone,"Hello "+name+", this is Future Finders Chama Group.")}</div></td>
         <td>Ksh ${(data.savings || 0).toLocaleString()}</td>
         <td>Ksh ${(data.rewardBack || 0).toLocaleString()}</td>
         <td>${months}</td>
@@ -27098,8 +27142,8 @@ document.addEventListener('DOMContentLoaded', function(){
     doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(18,48,74);
     doc.text(allPaid?"COMBINED MERRY-GO-ROUND PENALTY PAYMENT RECEIPT":"COMBINED MERRY-GO-ROUND PENALTY STATEMENT",W/2,53,{align:"center"});
     doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(75,90,105);
-    doc.text("Member: "+name,17,63);doc.text("Document Ref: "+ref,17,69);doc.text("Date issued: "+issued,W-17,69,{align:"right"});
-    let y=81;
+    doc.text("Member: "+name,17,63);doc.text("Phone: "+(ffPhoneForMember(name)||"Not recorded"),17,69);doc.text("Document Ref: "+ref,17,75);doc.text("Date issued: "+issued,W-17,75,{align:"right"});
+    let y=87;
     const summary=[
       ["Number of penalty records",String(items.length)],
       ["Total penalties assessed",money(total)],
@@ -27224,5 +27268,64 @@ document.addEventListener('DOMContentLoaded', function(){
     if(e.target&&e.target.closest("#admin"))setTimeout(addAdminCombined,180);
     if(e.target&&e.target.closest("#memberMGRPenaltySummarySection"))setTimeout(addMemberCombined,180);
   });
+})();
+</script>
+
+
+<!-- Add member phone / WhatsApp contact to every member-related Admin table, including compliance certificates. -->
+<script id="ff-admin-all-table-member-contacts-v1">
+(function(){
+  'use strict';
+  if(window.FF_ADMIN_ALL_TABLE_MEMBER_CONTACTS_V1)return;
+  window.FF_ADMIN_ALL_TABLE_MEMBER_CONTACTS_V1=true;
+  const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  function findMember(rowText){
+    if(typeof members!=='object'||!members)return null;
+    const hay=norm(rowText);
+    const names=Object.keys(members).sort((a,b)=>b.length-a.length);
+    for(const name of names){if(hay.includes(norm(name)))return {name,phone:String(members[name]?.phone||'').trim()};}
+    return null;
+  }
+  function whatsapp(phone,name){
+    const digits=String(phone||'').replace(/\D/g,'');
+    const number=/^0[17]\d{8}$/.test(digits)?'254'+digits.slice(1):(/^254[17]\d{8}$/.test(digits)?digits:'');
+    if(!number)return null;
+    const a=document.createElement('a');
+    a.href='https://wa.me/'+number+'?text='+encodeURIComponent('Hello '+name+', this is Future Finders Chama Group regarding your record.');
+    a.target='_blank';a.rel='noopener';a.textContent='💬 WhatsApp';
+    a.style.cssText='display:inline-block;margin-top:4px;padding:5px 8px;border-radius:6px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;font-size:11px;';
+    return a;
+  }
+  function enhanceTable(table){
+    if(!table)return;
+    const isTargetPanel=!!table.closest('#ffComplianceRegister,#memberContractsAdminPanel,#ffExitAdminPanel');
+    if(!isTargetPanel&&!table.closest('#admin'))return;
+    const headRow=table.tHead?.rows?.[table.tHead.rows.length-1]||Array.from(table.rows).find(r=>r.querySelector('th'));
+    if(headRow&&!/phone|whatsapp/i.test(headRow.textContent)&&!headRow.querySelector('[data-ff-contact-heading]')){
+      const th=document.createElement('th');th.dataset.ffContactHeading='1';th.textContent='Phone / WhatsApp';
+      th.style.cssText='padding:9px;text-align:left;white-space:nowrap;';headRow.appendChild(th);
+    }
+    Array.from(table.rows).forEach(row=>{
+      if(row===headRow||row.dataset.ffContactAdded==='1')return;
+      const spanning=row.querySelector('td[colspan]');if(spanning){spanning.colSpan=Number(spanning.colSpan||1)+1;row.dataset.ffContactAdded='1';return;}
+      const cells=Array.from(row.cells);if(!cells.length||!row.querySelector('td'))return;
+      const found=findMember(row.textContent);
+      const td=document.createElement('td');td.dataset.ffContactCell='1';
+      td.style.cssText='padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:top;min-width:125px;';
+      if(found){
+        const phone=document.createElement('div');phone.textContent=found.phone||'Not recorded';phone.style.cssText='font-weight:700;white-space:nowrap;';td.appendChild(phone);
+        const link=whatsapp(found.phone,found.name);if(link)td.appendChild(link);else{const no=document.createElement('div');no.textContent='WhatsApp unavailable';no.style.cssText='font-size:11px;color:#94a3b8;';td.appendChild(no);}
+      }else{td.textContent='—';td.style.color='#94a3b8';}
+      row.appendChild(td);row.dataset.ffContactAdded='1';
+    });
+  }
+  function scan(){document.querySelectorAll('#admin table,#ffComplianceRegister table,#memberContractsAdminPanel table,#ffExitAdminPanel table').forEach(enhanceTable);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
+  const root=document.body;
+  if(root&&window.MutationObserver){
+    let queued=false;
+    new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});}).observe(root,{childList:true,subtree:true});
+  }
+  document.addEventListener('click',e=>{if(e.target&&e.target.closest('#admin,#ffComplianceRegister,#memberContractsAdminPanel,#ffExitAdminPanel'))setTimeout(scan,250);});
 })();
 </script>
