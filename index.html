@@ -3548,21 +3548,21 @@ function closeSystemUpdatePopup(){
       <span style="padding:6px 10px;border-radius:20px;background:#dcfce7;color:#166534;font-size:12px;font-weight:700;">ADMIN SUMMARY</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px;margin-bottom:16px;">
-      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">👥 TOTAL MEMBERS</div><div style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">25</div></div>
-      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">💰 TOTAL SAVINGS</div><div style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 190,624</div></div>
-      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">📑 TOTAL LOANS ISSUED</div><div style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 35,400.00</div></div>
-      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">💹 LOAN INTEREST EARNED</div><div style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 4,159.43</div></div>
-      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">🏦 MONEY MARKET FUND (MMF) INTEREST</div><div style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 5,200.00</div></div>
-      <div style="padding:15px;background:#ecfdf5;border:1px solid #86efac;border-radius:10px;"><div style="font-size:12px;color:#166534;font-weight:800;">💰 TOTAL INTEREST EARNED (MMF + LOANS)</div><div style="font-size:27px;font-weight:900;color:#166534;margin-top:5px;">KSh 9,359.43</div></div>
+      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">👥 TOTAL MEMBERS</div><div id="ffLightOverviewMembers" style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">25</div></div>
+      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">💰 TOTAL SAVINGS</div><div id="ffLightOverviewSavings" style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 190,624</div></div>
+      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">📑 TOTAL LOANS ISSUED</div><div id="ffLightOverviewLoans" style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 35,400.00</div></div>
+      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">💹 LOAN INTEREST EARNED</div><div id="ffLightOverviewLoanInterest" style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 4,804.43</div></div>
+      <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;"><div style="font-size:12px;color:#64748b;font-weight:700;">🏦 MONEY MARKET FUND (MMF) INTEREST</div><div id="ffLightOverviewMmfInterest" style="font-size:27px;font-weight:800;color:#14532d;margin-top:5px;">KSh 5,200.00</div></div>
+      <div style="padding:15px;background:#ecfdf5;border:1px solid #86efac;border-radius:10px;"><div style="font-size:12px;color:#166534;font-weight:800;">💰 TOTAL INTEREST EARNED (MMF + LOANS)</div><div id="ffLightOverviewTotalInterest" style="font-size:27px;font-weight:900;color:#166534;margin-top:5px;">KSh 10,004.43</div></div>
     </div>
     <div style="padding:13px 15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;margin-bottom:15px;">
       <div style="font-weight:800;color:#14532d;margin-bottom:9px;">📊 Loan Status</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <span style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;">Pending: <b>0</b></span>
-        <span style="padding:7px 10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;">Active: <b>4</b></span>
-        <span style="padding:7px 10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;">Overdue: <b>2</b></span>
-        <span style="padding:7px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;">Cleared: <b>15</b></span>
-        <span style="padding:7px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;">Rejected: <b>0</b></span>
+        <span style="padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;">Pending: <b><span id="ffLightOverviewPending">0</span></b></span>
+        <span style="padding:7px 10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;">Active: <b><span id="ffLightOverviewActive">4</span></b></span>
+        <span style="padding:7px 10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;">Overdue: <b><span id="ffLightOverviewOverdue">2</span></b></span>
+        <span style="padding:7px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;">Cleared: <b><span id="ffLightOverviewCleared">15</span></b></span>
+        <span style="padding:7px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;">Rejected: <b><span id="ffLightOverviewRejected">0</span></b></span>
       </div>
     </div>
     <div style="padding:15px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;">
@@ -13640,6 +13640,32 @@ const members = {
           amountPaid: 1680
         }
       ]
+    },
+    {
+      id: "FF-0757905172-261108",
+      requestedAmount: 1500,
+      qualifiedAmount: 1500,
+      repaymentPeriod: "1 MONTH",
+      interestRate: 12,
+      interestAmount: 180,
+      repaymentAmount: 1680,
+      monthlyRepay: 1680,
+      amountPaid: 1680,
+      balance: 0,
+      latePenalty: 0,
+      date: "08/11/2026",
+      firstRepaymentDate: "08/12/2026",
+      finalRepaymentDate: "08/12/2026",
+      lastPaymentDate: "27/11/2026",
+      paymentHistory: [
+        { date: "27/11/2026", amount: 1680, note: "Full loan repayment received; loan cleared." }
+      ],
+      paymentMethod: "Not specified",
+      status: "APPROVED",
+      reason: "APPROVED — FULLY REPAID ON 27/11/2026. KSH 1,680 RECEIVED; OUTSTANDING LOAN BALANCE KSH 0; NO LATE PENALTY.",
+      repaymentSchedule: [
+        { month: 1, dueDate: "08/12/2026", amountDue: 1680, amountPaid: 1680, status: "PAID IN FULL — 27/11/2026" }
+      ]
     }
   ]
 },
@@ -15048,10 +15074,13 @@ if (bonifacePaidPenalty) {
 // Official Admin entries: monthly Chama late-payment fines recorded on 20 November 2026.
 [
   {id:'FF-MGR-PEN-20261120-FAITH-MOKOGI-MONTHLY', member:'FAITH MOKOGI', penaltyType:'Monthly', penaltyCount:1, amountPerPenalty:30, penaltyDates:['20 November 2026'], penaltiesPaid:0, paidAmount:0, notes:'Late monthly Chama payment fine recorded by Admin.'},
-  {id:'FF-MGR-PEN-20261120-KEPHA-ANGWENYI-MONTHLY', member:'KEPHA MOMANYI', penaltyType:'Monthly', penaltyCount:1, amountPerPenalty:30, penaltyDates:['20 November 2026'], penaltiesPaid:0, paidAmount:0, notes:'Late monthly Chama payment fine recorded by Admin.'}
-].forEach(record => {
+ ].forEach(record => {
   if (!window.FF_MGR_PENALTY_RECORDS.some(r => String(r.id || '') === record.id)) window.FF_MGR_PENALTY_RECORDS.push(record);
 });
+// Admin instruction: remove Kepha Momanyi from the Merry-Go-Round penalty register.
+// This affects only his penalty-list entry; his member and loan records remain intact.
+window.FF_MGR_PENALTY_RECORDS = (Array.isArray(window.FF_MGR_PENALTY_RECORDS) ? window.FF_MGR_PENALTY_RECORDS : [])
+  .filter(record => String(record.member || record.name || '').trim().toUpperCase() !== 'KEPHA MOMANYI');
 function getMGRPenaltyRecords(){ return Array.isArray(window.FF_MGR_PENALTY_RECORDS) ? window.FF_MGR_PENALTY_RECORDS : []; }
 function ffMoney(value){ return "KSh " + (Number(value)||0).toLocaleString("en-KE"); }
 function toggleMemberMGRPenaltySummary(){
@@ -20663,7 +20692,23 @@ function getLoanApplications() {
         Math.max(0, Number(preferred.repaymentAmount || 0) - Number(other.amountPaid || 0)))
     };
   });
-  return uniqueLoans;
+  // Final published override for Nelly Karimi's cleared 8 November 2026 loan.
+  // This prevents stale browser-local copies from reverting the admin table to Paid: 0 / ACTIVE.
+  return uniqueLoans.map(app => String(app.id) === "FF-0757905172-261108" ? ({
+    ...app,
+    status: "Approved ✅",
+    amountPaid: 1680,
+    balance: 0,
+    latePenalty: 0,
+    outstandingPrincipal: 0,
+    lastPaymentDate: "27/11/2026",
+    paymentHistory: [{ date: "27/11/2026", amount: 1680, note: "Full loan repayment received; loan cleared." }],
+    repaymentSchedule: [{ installment: "Full Payment", dueDate: "8 December 2026", amount: 1680, amountPaid: 1680, status: "PAID IN FULL — 27/11/2026" }],
+    hardcodedApplicationDecision: "APPROVED",
+    hardcodedRepaymentStatus: "FULLY REPAID",
+    hardcodedDecisionReason: "FULLY REPAID ON 27/11/2026 — KSH 1,680 RECEIVED; BALANCE KSH 0; NO LATE PENALTY.",
+    reason: "APPROVED — FULLY REPAID ON 27/11/2026. KSH 1,680 RECEIVED; OUTSTANDING LOAN BALANCE KSH 0; NO LATE PENALTY."
+  }) : app);
 }
 
 // Manual late penalty: enter latePenalty in the member's loan record in const members.
@@ -25392,6 +25437,67 @@ async function downloadIndividualSavingsReportsPDF() {
   window.addEventListener('load',start,{once:true});
 })();
 <\/script>
+
+<script id="ff-light-overview-live-sync">
+(function(){
+  const LOAN_INTEREST_EARNED = 4804.43;
+  const MMF_INTEREST_EARNED = 5200.00;
+  const money = n => 'KSh ' + (Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function refreshLightOverview(){
+    const root=document.getElementById('ffChamaFinancialOverview');
+    if(!root)return;
+    try{
+      if(typeof members==='object' && members){
+        const rows=Object.values(members).filter(m=>m&&typeof m==='object');
+        const count=Object.keys(members).length;
+        const savings=rows.reduce((sum,m)=>sum+Math.max(0,Number(m.savings)||0),0);
+        const countEl=document.getElementById('ffLightOverviewMembers');
+        const savingsEl=document.getElementById('ffLightOverviewSavings');
+        if(countEl)countEl.textContent=String(count);
+        if(savingsEl)savingsEl.textContent=money(savings);
+      }
+    }catch(e){console.warn('Light Overview membership refresh:',e);}
+    const loansCard=document.getElementById('totalLoansCard');
+    if(loansCard){
+      const match=loansCard.textContent.match(/KSh\s*[\d,]+(?:\.\d{1,2})?/i);
+      const el=document.getElementById('ffLightOverviewLoans');
+      if(match&&el)el.textContent=match[0].replace(/\s+/g,' ');
+    }
+    const statusCard=document.getElementById('loanBreakdownCard');
+    if(statusCard){
+      const txt=statusCard.textContent;
+      const fields=[['Pending','ffLightOverviewPending'],['Active','ffLightOverviewActive'],['Overdue','ffLightOverviewOverdue'],['Cleared','ffLightOverviewCleared'],['Rejected','ffLightOverviewRejected']];
+      fields.forEach(([label,id])=>{const m=txt.match(new RegExp('(\\d+)\\s*'+label,'i'));const el=document.getElementById(id);if(m&&el)el.textContent=m[1];});
+    }
+    const loanInterest=document.getElementById('ffLightOverviewLoanInterest');
+    const mmfInterest=document.getElementById('ffLightOverviewMmfInterest');
+    const totalInterest=document.getElementById('ffLightOverviewTotalInterest');
+    if(loanInterest)loanInterest.textContent=money(LOAN_INTEREST_EARNED);
+    if(mmfInterest)mmfInterest.textContent=money(MMF_INTEREST_EARNED);
+    if(totalInterest)totalInterest.textContent=money(LOAN_INTEREST_EARNED+MMF_INTEREST_EARNED);
+  }
+  function install(){
+    refreshLightOverview();
+    if(typeof window.ffRefreshAdminDashboard==='function'&&!window.ffRefreshAdminDashboard.__lightOverviewWrapped){
+      const original=window.ffRefreshAdminDashboard;
+      const wrapped=function(){const result=original.apply(this,arguments);refreshLightOverview();return result;};
+      wrapped.__lightOverviewWrapped=true;
+      window.ffRefreshAdminDashboard=wrapped;
+    }
+    if(typeof window.updateAdminSummary==='function'&&!window.updateAdminSummary.__lightOverviewWrapped){
+      const original=window.updateAdminSummary;
+      const wrapped=function(){const result=original.apply(this,arguments);refreshLightOverview();return result;};
+      wrapped.__lightOverviewWrapped=true;
+      window.updateAdminSummary=wrapped;
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+  window.addEventListener('load',refreshLightOverview);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLightOverview();});
+  window.ffRefreshLightOverview=refreshLightOverview;
+})();
+</script>
+
 </body></html>`;
  };
  function printExitClearance(r){
@@ -27714,5 +27820,124 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('click',e=>{
     if(e.target&&e.target.closest('#admin,#ffComplianceRegister,#memberContractsAdminPanel,#ffExitAdminPanel,#ffAdminRegistrationFeesPanel'))setTimeout(scan,250);
   });
+})();
+</script>
+
+
+<!-- Future Finders: wide modal workspaces for Admin reports and registers -->
+<style id="ff-admin-wide-workspace-modal-v1">
+  #ffAdminWorkspaceModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:clamp(6px,1.5vw,22px);box-sizing:border-box;background:rgba(8,22,36,.76);backdrop-filter:blur(3px)}
+  #ffAdminWorkspaceModal.ff-open{display:flex}
+  #ffAdminWorkspaceModal .ff-admin-modal-shell{display:flex;flex-direction:column;width:min(96vw,1560px);height:min(94vh,1000px);height:min(94dvh,1000px);min-height:0;overflow:hidden;background:#f7fafc;border:1px solid #d5e1e8;border-radius:17px;box-shadow:0 24px 80px rgba(0,0,0,.32)}
+  #ffAdminWorkspaceModal .ff-admin-modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;background:linear-gradient(120deg,#12304a,#087f8c);color:#fff;flex:0 0 auto}
+  #ffAdminWorkspaceModal .ff-admin-modal-title{font-size:clamp(15px,1.5vw,20px);font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  #ffAdminWorkspaceModal .ff-admin-modal-actions{display:flex;gap:8px;flex:0 0 auto}
+  #ffAdminWorkspaceModal .ff-admin-modal-actions button{border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:9px 13px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;cursor:pointer}
+  #ffAdminWorkspaceModal .ff-admin-modal-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:clamp(12px,2vw,26px);background:#f7fafc}
+  #ffAdminWorkspaceModal .ff-admin-modal-body>div{max-width:none!important;width:100%!important;box-sizing:border-box}
+  #ffAdminWorkspaceModal .ff-admin-modal-body table{max-width:none}
+  #ffAdminWorkspaceModal .ff-admin-modal-body .table-container{max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+  #ffAdminWorkspaceModal .ff-admin-modal-back{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:42px;margin:0 0 16px!important;padding:10px 15px!important;border:0!important;border-radius:9px!important;background:#17384d!important;color:#fff!important;font-weight:800!important;cursor:pointer}
+  body.ff-admin-modal-open{overflow:hidden!important}
+  @media(max-width:680px){#ffAdminWorkspaceModal{padding:5px}#ffAdminWorkspaceModal .ff-admin-modal-shell{width:100%;height:calc(100dvh - 10px);border-radius:12px}#ffAdminWorkspaceModal .ff-admin-modal-head{padding:11px 12px}#ffAdminWorkspaceModal .ff-admin-modal-actions button{padding:8px 10px;font-size:12px}#ffAdminWorkspaceModal .ff-admin-modal-body{padding:10px}}
+</style>
+<script id="ff-admin-wide-workspace-modal-script-v2">
+(function(){
+  'use strict';
+  if(window.__ffAdminWideWorkspaceModalV2)return;
+  window.__ffAdminWideWorkspaceModalV2=true;
+  let modal=null,body=null,title=null,activePane=null,placeholder=null,activeMenu=null,activeIntro=null;
+  const prefixes={dashboard:'ffAdminDashboardView-',members:'ffMembersView-',loans:'ffLoansView-'};
+  function ensureModal(){
+    if(modal)return;
+    modal=document.createElement('div');modal.id='ffAdminWorkspaceModal';
+    modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Administrator workspace');
+    const shell=document.createElement('div');shell.className='ff-admin-modal-shell';
+    const head=document.createElement('div');head.className='ff-admin-modal-head';
+    title=document.createElement('div');title.className='ff-admin-modal-title';title.textContent='Administrator Workspace';
+    const actions=document.createElement('div');actions.className='ff-admin-modal-actions';
+    const close=document.createElement('button');close.type='button';close.textContent='✕ Close';close.addEventListener('click',closeWorkspace);
+    actions.appendChild(close);head.append(title,actions);
+    body=document.createElement('div');body.className='ff-admin-modal-body';
+    shell.append(head,body);modal.appendChild(shell);document.body.appendChild(modal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeWorkspace();});
+  }
+  function restorePane(){
+    if(!activePane)return;
+    const pane=activePane;
+    if(placeholder&&placeholder.parentNode)placeholder.parentNode.insertBefore(pane,placeholder);
+    if(placeholder&&placeholder.parentNode)placeholder.remove();
+    placeholder=null;activePane=null;
+    if(modal){modal.classList.remove('ff-open');body.replaceChildren();}
+    document.body.classList.remove('ff-admin-modal-open');
+  }
+  function showMenuAgain(){
+    if(activeMenu)activeMenu.hidden=false;
+    if(activeIntro)activeIntro.hidden=false;
+    activeMenu=null;activeIntro=null;
+  }
+  function closeWorkspace(){
+    if(!activePane){if(modal)modal.classList.remove('ff-open');document.body.classList.remove('ff-admin-modal-open');return;}
+    const pane=activePane;
+    const back=Array.from(pane.querySelectorAll('button')).find(b=>/Back to (Dashboard|Members|Loans) menu/i.test(b.textContent||''));
+    if(back)back.click();
+    if(activePane===pane)restorePane();
+    showMenuAgain();
+  }
+  function openPane(pane,menu,intro,button){
+    // Existing menu handlers reveal the pane first. Do not reject it for being visible.
+    if(!pane||!pane.isConnected||pane.id==='ffMembersView-compliance')return;
+    ensureModal();
+    if(activePane&&activePane!==pane){restorePane();showMenuAgain();}
+    if(activePane===pane&&modal.classList.contains('ff-open'))return;
+    activePane=pane;activeMenu=menu||null;activeIntro=intro||null;
+    placeholder=document.createComment('FF admin workspace return position');
+    pane.parentNode.insertBefore(placeholder,pane);
+    const prefix=pane.id.startsWith(prefixes.dashboard)?'Dashboard':pane.id.startsWith(prefixes.members)?'Members':'Loans';
+    const label=(button&&button.textContent||'').trim()||pane.querySelector('h2,h3,h4')?.textContent?.trim()||prefix+' Workspace';
+    title.textContent=label;
+    body.replaceChildren(pane);
+    pane.hidden=false;
+    ['display','visibility','width','max-width','margin','box-sizing'].forEach(()=>{});
+    pane.style.setProperty('display','block','important');
+    pane.style.setProperty('visibility','visible','important');
+    pane.style.setProperty('width','100%','important');
+    pane.style.setProperty('max-width','none','important');
+    pane.style.setProperty('margin','0','important');
+    pane.style.setProperty('box-sizing','border-box','important');
+    const back=Array.from(pane.querySelectorAll('button')).find(b=>/Back to (Dashboard|Members|Loans) menu/i.test(b.textContent||''));
+    if(back){back.classList.add('ff-admin-modal-back');back.style.setProperty('position','static','important');}
+    modal.classList.add('ff-open');document.body.classList.add('ff-admin-modal-open');body.scrollTop=0;
+  }
+  function menuDetails(menu){
+    const id=menu.id;
+    const prefix=id==='ffAdminDashboardSubmenu'?prefixes.dashboard:id==='ffMembersSubmenu'?prefixes.members:prefixes.loans;
+    const panes=Array.from(document.querySelectorAll('[id^="'+prefix+'"]'));
+    // Compliance Certificates already has its own full-screen dialog and must remain independent.
+    const pane=panes.find(p=>!p.hidden&&p.id!=='ffMembersView-compliance'&&!modal?.contains(p));
+    const intro=menu.previousElementSibling&&menu.previousElementSibling.tagName==='P'?menu.previousElementSibling:null;
+    return {pane,intro};
+  }
+  document.addEventListener('click',function(e){
+    const button=e.target&&e.target.closest('button');if(!button)return;
+    const menu=button.closest('#ffAdminDashboardSubmenu,#ffMembersSubmenu,#ffLoansSubmenu');
+    if(menu){
+      // Let the original button handler select and reveal the matching report first.
+      setTimeout(()=>{
+        const found=menuDetails(menu);
+        if(found.pane)openPane(found.pane,menu,found.intro,button);
+      },30);
+    }
+    if(activePane&&button.closest('#ffAdminWorkspaceModal')&&/Back to (Dashboard|Members|Loans) menu/i.test(button.textContent||'')){
+      setTimeout(()=>{if(activePane&&activePane.hidden){restorePane();showMenuAgain();}},0);
+    }
+  },false);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('ff-open'))closeWorkspace();});
+  const observer=new MutationObserver(records=>{
+    if(!activePane)return;
+    if(records.some(r=>r.target===activePane&&activePane.hidden)){restorePane();showMenuAgain();}
+  });
+  function start(){ensureModal();observer.observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
