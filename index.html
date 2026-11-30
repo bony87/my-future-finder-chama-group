@@ -190,21 +190,14 @@ footer{
   background:#0f172a;
 }
 
-/* Smooth fade for sections */
-section{
-  animation:fadeInPage 0.5s ease;
-}
-
-@keyframes fadeInPage{
-  from{opacity:0; transform:translateY(10px);}
-  to{opacity:1; transform:translateY(0);}
-}
+/* Keep large dashboard sections static for smoother scrolling. */
+section{animation:none!important;}
 </style>
 
 
 <style id="future-finders-professional-refresh">
 :root{--ff-navy:#12304a;--ff-teal:#087f8c;--ff-green:#16866b;--ff-ink:#243447;--ff-muted:#65758b;--ff-line:#dce5ec;--ff-bg:#f3f7fa;--ff-card:#ffffff;--ff-shadow:0 8px 24px rgba(22,48,74,.08)}
-html{scroll-behavior:smooth;scroll-padding-top:90px} body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;background:var(--ff-bg)!important;color:var(--ff-ink);line-height:1.55}
+html{scroll-behavior:auto;scroll-padding-top:90px} body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;background:var(--ff-bg)!important;color:var(--ff-ink);line-height:1.55}
 header{background:linear-gradient(120deg,#12304a 0%,#087f8c 65%,#16866b 100%)!important;color:#fff;box-shadow:0 5px 20px rgba(18,48,74,.16)!important}
 header h1,h1{letter-spacing:-.025em;line-height:1.2} h2{color:var(--ff-navy);line-height:1.3} h3{color:#174c62;line-height:1.35}
 section,#dashboard,main,.section-container,.content-section{box-sizing:border-box} section,#dashboard{border-radius:16px}
@@ -240,6 +233,7 @@ footer{background:#12304a!important;color:#eaf4f7!important;padding:20px!importa
 #navButtons .nav-btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f3b544;outline-offset:3px}
 #navButtons .nav-btn .spinner{flex:0 0 auto}
 #navButtons #backBtn{background:#64748b!important}
+#navButtons #previousBtn{background:linear-gradient(135deg,#0f766e,#087f8c)!important}
 
 
 /* Future Finders member dashboard: compact grouped action menus */
@@ -1957,7 +1951,7 @@ table th {
 </style>
 
 <!-- Modern UI Enhancement -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
 body{
   font-family:'Poppins',sans-serif;
@@ -2009,15 +2003,8 @@ footer{
   background:#0f172a;
 }
 
-/* Smooth fade for sections */
-section{
-  animation:fadeInPage 0.5s ease;
-}
-
-@keyframes fadeInPage{
-  from{opacity:0; transform:translateY(10px);}
-  to{opacity:1; transform:translateY(0);}
-}
+/* Keep large dashboard sections static for smoother scrolling. */
+section{animation:none!important;}
 
 /* Main Footer */
 .main-footer {
@@ -2666,6 +2653,7 @@ style="width:150px; height:150px; border-radius:50%; object-fit:cover; box-shado
 <a class="nav-btn" id="membershipMainBtn" onclick="openMembershipMenu(this)">👥 Membership <span class="spinner"></span></a>
 <a class="nav-btn" id="exploreMainBtn" onclick="openExploreMenu(this)">☰ Explore <span class="spinner"></span></a>
 <a class="nav-btn" id="backBtn" onclick="showAllButtons()" style="display:none;">⬅️ Back to Menu <span class="spinner"></span></a>
+<a class="nav-btn" id="previousBtn" onclick="goToPreviousScreen()" style="display:none;">⬅️ Previous</a>
 </div>
 
 <!-- EXPLORE SUB-MENU: all public information and member tools -->
@@ -3907,6 +3895,13 @@ function closeSystemUpdatePopup(){
     📂 Export Loans (CSV)
   </button>
 
+  <!-- COLLAPSIBLE ADMIN LOAN REGISTER: CLOSED UNTIL THE ADMIN OPENS IT -->
+  <button type="button" id="adminLoanRegisterToggle" aria-expanded="false" aria-controls="adminLoanRegisterContent"
+    onclick="const p=document.getElementById('adminLoanRegisterContent');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));this.textContent=p.hidden?'📋 Open Loan Register & History':'✖ Close Loan Register & History';"
+    style="display:block;width:100%;max-width:420px;margin:14px 0;padding:13px 16px;background:#075985;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;text-align:left;">
+    📋 Open Loan Register & History
+  </button>
+  <div id="adminLoanRegisterContent" hidden style="margin:10px 0 18px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;">
   <!-- PDF DOWNLOADS: ADMIN LOAN REGISTER AND INDIVIDUAL MEMBER HISTORY -->
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
     <button type="button" onclick="downloadAdminLoansPDF()" style="padding:10px 14px;background:#075985;color:#fff;border:0;border-radius:7px;font-weight:700;cursor:pointer;">⬇ Download All Loans (PDF)</button>
@@ -3941,6 +3936,7 @@ function closeSystemUpdatePopup(){
     </tbody>
   </table>
   </div>
+  </div><!-- /adminLoanRegisterContent -->
 
   <!-- 🎲 Lucky Numbers -->
   <button onclick="togglePickedNumbers()" style="padding:10px; margin:5px; background:#1976d2; color:white; border:none; border-radius:5px; cursor:pointer;">
@@ -4341,12 +4337,7 @@ function closeSystemUpdatePopup(){
 </section>
 
 
-<!-- =========================================================
-     JSPDF
-     ========================================================= -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<!-- jsPDF and AutoTable are loaded once in the shared dependency block above. -->
 
 
 <script>
@@ -14074,18 +14065,64 @@ function startFutureFindersHomeTyping() {
   typeNextItem();
 }
 
-// Keep the visitor at the same reading position when switching website sections.
-let ffNavScrollY = window.scrollY || 0;
-function ffCaptureViewport() { ffNavScrollY = window.scrollY || 0; return ffNavScrollY; }
+// Stable navigation: new screens open at their beginning, while Previous
+// restores both the exact prior screen and the visitor's reading position.
+function ffScrollToTopStable() {
+  const root = document.documentElement;
+  const oldBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo({ left: 0, top: 0, behavior: 'auto' });
+  requestAnimationFrame(() => { root.style.scrollBehavior = oldBehavior; });
+}
 function ffRestoreViewport(y) {
   const targetY = Math.max(0, Number(y) || 0);
-  requestAnimationFrame(() => window.scrollTo({left:window.scrollX || 0, top:targetY, behavior:'auto'}));
-  setTimeout(() => window.scrollTo({left:window.scrollX || 0, top:targetY, behavior:'auto'}), 80);
+  const root = document.documentElement;
+  const oldBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  requestAnimationFrame(() => {
+    window.scrollTo({ left: 0, top: targetY, behavior: 'auto' });
+    requestAnimationFrame(() => {
+      window.scrollTo({ left: 0, top: targetY, behavior: 'auto' });
+      root.style.scrollBehavior = oldBehavior;
+    });
+  });
+  setTimeout(() => window.scrollTo({ left: 0, top: targetY, behavior: 'auto' }), 140);
+}
+
+// Keep a lightweight history of the visible website screen and scroll position.
+const ffPreviousScreenStack = [];
+function ffNavigationSnapshot() {
+  return {
+    displays: Array.from(document.querySelectorAll('section, #dashboard, #admin, #newsSection, #navButtons .nav-btn')).map(el => el.style.display),
+    scrollY: window.scrollY || window.pageYOffset || 0
+  };
+}
+function ffPushPreviousState() {
+  ffPreviousScreenStack.push(ffNavigationSnapshot());
+  const previous = document.getElementById('previousBtn');
+  if (previous) previous.style.display = 'inline-flex';
+}
+function ffUpdatePreviousButton() {
+  const previous = document.getElementById('previousBtn');
+  if (previous) previous.style.display = ffPreviousScreenStack.length ? 'inline-flex' : 'none';
+}
+function goToPreviousScreen() {
+  if (!ffPreviousScreenStack.length) return;
+  const snapshot = ffPreviousScreenStack.pop();
+  const elements = Array.from(document.querySelectorAll('section, #dashboard, #admin, #newsSection, #navButtons .nav-btn'));
+  // Hide all navigable screens first, then restore the exact prior visibility.
+  elements.forEach(el => { el.style.display = 'none'; });
+  (snapshot.displays || []).forEach((display, index) => {
+    if (elements[index]) elements[index].style.display = display;
+  });
+  ffUpdatePreviousButton();
+  if (document.getElementById('home')?.style.display === 'block') startFutureFindersHomeTyping();
+  ffRestoreViewport(snapshot.scrollY);
 }
 
 // Membership navigation: one main button opens the two membership pathways.
 function openExploreMenu(button) {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   const finishLoading = ffBeginButtonLoading(button, 'Please wait...');
   setTimeout(() => {
     if (finishLoading) finishLoading();
@@ -14096,12 +14133,13 @@ function openExploreMenu(button) {
     if (menu) menu.style.display = 'block';
     const back = document.getElementById('backBtn');
     if (back) back.style.display = 'inline-flex';
-    ffRestoreViewport(keepViewportY);
+    ffUpdatePreviousButton();
+    ffScrollToTopStable();
   }, 650);
 }
 
 function openMembershipMenu(button) {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   const finishLoading = ffBeginButtonLoading(button, 'Please wait...');
   setTimeout(() => {
     if (finishLoading) finishLoading();
@@ -14112,13 +14150,14 @@ function openMembershipMenu(button) {
     if (menu) menu.style.display = 'block';
     const back = document.getElementById('backBtn');
     if (back) back.style.display = 'inline-flex';
-    ffRestoreViewport(keepViewportY);
+    ffUpdatePreviousButton();
+    ffScrollToTopStable();
   }, 650);
 }
 
 // New Membership opens the welcome and information centre first.
 function openNewMembership() {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   document.querySelectorAll('section, #dashboard, #admin, #newsSection').forEach(el => el.style.display = 'none');
   const welcome = document.getElementById('newMemberInfo');
   const registration = document.getElementById('membership');
@@ -14126,92 +14165,90 @@ function openNewMembership() {
   if (registration) registration.style.display = 'none';
   const back = document.getElementById('backBtn');
   if (back) back.style.display = 'inline-block';
-  ffRestoreViewport(keepViewportY);
+  ffUpdatePreviousButton();
+  ffScrollToTopStable();
 }
 
 // Show the registration wizard only after the applicant clicks the registration button.
 function showNewMemberRegistration() {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   const welcome = document.getElementById('newMemberInfo');
   const registration = document.getElementById('membership');
   if (welcome) welcome.style.display = 'none';
   if (registration) registration.style.display = 'block';
-  ffRestoreViewport(keepViewportY);
+  ffUpdatePreviousButton();
+  ffScrollToTopStable();
 }
 
 // Existing members go directly to the original login form.
 function openExistingMemberLogin() {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   document.querySelectorAll('section, #dashboard, #admin, #newsSection').forEach(el => el.style.display = 'none');
   const login = document.getElementById('loginForm');
   if (login) login.style.display = 'block';
   const back = document.getElementById('backBtn');
   if (back) back.style.display = 'inline-block';
-  ffRestoreViewport(keepViewportY);
+  ffUpdatePreviousButton();
+  ffScrollToTopStable();
 }
 
 // Admin access is grouped inside the Membership menu and still uses the existing secure login screen.
 function openAdminLoginFromMembership() {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   document.querySelectorAll('section, #dashboard, #admin, #newsSection').forEach(el => el.style.display = 'none');
   const login = document.getElementById('adminLogin');
   if (login) login.style.display = 'block';
   const back = document.getElementById('backBtn');
   if (back) back.style.display = 'inline-block';
-  ffRestoreViewport(keepViewportY);
+  ffUpdatePreviousButton();
+  ffScrollToTopStable();
 }
 
 // Open the official Constitution in an on-site reader. Download remains optional.
 function openFFConstitutionPage() {
-  const keepViewportY = ffCaptureViewport();
-  document.querySelectorAll("section, #dashboard, #admin, #newsSection").forEach(sec => { sec.style.display = 'none'; });
-  document.querySelectorAll("#navButtons .nav-btn").forEach(btn => { btn.style.display = 'none'; });
+  ffPushPreviousState();
+  document.querySelectorAll('section, #dashboard, #admin, #newsSection').forEach(sec => { sec.style.display = 'none'; });
+  document.querySelectorAll('#navButtons .nav-btn').forEach(btn => { btn.style.display = 'none'; });
   const reader = document.getElementById('ffConstitutionReader');
   if (reader) reader.style.display = 'block';
   const back = document.getElementById('backBtn');
   if (back) back.style.display = 'inline-flex';
-  window.scrollTo({top:0,behavior:'auto'});
+  ffUpdatePreviousButton();
+  ffScrollToTopStable();
 }
 
-// 🔄 Simulate loading action (button + spinner + section switch)
+// Section changes always begin at the top, preventing mid-page content jumps.
 function simulateAction(button, sectionId) {
-  const keepViewportY = ffCaptureViewport();
+  ffPushPreviousState();
   const finishLoading = ffBeginButtonLoading(button, 'Please wait...');
   setTimeout(() => {
     if (finishLoading) finishLoading();
-    document.querySelectorAll("section, #dashboard, #admin, #newsSection").forEach(sec => { sec.style.display = 'none'; });
-    document.querySelectorAll("#navButtons .nav-btn").forEach(btn => { btn.style.display = 'none'; });
+    document.querySelectorAll('section, #dashboard, #admin, #newsSection').forEach(sec => { sec.style.display = 'none'; });
+    document.querySelectorAll('#navButtons .nav-btn').forEach(btn => { btn.style.display = 'none'; });
     button.style.display = 'inline-flex';
     const target = document.getElementById(sectionId);
     if (target) {
       target.style.display = 'block';
       if (sectionId === 'home') startFutureFindersHomeTyping();
       if (sectionId === 'newsSection') { loadNews(); markNewsRead(); }
-    } else { console.error("Section not found:", sectionId); }
-    const back = document.getElementById("backBtn");
+    } else { console.error('Section not found:', sectionId); }
+    const back = document.getElementById('backBtn');
     if (back) back.style.display = 'inline-flex';
-    ffRestoreViewport(keepViewportY);
+    ffUpdatePreviousButton();
+    ffScrollToTopStable();
   }, 650);
 }
 
-
-
 function showAllButtons() {
-  const keepViewportY = ffCaptureViewport();
-  // Show all nav buttons again
-  document.querySelectorAll("#navButtons .nav-btn").forEach(btn => {
-    btn.style.display = "inline-block";
-  });
-
-  // Hide the back button
-  document.getElementById("backBtn").style.display = "none";
-
-  // Hide all sections except Home
-  document.querySelectorAll("section, #dashboard, #admin, #newsSection").forEach(sec => {
-    sec.style.display = "none";
-  });
-  document.getElementById("home").style.display = "block"; // default back to Home
-  ffRestoreViewport(keepViewportY);
+  ffPreviousScreenStack.length = 0;
+  document.querySelectorAll('#navButtons .nav-btn').forEach(btn => { btn.style.display = 'inline-block'; });
+  const back = document.getElementById('backBtn');
+  if (back) back.style.display = 'none';
+  ffUpdatePreviousButton();
+  document.querySelectorAll('section, #dashboard, #admin, #newsSection').forEach(sec => { sec.style.display = 'none'; });
+  const home = document.getElementById('home');
+  if (home) home.style.display = 'block';
+  ffScrollToTopStable();
   startFutureFindersHomeTyping();
 }
 
@@ -24055,8 +24092,28 @@ document.addEventListener('DOMContentLoaded', function () {
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(retry,250));else setTimeout(retry,250);
  window.addEventListener('load',()=>setTimeout(retry,500),{once:true});
  document.addEventListener('click',e=>{if(e.target&&e.target.closest('#admin'))setTimeout(retry,200);});
- const mo=new MutationObserver(()=>{if(document.getElementById('adminLoanBody'))setup();});
- if(document.documentElement)mo.observe(document.documentElement,{childList:true,subtree:true});
+ // Watch only the Admin area, not the entire document. Batch updates to one
+ // animation frame so routine page changes do not repeatedly re-run setup().
+ let setupQueued=false;
+ const queueSetup=()=>{
+  if(setupQueued)return;
+  setupQueued=true;
+  requestAnimationFrame(()=>{setupQueued=false;setup();});
+ };
+ const admin=document.getElementById('admin');
+ if(admin&&window.MutationObserver){
+  const mo=new MutationObserver(records=>{
+   const relevant=records.some(record=>{
+    const target=record.target&&record.target.nodeType===1?record.target:record.target&&record.target.parentElement;
+    if(target&&target.closest&&target.closest('#adminLoanBody'))return true;
+    return Array.from(record.addedNodes||[]).some(node=>node.nodeType===1&&(
+     node.id==='adminLoanBody'||(node.querySelector&&node.querySelector('#adminLoanBody'))
+    ));
+   });
+   if(relevant)queueSetup();
+  });
+  mo.observe(admin,{childList:true,subtree:true});
+ }
 })();
 </script>
 
@@ -27635,8 +27692,21 @@ document.addEventListener('DOMContentLoaded', function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
   if(document.body&&window.MutationObserver){
     let queued=false;
-    new MutationObserver(()=>{
-      if(queued)return;
+    const watched='#admin table,#ffComplianceRegister,#memberContractsAdminPanel,#ffExitAdminPanel,#ffAdminRegistrationFeesPanel,#ffAdminDashboardView-registration-fees';
+    const relevantNode=node=>{
+      if(!node||node.nodeType!==1)return false;
+      if(node.matches&&node.matches(watched))return true;
+      return !!(node.querySelector&&node.querySelector(watched));
+    };
+    new MutationObserver(records=>{
+      // Ignore unrelated page mutations; only rescan when one of the target
+      // registers or its table contents actually changes.
+      const relevant=records.some(record=>{
+        const target=record.target&&record.target.nodeType===1?record.target:record.target&&record.target.parentElement;
+        return !!(target&&target.closest&&target.closest(watched)) ||
+          Array.from(record.addedNodes||[]).some(relevantNode);
+      });
+      if(!relevant||queued)return;
       queued=true;
       requestAnimationFrame(()=>{queued=false;scan();});
     }).observe(document.body,{childList:true,subtree:true});
