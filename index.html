@@ -13803,26 +13803,27 @@ const members = {
         repaymentPeriod: "1 MONTH",
         repaymentAmount: 2300,
         monthlyRepay: 2300,
-        amountPaid: 1000,
-        balance: 1300,
-        latePenalty: 240,
-        latePenaltyPaid: 0,
+        amountPaid: 2300,
+        balance: 0,
+        latePenalty: 250,
+        latePenaltyPaid: 250,
         date: "10/10/2026",
         firstRepaymentDate: "10/11/2026",
         finalRepaymentDate: "10/11/2026",
-        lastPaymentDate: "06/11/2026",
+        lastPaymentDate: "02/12/2026",
         paymentHistory: [
-          { date: "06/11/2026", amount: 1000, note: "Repayment received" }
+          { date: "06/11/2026", amount: 1000, note: "Partial loan repayment received." },
+          { date: "02/12/2026", amount: 1550, note: "Final settlement received: KSh 1,300 outstanding loan repayment plus KSh 250 late penalty. Loan and penalty fully cleared." }
         ],
-        status: "APPROVED",
-        reason: "PARTIALLY REPAID — KSH 1,000 RECEIVED ON 06/11/2026. KSH 1,300 LOAN BALANCE OUTSTANDING; KSH 240 LATE PAYMENT FINE — UPDATED IN THE OFFICIAL LOAN PENALTY REGISTER.",
+        status: "APPROVED — FULLY CLEARED",
+        reason: "FULLY CLEARED ON 02/12/2026 — KSH 1,300 FINAL LOAN BALANCE PLUS KSH 250 LATE PENALTY RECEIVED (KSH 1,550 TOTAL). LOAN BALANCE KSH 0; LATE PENALTY PAID IN FULL; NO OUTSTANDING AMOUNT.",
         repaymentSchedule: [
           {
             month: 1,
             dueDate: "10/11/2026",
             amountDue: 2300,
-            amountPaid: 1000,
-            status: "PARTIALLY PAID — OVERDUE"
+            amountPaid: 2300,
+            status: "PAID IN FULL — 02/12/2026"
           }
         ]
       }
@@ -20561,8 +20562,8 @@ const HARDCODED_LOAN_DECISIONS = {
   },
   "FF-0746989737-261010": {
     "applicationDecision": "APPROVED",
-    "repaymentStatus": "OVERDUE — PARTIALLY REPAID",
-    "decisionReason": "PARTIALLY REPAID — KSH 1,000 RECEIVED ON 06/11/2026. KSH 1,300 LOAN BALANCE OUTSTANDING; KSH 210 LATE PAYMENT FINE ACCRUED AS AT 01/12/2026 AT KSH 10 PER DAY."
+    "repaymentStatus": "FULLY REPAID WITH PENALTY",
+    "decisionReason": "FULLY CLEARED ON 02/12/2026 — KSH 1,300 FINAL LOAN BALANCE PLUS KSH 250 LATE PENALTY RECEIVED (KSH 1,550 TOTAL). LOAN BALANCE KSH 0; LATE PENALTY PAID IN FULL; NO OUTSTANDING AMOUNT."
   },
   "FF-0757905172-261108": {
     "applicationDecision": "APPROVED",
@@ -20653,8 +20654,11 @@ function getLoanApplications() {
   // Code-managed records always win: status, dates, repayments and reason
   // must match what the administrator entered in the member record in code.
   const shared = [...sharedById.values()].map(app => ({
-    ...app,
-    ...(localById.get(String(app.id)) || {})
+    // Browser-local copies may contain stale repayment amounts or penalty
+    // balances. Apply them first, then let the published code-managed record
+    // take final precedence so every device sees the official figures.
+    ...(localById.get(String(app.id)) || {}),
+    ...app
   }));
   const sharedIds = new Set(shared.map(app => String(app.id)));
   const browserOnly = localApplications.filter(app => !app || !app.id || !sharedIds.has(String(app.id)));
@@ -20748,7 +20752,9 @@ function loadLoanApplications() {
     const totalRepayment = Number(app.repaymentAmount ?? app.totalRepayment ?? app.requestedAmount ?? 0);
     const amountPaid = Number(app.amountPaid ?? app.paid ?? 0);
     const penaltyDetails = getLoanPenaltyDetails(app);
-    const balance = Number(app.balance ?? Math.max(0, totalRepayment - amountPaid)) + penaltyDetails.penalty;
+    const penaltyPaid = Math.min(penaltyDetails.penalty, Math.max(0, Number(app.penaltyPaid ?? app.latePenaltyPaid ?? 0) || 0));
+    const outstandingPenalty = Math.max(0, penaltyDetails.penalty - penaltyPaid);
+    const balance = Number(app.balance ?? Math.max(0, totalRepayment - amountPaid)) + outstandingPenalty;
     const schedule = Array.isArray(app.repaymentSchedule) && app.repaymentSchedule.length
       ? `<details style="min-width:180px;text-align:left;"><summary style="cursor:pointer;color:#155e75;">View schedule (${app.repaymentSchedule.length})</summary><div style="padding:6px 0;">${app.repaymentSchedule.map((item, i) => {
           const itemPenalty = getLoanPenaltyDetails({ repaymentSchedule: [item] });
@@ -20762,7 +20768,7 @@ function loadLoanApplications() {
       <td>${money(app.requestedAmount ?? app.amount)}</td>
       <td>${esc(app.idNumber || "—")}</td>
       <td>${esc(app.repaymentPeriod || "—")}</td>
-      <td>${money(totalRepayment)}<br><small>Paid: ${money(amountPaid)}<br>Late penalty: <span style="color:${penaltyDetails.penalty ? '#c62828' : '#64748b'};">${money(penaltyDetails.penalty)}</span><br>Balance incl. penalty: ${money(balance)}</small></td>
+      <td>${money(totalRepayment)}<br><small>Paid: ${money(amountPaid)}<br>Late penalty charged: <span style="color:${penaltyDetails.penalty ? '#64748b' : '#64748b'};">${money(penaltyDetails.penalty)}</span><br>Late penalty paid: ${money(penaltyPaid)}<br>Penalty outstanding: ${money(outstandingPenalty)}<br>Balance incl. penalty: ${money(balance)}</small></td>
       <td>${esc(app.date || "—")}<br><small>First: ${esc(firstDate)}<br>Final: ${esc(finalDate)}</small></td>
       <td style="font-weight:bold;color:${statusColor};"><div>${esc(app.hardcodedApplicationDecision || status)}</div><small style="display:block;color:#334155;font-weight:600;margin-top:4px;">Repayment: ${esc(app.hardcodedRepaymentStatus || "STATUS NOT RECORDED")}</small>${(app.hardcodedDecisionReason || app.reason) ? `<small style="display:block;color:#555;font-weight:normal;margin-top:4px;">Reason: ${esc(app.hardcodedDecisionReason || app.reason)}</small>` : ""}<small style="display:block;color:#64748b;font-weight:normal;margin-top:4px;">Hardcoded in website records</small></td>
       <td>${schedule}</td>
@@ -22967,7 +22973,7 @@ function showMyLoans(options = {}) {
     // the excess as penalty paid, not as principal or interest repayment.
     const inferredPenaltyPaid = Math.min(penalty, Math.max(0, rawPaid - expected));
     const penaltyPaid = Math.min(penalty, Math.max(0, Number(loan.penaltyPaid ?? loan.latePenaltyPaid ?? inferredPenaltyPaid) || 0));
-    const loanPaid = Math.min(expected, Math.max(0, rawPaid - penaltyPaid));
+    const loanPaid = Math.min(expected, rawPaid);
     const principalPaid = expected > 0 ? Math.min(principal, loanPaid * (principal / expected)) : 0;
     const interestPaid = Math.min(interest, Math.max(0, loanPaid - principalPaid));
     const principalOwing = Math.max(0, principal - principalPaid);
@@ -22988,7 +22994,7 @@ function showMyLoans(options = {}) {
   });
   const summaryMoney = value => `KSh ${Number(value || 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const summaryCard = (label, value) => `<div style="padding:12px;border:1px solid #dbe4ec;border-radius:10px;background:#fff;min-width:0;"><div style="font-size:12px;color:#64748b;font-weight:700;">${label}</div><div style="font-size:18px;font-weight:800;color:#183b56;margin-top:5px;overflow-wrap:anywhere;">${value}</div></div>`;
-  const memberLoanSummaryHtml = `<section id="ffMemberLoanFinancialSummary" data-inline-calculated="true" style="display:block;width:100%;box-sizing:border-box;margin:16px 0;padding:16px;border:2px solid #16845b;border-radius:12px;background:#f1fbf5;clear:both;"><h3 style="display:block;margin:0 0 10px;color:#087f5b;font-size:20px;">📊 My Loan Financial Summary — ${String(name).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))} <span style="font-size:12px;color:#64748b;">View-Only 🔒</span></h3><p style="font-size:13px;color:#52616b;margin:0 0 12px;">Automatically calculated from approved loan records entered under this member in the website code.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">${summaryCard('Total loans taken', loanTotals.count)}${summaryCard('Total principal borrowed', summaryMoney(loanTotals.principal))}${summaryCard('Total interest charged', summaryMoney(loanTotals.interest))}${summaryCard('Total repayment expected', summaryMoney(loanTotals.expected))}${summaryCard('Total repayments received', summaryMoney(loanTotals.received))}${summaryCard('Principal recovered', summaryMoney(loanTotals.principalRecovered))}${summaryCard('Interest returned', summaryMoney(loanTotals.interestReturned))}${summaryCard('Outstanding principal', summaryMoney(loanTotals.outstandingPrincipal))}${summaryCard('Outstanding interest', summaryMoney(loanTotals.outstandingInterest))}${summaryCard('Total outstanding balance', summaryMoney(loanTotals.outstanding))}</div><h4 style="margin:16px 0 8px;color:#087f5b;font-size:14px;">Late Penalties — Recorded Separately</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">${summaryCard('Late penalty charged', summaryMoney(loanTotals.penaltyCharged))}${summaryCard('Late penalty paid', summaryMoney(loanTotals.penaltyPaid))}${summaryCard('Outstanding late penalty', summaryMoney(loanTotals.penaltyOutstanding))}</div></section>`;
+  const memberLoanSummaryHtml = `<section id="ffMemberLoanFinancialSummary" data-inline-calculated="true" style="display:block;width:100%;box-sizing:border-box;margin:16px 0;padding:16px;border:2px solid #16845b;border-radius:12px;background:#f1fbf5;clear:both;"><h3 style="display:block;margin:0 0 10px;color:#087f5b;font-size:20px;">📊 My Loan Financial Summary — ${String(name).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))} <span style="font-size:12px;color:#64748b;">View-Only 🔒</span></h3><p style="font-size:13px;color:#52616b;margin:0 0 12px;">Automatically calculated from approved loan records entered under this member in the website code.</p>${loanTotals.count > 0 && loanTotals.outstanding <= 0.009 && loanTotals.penaltyOutstanding <= 0.009 ? `<div role="status" style="margin:0 0 14px;padding:12px 14px;border:1px solid #86c9a5;border-radius:10px;background:#e8f7ee;color:#14532d;font-weight:800;text-align:center;">✓ LOAN STATUS: FULLY CLEARED — ALL LOAN REPAYMENTS AND LATE PENALTIES HAVE BEEN SETTLED.</div>` : ''}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">${summaryCard('Total loans taken', loanTotals.count)}${summaryCard('Total principal borrowed', summaryMoney(loanTotals.principal))}${summaryCard('Total interest charged', summaryMoney(loanTotals.interest))}${summaryCard('Total repayment expected', summaryMoney(loanTotals.expected))}${summaryCard('Total repayments received', summaryMoney(loanTotals.received))}${summaryCard('Principal recovered', summaryMoney(loanTotals.principalRecovered))}${summaryCard('Interest returned', summaryMoney(loanTotals.interestReturned))}${summaryCard('Outstanding principal', summaryMoney(loanTotals.outstandingPrincipal))}${summaryCard('Outstanding interest', summaryMoney(loanTotals.outstandingInterest))}${summaryCard('Total outstanding balance', summaryMoney(loanTotals.outstanding))}</div><h4 style="margin:16px 0 8px;color:#087f5b;font-size:14px;">Late Penalties — Recorded Separately</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">${summaryCard('Late penalty charged', summaryMoney(loanTotals.penaltyCharged))}${summaryCard('Late penalty paid', summaryMoney(loanTotals.penaltyPaid))}${summaryCard('Outstanding late penalty', summaryMoney(loanTotals.penaltyOutstanding))}</div>${loanTotals.count > 0 && loanTotals.outstanding <= 0.009 && loanTotals.penaltyOutstanding <= 0.009 ? `<p style="margin:16px 0 0;text-align:center;color:#52616b;font-size:12px;font-weight:700;">🌟 FOUNDER: BONIFACE KAISER 🌟</p>` : ''}</section>`;
   const safe = value => String(value ?? "—")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -23007,7 +23013,9 @@ function showMyLoans(options = {}) {
       loan.requestedAmount ?? loan.amount ?? 0);
     const amountPaid = Number(loan.amountPaid ?? loan.paid ?? 0);
     const penaltyDetails = getLoanPenaltyDetails(loan);
-    const balance = Number(loan.balance ?? Math.max(0, totalRepayment - amountPaid)) + penaltyDetails.penalty;
+    const penaltyPaid = Math.min(penaltyDetails.penalty, Math.max(0, Number(loan.penaltyPaid ?? loan.latePenaltyPaid ?? 0) || 0));
+    const outstandingPenalty = Math.max(0, penaltyDetails.penalty - penaltyPaid);
+    const balance = Number(loan.balance ?? Math.max(0, totalRepayment - amountPaid)) + outstandingPenalty;
     const schedule = Array.isArray(loan.repaymentSchedule) && loan.repaymentSchedule.length
       ? `<details style="min-width:180px;text-align:left;">
           <summary style="cursor:pointer;color:#155e75;">View schedule (${loan.repaymentSchedule.length})</summary>
@@ -23033,7 +23041,7 @@ function showMyLoans(options = {}) {
       <td>${money(loan.requestedAmount ?? loan.amount)}</td>
       <td>${safe(loan.idNumber || "—")}</td>
       <td>${safe(loan.repaymentPeriod || "—")}</td>
-      <td>${money(totalRepayment)}<br><small>Paid: ${money(amountPaid)}<br>Late penalty: <span style="color:${penaltyDetails.penalty ? '#c62828' : '#64748b'};">${money(penaltyDetails.penalty)}</span><br>Balance incl. penalty: ${money(balance)}</small></td>
+      <td>${money(totalRepayment)}<br><small>Paid: ${money(amountPaid)}<br>Late penalty charged: ${money(penaltyDetails.penalty)}<br>Late penalty paid: ${money(penaltyPaid)}<br>Penalty outstanding: ${money(outstandingPenalty)}<br>Balance incl. penalty: ${money(balance)}</small></td>
       <td>${dateText(loan.date)}<br><small>First: ${dateText(firstDate)}<br>Final: ${dateText(finalDate)}</small></td>
       <td style="font-weight:bold;color:${statusColor};">${safe(status)}
         ${loan.reason ? `<br><small style="color:#555;font-weight:normal;">Reason: ${safe(loan.reason)}</small>` : ""}
@@ -26154,7 +26162,7 @@ async function downloadIndividualSavingsReportsPDF() {
         const rawPaid=Math.max(0,Number(loan.amountPaid??loan.paid??0)||0);
         const inferredPenaltyPaid=Math.min(penalty,Math.max(0,rawPaid-expected));
         const penaltyPaid=Math.min(penalty,Math.max(0,Number(loan.penaltyPaid??loan.latePenaltyPaid??inferredPenaltyPaid)||0));
-        const paid=Math.min(expected,Math.max(0,rawPaid-penaltyPaid));
+        const paid=Math.min(expected,rawPaid);
         const principalPaid=expected>0?Math.min(principal,paid*(principal/expected)):0;
         const interestPaid=Math.min(interest,Math.max(0,paid-principalPaid));
         t.count++;t.principal+=principal;t.interest+=interest;t.expected+=expected;t.received+=paid;
