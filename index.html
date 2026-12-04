@@ -11021,7 +11021,7 @@ calculate2025();
 <td><input type="number" value="10915"></td>
 <td><input type="number" value="4000"></td>
 <td><input type="number" value="8800"></td>
-<td><input type="number" value="0"></td>
+<td><input type="number" value="4020"></td>
 <td class="rowTotal">0</td>
 <td class="saved2026">0</td>
 <td class="reward2026">0</td>
@@ -11062,12 +11062,13 @@ calculate2025();
 <td><input type="number" value="470"></td>
 <td><input type="number" value="100"></td>
 <td><input type="number" value="180"></td>
-<td><input type="number" value="70"></td>
+<td><input type="number" value="110"></td>
 <td class="rowTotal">0</td>
 <td class="saved2026">0</td>
 <td class="reward2026">0</td>
 <td class="paymentStatus">PENDING</td>
 </tr>
+<tr>
 <td>ANN KEMUNTO</td>
 <td><input type="number" value="0"></td>
 <td><input type="number" value="0"></td>
@@ -11087,6 +11088,7 @@ calculate2025();
 <td class="reward2026">0</td>
 <td class="paymentStatus">PENDING</td>
 </tr>
+<tr>
 <td>JOEL EGESA</td>
 <td><input type="number" value="0"></td>
 <td><input type="number" value="0"></td>
@@ -11100,12 +11102,13 @@ calculate2025();
 <td><input type="number" value="1500"></td>
 <td><input type="number" value="2500"></td>
 <td><input type="number" value="10000"></td>
-<td><input type="number" value="0"></td>
+<td><input type="number" value="2500"></td>
 <td class="rowTotal">0</td>
 <td class="saved2026">0</td>
 <td class="reward2026">0</td>
 <td class="paymentStatus">PENDING</td>
 </tr>
+<tr>
 <td>BOAZ KOKONYA</td>
 <td><input type="number" value="0"></td>
 <td><input type="number" value="0"></td>
@@ -11353,14 +11356,13 @@ function ffNormalizeRewardMemberName(name) {
 }
 
 function ffRewardPaymentRecord(memberName) {
-  // 2026 Reward Back has NOT been paid. Keep all 2026 receipt records
-  // unavailable until Admin explicitly updates this release after payment.
-  return null;
+  const key = ffNormalizeRewardMemberName(memberName);
+  const records = window.FF_YEARLY_REWARD_PAYMENTS || {};
+  const record = records[key];
+  return record && String(record.status || '').toLowerCase() === 'paid' ? record : null;
 }
 
 window.downloadFFYearlyRewardReceipt = async function(memberName, amount, rowTotal) {
-  alert("The 2026 Reward Back payment has not yet been made. The receipt will be enabled only after the payment is completed and officially recorded by Admin.");
-  return;
   const payment = ffRewardPaymentRecord(memberName);
   if (!payment) {
     alert("A receipt is available only after Admin has recorded the reward payment as Paid.");
@@ -11543,7 +11545,7 @@ function calculate2026() {
     // Reward rules retained from the existing page
     let rewardRate = 0;
     if (rewardBase >= 1500 && activeMonths >= 10) {
-      rewardRate = 0.75;
+      rewardRate = 0.70;
     } else if (rewardBase >= 1500 && activeMonths >= 6) {
       rewardRate = 0.70;
     } else if (rewardBase >= 1000) {
@@ -11583,12 +11585,12 @@ function calculate2026() {
         statusCell.style.fontWeight = "700";
         row.style.backgroundColor = "#fffbeb";
       } else if (rewardBase >= 1500) {
-        statusCell.innerHTML = "🟢 <strong>YOU ARE ELIGIBLE</strong><br><small>Your savings will be paid by 15th December 2026.</small>";
+        statusCell.innerHTML = "🎉 <strong>APPROVED FOR DECEMBER PAYOUT</strong><br><small>Your savings payout is scheduled for 15 December 2026. Thank you for saving with Future Finders!</small>";
         statusCell.style.color = "";
         statusCell.style.backgroundColor = "";
         row.style.backgroundColor = "";
       } else if (rewardBase >= 1000) {
-        statusCell.innerHTML = "🟡 <strong>YOU ARE PARTIALLY ELIGIBLE</strong><br><small>Your savings will be paid by 15th December 2026.</small>";
+        statusCell.innerHTML = "🌟 <strong>PARTIAL PAYOUT APPROVED</strong><br><small>Your approved savings payout is scheduled for 15 December 2026. Thank you for being part of Future Finders!</small>";
         statusCell.style.color = "";
         statusCell.style.backgroundColor = "";
         row.style.backgroundColor = "";
@@ -24213,8 +24215,99 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
-</body>
-</html>
+<script id="ff-december-2026-payout-centre">
+
+(function(){
+  const norm = value => String(value||'').trim().replace(/\s+/g,' ').toUpperCase();
+  const esc = value => String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const money = value => 'KSh '+Number(value||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const parseMoney = value => Number(String(value||'').replace(/[^0-9.-]/g,''))||0;
+  let selected = null;
+  function rows(){
+    // Recalculate from the authoritative savings table, but never let a legacy
+    // calculation/display issue leave the new admin panel completely blank.
+    try{if(typeof window.calculate2026==='function')window.calculate2026();}
+    catch(error){console.warn('Payout Centre: calculate2026 could not refresh values; using the latest rendered table values.',error);}
+    const table=document.getElementById('table2026');
+    if(!table)throw new Error('The existing 2026 Contributions & Savings table (#table2026) was not found.');
+    return Array.from(table.querySelectorAll('tbody tr')).map(row=>{
+      const name=norm(row.cells[0]?.textContent);
+      const statusCell=row.querySelector('.paymentStatus');
+      const raw=String(statusCell?.innerText||statusCell?.textContent||'').toUpperCase();
+      const paid=typeof window.ffRewardPaymentRecord==='function'?window.ffRewardPaymentRecord(name):null;
+      const reward=parseMoney(row.querySelector('.reward2026')?.textContent);
+      const saved=parseMoney(row.querySelector('.saved2026')?.textContent);
+      let status='NOT ELIGIBLE';
+      if(paid)status='PAID';
+      else if(raw.includes('DEFERRED'))status='DEFERRED TO 2027';
+      else if(raw.includes('PARTIAL PAYOUT APPROVED'))status='PARTIAL PAYOUT APPROVED';
+      else if(raw.includes('APPROVED FOR DECEMBER PAYOUT'))status='APPROVED FOR DECEMBER PAYOUT';
+      else if(raw.includes('NO SAVINGS'))status='NO SAVINGS YET';
+      else if(raw.includes('NOT ELIGIBLE'))status='NOT ELIGIBLE';
+      const approved=['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED','PAID'].includes(status);
+      return {name,status,amount:approved?(paid?Number(paid.paidAmount||reward):reward):0,reward,saved,paid,row};
+    }).filter(r=>r.name && r.row.querySelector('.reward2026'));
+  }
+  function card(label,value,note){return `<div style="padding:13px;border:1px solid #dbe5e9;border-radius:11px;background:#f8fbfc;"><div style="font-size:11px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.04em;">${esc(label)}</div><div style="font-size:22px;font-weight:850;color:#15384a;margin-top:5px;">${esc(value)}</div><div style="font-size:11px;color:#64748b;margin-top:3px;">${esc(note||'')}</div></div>`;}
+  function statusColor(status){return status==='PAID'?'#166534':status==='APPROVED FOR DECEMBER PAYOUT'?'#075985':status==='PARTIAL PAYOUT APPROVED'?'#92400e':status==='DEFERRED TO 2027'?'#854d0e':'#64748b';}
+  function render(host){
+    if(!host)return;
+    let all=[];
+    try{all=rows();}
+    catch(error){
+      console.error('December Payout Centre data error:',error);
+      host.innerHTML='<section style="padding:18px;border:1px solid #fecaca;border-radius:11px;background:#fef2f2;color:#991b1b;"><h2 style="margin:0 0 8px;">🎁 December 2026 Payout Centre</h2><b>The payout records could not be read.</b><p style="margin:8px 0;">'+esc(error&&error.message||error)+'</p><p style="margin:0;">The centre needs the existing 2026 Contributions & Savings table to be present on this page. No financial records have been changed.</p></section>';
+      return;
+    }
+    const eligible=all.filter(r=>['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED','PAID'].includes(r.status));
+    const paid=all.filter(r=>r.status==='PAID');
+    const unpaid=eligible.filter(r=>r.status!=='PAID');
+    const approvedTotal=eligible.reduce((n,r)=>n+r.amount,0);
+    const paidTotal=paid.reduce((n,r)=>n+r.amount,0);
+    const outstanding=unpaid.reduce((n,r)=>n+r.amount,0);
+    host.innerHTML=`<section style="width:100%;box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;"><div><h2 style="margin:0;color:#12384a;font-size:22px;">🎁 December 2026 Payout Centre</h2><p style="margin:6px 0 0;color:#64748b;line-height:1.5;">Live from the existing 2026 Contributions & Savings table. Payout amounts below are read from each member's Reward Back column. Scheduled payment date: <b>15 December 2026</b>.</p></div><button type="button" onclick="ffRenderDecemberPayoutCentre(document.getElementById('ffDecemberPayoutCentreHost'))" style="border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;padding:9px 12px;font-weight:700;cursor:pointer;">↻ Refresh figures</button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px;">${card('Approved payout total',money(approvedTotal),eligible.length+' approved / paid members')}${card('Paid so far',money(paidTotal),paid.length+' confirmed payments')}${card('Outstanding payout',money(outstanding),unpaid.length+' awaiting payment')}${card('Deferred to 2027',all.filter(r=>r.status==='DEFERRED TO 2027').length,'Not included in December payout')}</div>
+      <div style="padding:13px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-size:13px;line-height:1.55;margin-bottom:15px;"><b>Important:</b> This centre reads the live contribution table. To confirm a payment, enter the actual payment details below and prepare a hard-coded record. The record becomes official and appears on the member side only after it is added to <code>FF_YEARLY_REWARD_PAYMENTS</code> in the website source and the updated <code>index.html</code> is published. Do not mark a payment Paid before the money is sent and verified.</div>
+      <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;"><table style="width:100%;min-width:850px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#12384a;color:#fff;text-align:left;"><th style="padding:11px;">No.</th><th style="padding:11px;">Member</th><th style="padding:11px;">Payout decision</th><th style="padding:11px;text-align:right;">Reward Back amount</th><th style="padding:11px;">Payment date</th><th style="padding:11px;">Transaction reference</th><th style="padding:11px;">Action</th></tr></thead><tbody>${all.map((r,i)=>`<tr style="background:${i%2?'#f8fafc':'#fff'};border-top:1px solid #e2e8f0;"><td style="padding:10px;">${i+1}</td><td style="padding:10px;font-weight:750;">${esc(r.name)}</td><td style="padding:10px;color:${statusColor(r.status)};font-weight:800;">${esc(r.status)}</td><td style="padding:10px;text-align:right;font-weight:750;">${money(r.amount||r.reward)}</td><td style="padding:10px;">${esc(r.paid?.paidDate||'—')}</td><td style="padding:10px;">${esc(r.paid?.transactionReference||'—')}</td><td style="padding:10px;">${['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED'].includes(r.status)?`<button type="button" onclick="ffSelectDecemberPayout(${JSON.stringify(r.name)},${Number(r.amount)})" style="border:0;border-radius:7px;background:#166534;color:#fff;padding:8px 10px;font-weight:700;cursor:pointer;">Prepare payment record</button>`:r.status==='PAID'?`<button type="button" onclick="downloadFFYearlyRewardReceipt(${JSON.stringify(r.name)},${Number(r.amount)},0)" style="border:0;border-radius:7px;background:#166534;color:#fff;padding:8px 10px;font-weight:700;cursor:pointer;">Download receipt</button>`:'—'}</td></tr>`).join('')}</tbody></table></div>
+      <div id="ffDecemberPayoutEditor" style="margin-top:18px;padding:16px;border:1px solid #d6e3e8;border-radius:12px;background:#fbfdfe;"><h3 style="margin:0 0 8px;color:#12384a;">Record a confirmed payment</h3><p style="margin:0;color:#64748b;font-size:13px;">Select an approved member from the table. Enter the actual payment details to generate the official hard-coded record.</p><div id="ffDecemberPayoutFormHost" style="margin-top:12px;color:#64748b;">Choose “Prepare payment record” beside an approved member.</div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button type="button" onclick="ffDownloadDecemberPayoutReport()" style="border:0;border-radius:8px;background:#12384a;color:#fff;padding:10px 14px;font-weight:750;cursor:pointer;">⬇ Download payout report (PDF)</button><button type="button" onclick="ffCopyDecemberPayoutSummary()" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12384a;padding:10px 14px;font-weight:750;cursor:pointer;">Copy payout summary</button></div>
+    </section>`;
+  }
+  window.ffRenderDecemberPayoutCentre=render;
+  window.ffSelectDecemberPayout=function(name,amount){
+    selected={name:norm(name),amount:Number(amount)||0};
+    const host=document.getElementById('ffDecemberPayoutFormHost');if(!host)return;
+    const safe=esc(selected.name);
+    host.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px;"><label style="font-size:12px;font-weight:750;color:#334155;">Member<input id="ffDecPayMember" value="${safe}" readonly style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;"></label><label style="font-size:12px;font-weight:750;color:#334155;">Approved payout amount (KSh)<input id="ffDecPayAmount" type="number" min="0.01" step="0.01" value="${selected.amount.toFixed(2)}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;"></label><label style="font-size:12px;font-weight:750;color:#334155;">Actual payment date<input id="ffDecPayDate" type="date" value="" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;"></label><label style="font-size:12px;font-weight:750;color:#334155;">Payment method<select id="ffDecPayMethod" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;"><option>M-Pesa</option><option>Bank Transfer</option><option>Cash</option><option>Other</option></select></label><label style="font-size:12px;font-weight:750;color:#334155;grid-column:1/-1;">Actual transaction reference<input id="ffDecPayReference" placeholder="Enter the real M-Pesa / bank / receipt reference" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;"></label><label style="font-size:12px;font-weight:750;color:#334155;">Receipt number<input id="ffDecPayReceipt" value="FFC-RWD-2026-${selected.name.replace(/[^A-Z0-9]/g,'').slice(0,10)}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;"></label></div><button type="button" onclick="ffGenerateDecemberPaymentRecord()" style="margin-top:13px;border:0;border-radius:8px;background:#166534;color:#fff;padding:11px 15px;font-weight:800;cursor:pointer;">Generate hard-coded payment record</button><div id="ffDecemberPayoutCode" style="margin-top:12px;"></div>`;
+    document.getElementById('ffDecemberPayoutEditor')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  window.ffGenerateDecemberPaymentRecord=function(){
+    if(!selected)return;
+    const amount=Number(document.getElementById('ffDecPayAmount')?.value||0);
+    const date=document.getElementById('ffDecPayDate')?.value||'';
+    const method=document.getElementById('ffDecPayMethod')?.value||'';
+    const reference=document.getElementById('ffDecPayReference')?.value.trim()||'';
+    const receipt=document.getElementById('ffDecPayReceipt')?.value.trim()||'';
+    if(!(amount>0)||!date||!method||!reference||!receipt){alert('Enter the actual amount, payment date, method, transaction reference and receipt number.');return;}
+    if(Math.abs(amount-selected.amount)>0.01){alert('This record confirms a full payout only. Enter the exact approved Reward Back amount. A partial payment should not be marked PAID.');return;}
+    const dateLabel=new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+    const record={status:'Paid',paidAmount:amount,paidDate:dateLabel,paymentMethod:method,transactionReference:reference,receiptNumber:receipt,recordedBy:'Future Finders Chama Group Administration'};
+    const snippet=JSON.stringify(selected.name)+': '+JSON.stringify(record,null,2).replace(/^/gm,'  ').trimStart()+',';
+    const host=document.getElementById('ffDecemberPayoutCode');
+    host.innerHTML=`<div style="padding:12px;border:1px solid #86efac;border-radius:9px;background:#f0fdf4;color:#14532d;"><b>Payment record prepared — not yet published.</b><p style="font-size:12px;line-height:1.5;">Copy this entry into <code>window.FF_YEARLY_REWARD_PAYMENTS</code> in the website source, then publish the updated <code>index.html</code>. The member-side status and receipt will update after publication.</p><textarea id="ffDecPayCodeText" readonly style="width:100%;min-height:150px;box-sizing:border-box;padding:10px;border:1px solid #bbf7d0;border-radius:7px;font-family:monospace;font-size:12px;">${esc(snippet)}</textarea><button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('ffDecPayCodeText').value).then(()=>alert('Payment record copied. Add it to the website source and publish.')).catch(()=>{document.getElementById('ffDecPayCodeText').select();alert('Select and copy the payment record.');})" style="margin-top:9px;border:0;border-radius:7px;background:#166534;color:#fff;padding:9px 12px;font-weight:750;cursor:pointer;">Copy payment record</button></div>`;
+  };
+  window.ffDownloadDecemberPayoutReport=function(){
+    const data=rows();if(!window.jspdf?.jsPDF){alert('PDF service is unavailable. Please check the internet connection and try again.');return;}
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});const W=doc.internal.pageSize.getWidth();
+    doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('FUTURE FINDERS CHAMA GROUP',W/2,15,{align:'center'});doc.setFontSize(12);doc.text('DECEMBER 2026 PAYOUT REGISTER',W/2,22,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Scheduled payout date: 15 December 2026  |  Generated: '+new Date().toLocaleDateString('en-GB'),W/2,29,{align:'center'});
+    let y=40;const cols=[12,22,83,139,177,222];const heads=['No.','Member','Payout status','Approved / paid (KSh)','Payment date','Transaction reference'];doc.setFillColor(18,56,74);doc.setTextColor(255,255,255);doc.rect(10,y-6,W-20,9,'F');heads.forEach((h,i)=>doc.text(h,cols[i],y,{maxWidth:i===5?55: i===3?38: i===2?52:60}));y+=8;
+    data.forEach((r,i)=>{if(y>185){doc.addPage();y=18;}doc.setTextColor(35,48,60);doc.setFontSize(8);const vals=[String(i+1),r.name,r.status,(r.amount||r.reward).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}),r.paid?.paidDate||'—',r.paid?.transactionReference||'—'];vals.forEach((v,j)=>doc.text(String(v),cols[j],y,{maxWidth:j===5?55:j===3?38:j===2?52:60}));doc.setDrawColor(220,228,234);doc.line(10,y+2,W-10,y+2);y+=8;});
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('This register is generated from the existing 2026 Contributions & Savings table. A payout is marked PAID only where a hard-coded payment record exists.',10,199,{maxWidth:W-20});doc.save('Future-Finders-December-2026-Payout-Register.pdf');
+  };
+  window.ffCopyDecemberPayoutSummary=function(){const data=rows();const lines=['FUTURE FINDERS CHAMA GROUP — DECEMBER 2026 PAYOUT REGISTER','Scheduled date: 15 December 2026',''];data.forEach(r=>lines.push(`${r.name} | ${r.status} | KSh ${(r.amount||r.reward).toLocaleString('en-KE')}`));const total=data.filter(r=>['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED','PAID'].includes(r.status)).reduce((n,r)=>n+r.amount,0);lines.push('',`Approved payout total: KSh ${total.toLocaleString('en-KE')}`);const value=lines.join('\n');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>alert('Payout summary copied.')).catch(()=>prompt('Copy payout summary:',value));else prompt('Copy payout summary:',value);};
+})();
+</script>
 
 
 <script>
@@ -24765,7 +24858,8 @@ async function downloadIndividualSavingsReportsPDF() {
       {key:'loan-penalties',label:'⚠️ VIEW ALL MEMBERS’ LOAN PENALTIES SUMMARY ＋',color:'#991b1b'},
       {key:'savings',label:'💰 VIEW ALL MEMBERS’ CONTRIBUTIONS & SAVINGS (2025–2027) ＋',color:'#087f5b'},
       {key:'registration-fees',label:'💳 REGISTRATION FEES — PAID & UNPAID ＋',color:'#7c3aed'},
-      {key:'interest-distribution',label:'💹 INTEREST DISTRIBUTION & MMF RETURNS ＋',color:'#047857'}
+      {key:'interest-distribution',label:'💹 INTEREST DISTRIBUTION & MMF RETURNS ＋',color:'#047857'},
+      {key:'december-payouts',label:'🎁 DECEMBER 2026 PAYOUT CENTRE ＋',color:'#166534'}
     ];
     const panes={};
     views.forEach(v=>{
@@ -24818,6 +24912,20 @@ async function downloadIndividualSavingsReportsPDF() {
           if(typeof window.ffRenderAdminLoanPenaltyReport==='function')window.ffRenderAdminLoanPenaltyReport();
           else if(table)table.innerHTML='<p style="padding:14px;color:#b91c1c;">The loan penalty report could not be loaded. Please refresh the Admin Dashboard.</p>';
         }
+        if(v.key==='december-payouts'){
+          let payoutHost=pane.querySelector('#ffDecemberPayoutCentreHost');
+          if(!payoutHost){payoutHost=document.createElement('div');payoutHost.id='ffDecemberPayoutCentreHost';pane.appendChild(payoutHost);}
+          payoutHost.hidden=false;
+          payoutHost.style.setProperty('display','block','important');
+          payoutHost.style.setProperty('visibility','visible','important');
+          payoutHost.style.setProperty('width','100%','important');
+          if(typeof window.ffRenderDecemberPayoutCentre==='function'){
+            try{window.ffRenderDecemberPayoutCentre(payoutHost);}
+            catch(error){console.error('December Payout Centre render failed:',error);payoutHost.innerHTML='<div style="padding:18px;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#991b1b;"><b>December Payout Centre could not load.</b><p style="margin:8px 0 0;">A display error occurred while reading the existing 2026 savings table. Refresh the page and try again. If the problem continues, contact the website administrator.</p><small>'+String(error&&error.message||error).replace(/[&<>]/g,'')+'</small></div>';}
+          }else{
+            payoutHost.innerHTML='<div style="padding:18px;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#991b1b;"><b>December Payout Centre script is not available.</b><p style="margin:8px 0 0;">Please confirm that the latest index.html has been published, then refresh the page.</p></div>';
+          }
+        }
         if(v.key==='interest-distribution'){
           if(typeof window.ffSyncInterestDistributionEarnings==='function')window.ffSyncInterestDistributionEarnings();
           if(typeof window.ffApplyInterestDistributionRoleView==='function')window.ffApplyInterestDistributionRoleView();
@@ -24846,7 +24954,23 @@ async function downloadIndividualSavingsReportsPDF() {
         menu.hidden=true;intro.hidden=true;
         pane.hidden=false;pane.removeAttribute('hidden');
         pane.style.setProperty('display','block','important');
+        pane.style.setProperty('visibility','visible','important');
         pane.scrollIntoView({behavior:'smooth',block:'start'});
+        // Render again on the next frame, after the dashboard pane is attached
+        // and visible. This avoids a blank shell when the legacy admin menu
+        // moves or reveals its panels during the same click.
+        if(v.key==='december-payouts'){
+          requestAnimationFrame(()=>{
+            const payoutHost=pane.querySelector('#ffDecemberPayoutCentreHost');
+            if(payoutHost && typeof window.ffRenderDecemberPayoutCentre==='function'){
+              try{window.ffRenderDecemberPayoutCentre(payoutHost);}
+              catch(error){
+                console.error('December Payout Centre final render failed:',error);
+                payoutHost.innerHTML='<section style="padding:18px;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#991b1b;"><h2 style="margin:0 0 8px;">December 2026 Payout Centre</h2><b>The report could not finish loading.</b><p style="margin:8px 0 0;">'+String(error&&error.message||error).replace(/[&<>]/g,'')+'</p></section>';
+              }
+            }
+          });
+        }
       });
       menu.appendChild(b);panes[v.key]=pane;host.appendChild(pane);
     });
@@ -28068,3 +28192,82 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 
+
+<script id="ff-december-payout-centre-final-renderer">
+(function(){
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const parse = v => Number(String(v || '').replace(/[^0-9.-]/g,'')) || 0;
+  const cash = v => 'KSh ' + Number(v || 0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function render(host){
+    if(!host) return;
+    host.hidden=false;
+    host.style.cssText += ';display:block!important;visibility:visible!important;width:100%!important;min-height:180px!important;';
+    let calcError='';
+    try { if(typeof window.calculate2026==='function') window.calculate2026(); }
+    catch(e){ calcError=String(e && e.message || e); console.error('Payout centre calculation:',e); }
+    const table=document.getElementById('table2026');
+    if(!table){
+      host.innerHTML='<section style="padding:18px;border:1px solid #fecaca;border-radius:12px;background:#fff7f7;color:#991b1b"><h2>December 2026 Payout Centre</h2><b>Could not find the existing 2026 Contributions & Savings table (#table2026).</b><p>Please ensure the published index.html contains the 2026 savings register.</p></section>';
+      return;
+    }
+    const rows=Array.from(table.querySelectorAll('tbody tr')).map(tr=>{
+      const name=(tr.cells[0]?.textContent||'').trim().replace(/\s+/g,' ');
+      const reward=parse(tr.querySelector('.reward2026')?.textContent);
+      const saved=parse(tr.querySelector('.saved2026')?.textContent);
+      const cell=tr.querySelector('.paymentStatus');
+      const raw=(cell?.innerText||cell?.textContent||'').toUpperCase();
+      let status='NOT ELIGIBLE';
+      if(raw.includes('PAID')) status='PAID';
+      else if(raw.includes('DEFERRED')) status='DEFERRED TO 2027';
+      else if(raw.includes('PARTIAL PAYOUT APPROVED')) status='PARTIAL PAYOUT APPROVED';
+      else if(raw.includes('APPROVED FOR DECEMBER PAYOUT')) status='APPROVED FOR DECEMBER PAYOUT';
+      else if(raw.includes('NO SAVINGS')) status='NO SAVINGS YET';
+      else if(raw.includes('NOT ELIGIBLE')) status='NOT ELIGIBLE';
+      else if(reward>=1500) status='APPROVED FOR DECEMBER PAYOUT';
+      else if(reward>=1000) status='PARTIAL PAYOUT APPROVED';
+      else if(reward<=0) status='NO SAVINGS YET';
+      const paidRecord=typeof window.ffRewardPaymentRecord==='function' ? window.ffRewardPaymentRecord(name.toUpperCase()) : null;
+      if(paidRecord) status='PAID';
+      return {name,reward,saved,status,paidRecord};
+    }).filter(r=>r.name && !/GRAND TOTAL/i.test(r.name));
+    const payoutRows=rows.filter(r=>['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED','PAID'].includes(r.status));
+    const paidRows=rows.filter(r=>r.status==='PAID');
+    const outstanding=payoutRows.filter(r=>r.status!=='PAID');
+    const approvedTotal=payoutRows.reduce((a,r)=>a+(r.paidRecord ? parse(r.paidRecord.paidAmount || r.reward) : r.reward),0);
+    const paidTotal=paidRows.reduce((a,r)=>a+parse(r.paidRecord?.paidAmount || r.reward),0);
+    const outstandingTotal=outstanding.reduce((a,r)=>a+r.reward,0);
+    const statusColor=s=>s==='PAID'?'#166534':s==='APPROVED FOR DECEMBER PAYOUT'?'#075985':s==='PARTIAL PAYOUT APPROVED'?'#92400e':s==='DEFERRED TO 2027'?'#a16207':'#64748b';
+    const cards=[['Approved payout total',cash(approvedTotal),payoutRows.length+' approved / paid'],['Paid so far',cash(paidTotal),paidRows.length+' confirmed payments'],['Awaiting payment',cash(outstandingTotal),outstanding.length+' not yet paid'],['Deferred to 2027',rows.filter(r=>r.status==='DEFERRED TO 2027').length,'Not included in December payouts']];
+    host.innerHTML=`<section style="display:block!important;visibility:visible!important;width:100%;box-sizing:border-box;color:#17384d;background:#fff;padding:2px 0;font-family:Arial,sans-serif">
+      <header style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 16px"><div><h2 style="font-size:22px;margin:0 0 6px;color:#12384a">🎁 December 2026 Payout Centre</h2><p style="margin:0;color:#64748b;line-height:1.5">Payout decisions and Reward Back figures read directly from the existing 2026 Contributions & Savings register. Scheduled payout date: <b>15 December 2026</b>.</p></div><button type="button" onclick="window.ffRenderDecemberPayoutCentreFinal(document.getElementById('ffDecemberPayoutCentreHost'))" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer">↻ Refresh figures</button></header>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px">${cards.map(c=>`<div style="padding:13px;border:1px solid #dbe5e9;border-radius:10px;background:#f8fbfc"><div style="font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase">${esc(c[0])}</div><div style="font-size:21px;font-weight:850;margin:6px 0;color:#15384a">${esc(c[1])}</div><div style="font-size:11px;color:#64748b">${esc(c[2])}</div></div>`).join('')}</div>
+      <div style="padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;margin-bottom:14px;line-height:1.5;color:#1e3a8a;font-size:13px"><b>Payment control:</b> Approved means authorized for payout; it does not mean the member has been paid. Only a published, verified payment record changes a member to PAID. No payment is marked as paid by this report.</div>
+      ${calcError?`<div style="padding:9px 12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;margin-bottom:12px;font-size:12px">The latest calculation could not refresh (${esc(calcError)}). Displaying the current figures already present in the 2026 register.</div>`:''}
+      <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px"><table style="width:100%;min-width:760px;border-collapse:collapse;font-size:13px"><thead><tr style="background:#12384a;color:#fff;text-align:left"><th style="padding:11px">No.</th><th style="padding:11px">Member</th><th style="padding:11px">Payout decision</th><th style="padding:11px;text-align:right">Reward Back (KSh)</th><th style="padding:11px;text-align:right">Saved after reward (KSh)</th><th style="padding:11px">Payment details</th></tr></thead><tbody>${rows.map((r,i)=>`<tr style="border-top:1px solid #e2e8f0;background:${i%2?'#f8fafc':'#fff'}"><td style="padding:10px">${i+1}</td><td style="padding:10px;font-weight:700">${esc(r.name)}</td><td style="padding:10px;color:${statusColor(r.status)};font-weight:800">${esc(r.status)}</td><td style="padding:10px;text-align:right;font-weight:700">${cash(r.reward)}</td><td style="padding:10px;text-align:right">${cash(r.saved)}</td><td style="padding:10px">${r.status==='PAID'?'Paid '+esc(r.paidRecord?.paidDate||'—'):(['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED'].includes(r.status)?'Awaiting payment':'—')}</td></tr>`).join('')}</tbody></table></div>
+      <p style="margin:12px 0 0;color:#64748b;font-size:12px">Showing ${rows.length} member records from the existing 2026 register. All listed members remain visible, including members who are not eligible or whose payout is deferred.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" onclick="window.print()" style="border:0;border-radius:8px;background:#12384a;color:#fff;padding:10px 14px;font-weight:700;cursor:pointer">Print payout register</button><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify('FUTURE FINDERS CHAMA GROUP — DECEMBER 2026 PAYOUT REGISTER\n'+rows.map(r=>r.name+' | '+r.status+' | '+cash(r.reward)).join('\n'))})" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12384a;padding:10px 14px;font-weight:700;cursor:pointer">Copy payout register</button></div>
+    </section>`;
+  }
+  window.ffRenderDecemberPayoutCentreFinal=render;
+  function renderVisible(){
+    const panes=document.querySelectorAll('#ffAdminDashboardView-december-payouts');
+    panes.forEach(pane=>{
+      let host=pane.querySelector('#ffDecemberPayoutCentreHost');
+      if(!host){host=document.createElement('div');host.id='ffDecemberPayoutCentreHost';pane.appendChild(host);}
+      pane.hidden=false;pane.removeAttribute('hidden');pane.style.setProperty('display','block','important');pane.style.setProperty('visibility','visible','important');
+      host.hidden=false;host.style.setProperty('display','block','important');host.style.setProperty('visibility','visible','important');
+      render(host);
+    });
+  }
+  // Capture the actual menu click, then render after the dashboard has revealed/moved its pane.
+  document.addEventListener('click',function(e){
+    const button=e.target && e.target.closest && e.target.closest('[data-admin-report-key="december-payouts"]');
+    if(!button)return;
+    [0,80,250,600].forEach(ms=>setTimeout(renderVisible,ms));
+  },true);
+  window.addEventListener('load',function(){setTimeout(renderVisible,250);});
+})();
+</script>
+
+</body>
+</html>
