@@ -7856,6 +7856,11 @@ y += 38;
  
 <div id="dashboard">
 <h3>Welcome, <span id="memberDisplay"></span>!</h3>
+<div id="ffChristmasActions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;">
+  <button type="button" onclick="ffOpenChristmasMain()" style="flex:1 1 230px;min-height:48px;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(120deg,#14532d,#15803d,#b45309);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 5px 14px rgba(22,101,52,.2);">🎄 Christmas Wishes from Future Finders</button>
+  <button type="button" onclick="ffOpenLeaderChristmas()" style="flex:1 1 230px;min-height:48px;padding:12px 16px;border:1px solid #d6b45d;border-radius:12px;background:linear-gradient(120deg,#fff7df,#fff,#fce7f3);color:#7c2d12;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 5px 14px rgba(146,64,14,.12);">💌 Sweet Christmas Messages from Our 5 Leaders</button>
+</div>
+
 <div id="ffMemberComplianceShortcut" style="margin:12px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
   <button type="button" aria-controls="ffMemberComplianceCard" aria-expanded="false" onclick="if(typeof window.ffOpenMemberCompliance==='function')window.ffOpenMemberCompliance();else{if(typeof window.ffRefreshMemberComplianceCard==='function')window.ffRefreshMemberComplianceCard();var c=document.getElementById('ffMemberComplianceCard');if(c){c.style.display='block';c.scrollIntoView({behavior:'smooth',block:'center'});}}this.setAttribute('aria-expanded','true');" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(15,118,110,.18);">🏅 Member Financial Compliance Certificate</button>
   <span style="font-size:12px;color:#64748b;">Check your status and download the appropriate certificate, including reasons if not compliant.</span>
@@ -24756,7 +24761,7 @@ async function downloadIndividualSavingsReportsPDF() {
     // Build the two loan workspaces from the ORIGINAL live controls and register.
     // Search the whole Admin section (not only the current card) because earlier
     // layout passes may already have moved an element into another container.
-    const findLoanHeading=(phrase)=>Array.from(admin.querySelectorAll('h2,h3,h4')).find(el=>String(el.textContent||'').toLowerCase().includes(phrase.toLowerCase()));
+    const findLoanHeading=(phrase)=>Array.from(document.querySelectorAll('#admin h2,#admin h3,#admin h4,#ffAdminWorkspaceModal h2,#ffAdminWorkspaceModal h3,#ffAdminWorkspaceModal h4,h2,h3,h4')).find(el=>!el.closest('#ffLoansView-applications,#ffLoansView-members')&&String(el.textContent||'').toLowerCase().includes(phrase.toLowerCase()));
     const moveInto=(node,target)=>{
       if(!node||!target||node===target||target.contains(node))return node;
       target.appendChild(node);
@@ -24786,8 +24791,8 @@ async function downloadIndividualSavingsReportsPDF() {
       moveInto(applicationHeading,loanApplicationsPane);
       if(description&&description.tagName==='P')moveInto(description,loanApplicationsPane);
     }
-    const liveLoanBody=admin.querySelector('#adminLoanBody');
-    const liveLoanTable=liveLoanBody?.closest('table');
+    const liveLoanBody=document.getElementById('adminLoanBody');
+    const liveLoanTable=liveLoanBody?.closest('table')||document.querySelector('table:has(#adminLoanBody)');
     if(liveLoanTable)moveInto(liveLoanTable,loanApplicationsPane);
     // Preserve the register ID and force the original table to remain visible.
     if(liveLoanTable){liveLoanTable.style.setProperty('display','table','important');liveLoanTable.style.setProperty('visibility','visible','important');liveLoanTable.style.setProperty('width','100%','important');}
@@ -28271,3 +28276,518 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </body>
 </html>
+
+
+<!-- Future Finders: prevent duplicate Loan Applications registers and collisions -->
+<script id="ff-loan-applications-single-table-fix-v1">
+(function () {
+  'use strict';
+  if (window.FF_LOAN_APPLICATIONS_SINGLE_TABLE_FIX_V1) return;
+  window.FF_LOAN_APPLICATIONS_SINGLE_TABLE_FIX_V1 = true;
+
+  function fixLoanApplicationsView() {
+    const admin = document.getElementById('admin');
+    const pane = document.getElementById('ffLoansView-applications');
+    if (!admin || !pane) return;
+
+    // Move the original register wrapper as one unit. Do not clone its heading,
+    // description, table, tbody, or controls into a second view.
+    const panel = document.getElementById('loanApplicationsPanel');
+    if (panel && !pane.contains(panel)) {
+      pane.appendChild(panel);
+    }
+
+    const tables = Array.from(pane.querySelectorAll('table')).filter(table => {
+      const body = table.querySelector('#adminLoanBody');
+      const text = (table.innerText || table.textContent || '').toLowerCase();
+      return !!body || (text.includes('qualified loan') && text.includes('requested amount'));
+    });
+
+    if (tables.length > 1) {
+      const primary = tables.find(t => t.querySelector('#adminLoanBody')) || tables[0];
+      tables.forEach(table => {
+        if (table !== primary) table.remove();
+      });
+    }
+
+    // If an earlier layout pass left a copied application heading or table
+    // outside the dedicated pane, remove only obvious duplicate copies.
+    const primaryTable = pane.querySelector('#adminLoanBody')?.closest('table');
+    const headings = Array.from(admin.querySelectorAll('h2,h3,h4')).filter(h =>
+      /^📜?\s*loan applications$/i.test((h.textContent || '').trim())
+    );
+    headings.forEach(h => {
+      if (!pane.contains(h)) {
+        const surrounding = h.parentElement;
+        if (surrounding && surrounding !== admin &&
+            !surrounding.querySelector('#adminLoanBody') &&
+            !surrounding.querySelector('#loanApplicationsPanel')) {
+          h.remove();
+        }
+      }
+    });
+
+    if (primaryTable) {
+      primaryTable.style.setProperty('display', 'table', 'important');
+      primaryTable.style.setProperty('visibility', 'visible', 'important');
+      primaryTable.style.setProperty('width', '100%', 'important');
+    }
+
+    // Keep the submenu view as the only visible location for this register.
+    const menu = document.getElementById('ffLoansSubmenu');
+    if (menu && !pane.hidden) menu.hidden = true;
+  }
+
+  function scheduleFix() {
+    requestAnimationFrame(fixLoanApplicationsView);
+    setTimeout(fixLoanApplicationsView, 120);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleFix, { once: true });
+  } else {
+    scheduleFix();
+  }
+  window.addEventListener('load', scheduleFix, { once: true });
+  document.addEventListener('click', event => {
+    if (event.target && event.target.closest('#ffLoansSubmenu,#ffLoansView-applications,#admin')) {
+      scheduleFix();
+    }
+  });
+})();
+</script>
+
+
+<!-- Future Finders: make welfare funds use the exact central admin savings figure -->
+<script id="ff-welfare-central-savings-sync-v1">
+(function(){
+  'use strict';
+  if(window.FF_WELFARE_CENTRAL_SAVINGS_SYNC_V1)return;
+  window.FF_WELFARE_CENTRAL_SAVINGS_SYNC_V1=true;
+
+  const byId=id=>document.getElementById(id);
+  const money=n=>'KSh '+(Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const parseAmount=el=>{
+    if(!el)return null;
+    const raw=el.dataset?.amount??el.textContent??'';
+    const match=String(raw).replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);
+    return match?Number(match[0]):null;
+  };
+
+  // Read the savings value from the same central Admin Dashboard metric
+  // displayed as "Combined savings snapshot"; never recalculate a separate sum.
+  function centralSavings(){
+    const host=byId('ffAdminMetricCards');
+    if(!host)return null;
+    const card=Array.from(host.children).find(el=>
+      /combined savings snapshot/i.test(el.textContent||'')
+    );
+    if(!card)return null;
+    const nodes=Array.from(card.querySelectorAll('div, strong, b, span'));
+    for(const node of nodes){
+      if(/combined savings snapshot/i.test(node.textContent||''))continue;
+      const n=parseAmount(node);
+      if(n!==null && /[\d,]/.test(node.textContent||''))return n;
+    }
+    return parseAmount(card);
+  }
+
+  function approvedPayouts(){
+    let apps=[];
+    try{apps=typeof getWelfareApplications==='function'?getWelfareApplications():[];}catch(e){}
+    if(!Array.isArray(apps))apps=[];
+    return apps.reduce((sum,a)=>{
+      const approved=/approved/i.test(String(a.status||''))&&!/rejected/i.test(String(a.status||''));
+      return sum+(approved?Math.max(0,Number(a.approvedAmount)||0):0);
+    },0);
+  }
+
+  function update(){
+    const savings=centralSavings();
+    if(savings===null)return;
+    const payouts=approvedPayouts();
+    const available=Math.max(0,savings-payouts);
+
+    const summary=byId('ffAdminWelfareSummary');
+    if(summary){
+      Array.from(summary.children).forEach(card=>{
+        const label=(card.querySelector('div')?.textContent||'').trim().toLowerCase();
+        const value=card.querySelector('div:nth-child(2)');
+        if(!value)return;
+        if(label==='total system savings')value.textContent=money(savings);
+        if(label==='approved welfare payouts')value.textContent=money(payouts);
+        if(label==='available welfare balance')value.textContent=money(available);
+      });
+    }
+
+    const host=byId('ffAdminMetricCards');
+    if(host){
+      let card=byId('ffAdminWelfareFundsCard');
+      if(!card){
+        card=document.createElement('div');
+        card.id='ffAdminWelfareFundsCard';
+        host.appendChild(card);
+      }
+      card.style.cssText='padding:15px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;min-height:92px;';
+      card.innerHTML=`<div style="font-size:12px;color:#1e40af;font-weight:700;text-transform:uppercase;">Available welfare funds</div><div style="font-size:25px;color:#1e3a8a;font-weight:800;margin:7px 0;">${money(available)}</div><div style="font-size:12px;color:#1e40af;">Savings ${money(savings)} less approved payouts ${money(payouts)}</div>`;
+    }
+  }
+
+  const oldWelfare=window.ffRefreshAdminWelfare;
+  if(typeof oldWelfare==='function'){
+    window.ffRefreshAdminWelfare=function(){
+      const result=oldWelfare.apply(this,arguments);
+      update();
+      return result;
+    };
+  }
+  const oldDashboard=window.ffRefreshAdminDashboard;
+  if(typeof oldDashboard==='function'){
+    window.ffRefreshAdminDashboard=function(){
+      const result=oldDashboard.apply(this,arguments);
+      update();
+      return result;
+    };
+  }
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(update,0));
+  window.addEventListener('load',()=>setTimeout(update,0));
+  document.addEventListener('click',e=>{
+    if(e.target&&e.target.closest('#admin,#ffAdminWorkspaceModal'))setTimeout(update,100);
+  });
+})();
+</script>
+
+
+<script id="ff-unified-financial-source-and-loan-view-v2">
+(function(){
+  'use strict';
+  if(window.FF_UNIFIED_FINANCIAL_SOURCE_V2)return;
+  window.FF_UNIFIED_FINANCIAL_SOURCE_V2=true;
+  const $=id=>document.getElementById(id);
+  const money=n=>'KSh '+(Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const amount=v=>Math.max(0,Number(v)||0);
+  function memberList(){
+    return (typeof members==='object'&&members)?Object.entries(members):[];
+  }
+  function savingsTotal(){
+    return memberList().reduce((sum,[,m])=>sum+amount(m&&m.savings),0);
+  }
+  function loanList(){
+    try{
+      if(typeof getLoanApplications==='function'){
+        const rows=getLoanApplications();
+        if(Array.isArray(rows)&&rows.length)return rows.filter(x=>x&&typeof x==='object');
+      }
+    }catch(e){}
+    return memberList().flatMap(([name,m])=>(Array.isArray(m&&m.loans)?m.loans:[]).map(l=>({...l,member:l.member||name})));
+  }
+  function loanAggregate(rows){
+    const api=window.FFLoanAccounting;
+    if(api&&typeof api.aggregate==='function'){
+      try{return api.aggregate(rows)||{};}catch(e){}
+    }
+    return rows.reduce((t,l)=>{
+      const principal=amount(l.requestedAmount??l.amount??l.principal);
+      const interest=amount(l.interest??(amount(l.repaymentAmount??l.totalRepayment)-principal));
+      const paid=amount(l.amountPaid??l.paid);
+      t.principal+=principal;t.interestPaid+=Math.min(interest,amount(l.interestPaid??l.interestReturned??Math.max(0,paid-principal)));
+      t.count++;
+      return t;
+    },{principal:0,interestPaid:0,count:0});
+  }
+  function welfarePayouts(){
+    let apps=[];try{apps=typeof getWelfareApplications==='function'?getWelfareApplications():[];}catch(e){}
+    if(!Array.isArray(apps))apps=[];
+    return apps.filter(a=>/approved/i.test(String(a.status||''))&&!/rejected/i.test(String(a.status||'')))
+      .reduce((sum,a)=>sum+amount(a.approvedAmount),0);
+  }
+  function loanStatuses(rows){
+    const counts={pending:0,active:0,overdue:0,cleared:0,rejected:0};
+    rows.forEach(l=>{
+      const st=String(l.status||'').toLowerCase();
+      if(/reject|declin|cancel/.test(st))counts.rejected++;
+      else if(/pending|awaiting|under review|submitted/.test(st))counts.pending++;
+      else if(/overdue|late/.test(st))counts.overdue++;
+      else if(/clear|paid|complete|repaid/.test(st))counts.cleared++;
+      else counts.active++;
+    });
+    return counts;
+  }
+  function render(){
+    const rows=loanList(),a=loanAggregate(rows),savings=savingsTotal(),payouts=welfarePayouts();
+    const principal=amount(a.principal??a.totalPrincipal??a.principalIssued);
+    const interest=amount(a.interestPaid??a.interestReturned??a.interest);
+    const mmf=amount($('ffEarningsMmf')?.dataset?.amount??String($('ffEarningsMmf')?.textContent||'').replace(/[^0-9.]/g,''));
+    const totalInterest=interest+mmf;
+    const overview=$('ffChamaFinancialOverview');
+    if(overview){
+      const cards=Array.from(overview.querySelectorAll(':scope > div:nth-of-type(2) > div'));
+      const values=[
+        String(memberList().length),
+        money(savings),
+        money(principal),
+        money(interest),
+        money(mmf),
+        money(totalInterest)
+      ];
+      cards.forEach((card,i)=>{
+        const value=card.querySelector('div:nth-child(2)');
+        if(value&&values[i]!==undefined)value.textContent=values[i];
+      });
+      const status=loanStatuses(rows);
+      const statusHost=Array.from(overview.querySelectorAll('div')).find(el=>/loan status/i.test(el.textContent||'')&&el.querySelector('span'));
+      if(statusHost){
+        const spans=statusHost.querySelectorAll('span');
+        const vals=[status.pending,status.active,status.overdue,status.cleared,status.rejected];
+        spans.forEach((el,i)=>{const b=el.querySelector('b');if(b&&vals[i]!==undefined)b.textContent=String(vals[i]);});
+      }
+      const desc=overview.querySelector('p');
+      if(desc)desc.textContent='Main membership and loan position — automatically calculated from the live member and loan registers.';
+    }
+    // Welfare balance is always calculated from the same member savings source.
+    const available=Math.max(0,savings-payouts);
+    const host=$('ffAdminMetricCards');
+    if(host){
+      let card=$('ffAdminWelfareFundsCard');
+      if(!card){card=document.createElement('div');card.id='ffAdminWelfareFundsCard';host.appendChild(card);}
+      card.style.cssText='padding:15px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;min-height:92px;';
+      card.innerHTML=`<div style="font-size:12px;color:#1e40af;font-weight:700;text-transform:uppercase;">Available welfare funds</div><div style="font-size:25px;color:#1e3a8a;font-weight:800;margin:7px 0;">${money(available)}</div><div style="font-size:12px;color:#1e40af;">Savings ${money(savings)} less approved payouts ${money(payouts)}</div>`;
+    }
+    const welfareSummary=$('ffAdminWelfareSummary');
+    if(welfareSummary){
+      Array.from(welfareSummary.children).forEach(card=>{
+        const label=(card.querySelector('div')?.textContent||'').trim().toLowerCase();
+        const value=card.querySelector('div:nth-child(2)');
+        if(!value)return;
+        if(label==='total system savings')value.textContent=money(savings);
+        if(label==='approved welfare payouts')value.textContent=money(payouts);
+        if(label==='available welfare balance')value.textContent=money(available);
+      });
+    }
+  }
+  // Refresh all connected summaries after a source-data refresh or any edit.
+  ['ffRefreshAdminDashboard','ffRefreshAdminWelfare','ffRenderAdminFinancialPosition'].forEach(name=>{
+    const prior=window[name];
+    if(typeof prior==='function'&&!prior.__ffUnifiedWrapped){
+      const wrapped=function(){const result=prior.apply(this,arguments);render();return result;};
+      wrapped.__ffUnifiedWrapped=true;window[name]=wrapped;
+    }
+  });
+  document.addEventListener('input',e=>{
+    if(e.target&&e.target.closest('#admin,#ffAdminWorkspaceModal'))setTimeout(render,80);
+  });
+  document.addEventListener('change',e=>{
+    if(e.target&&e.target.closest('#admin,#ffAdminWorkspaceModal'))setTimeout(render,80);
+  });
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(render,100));
+  window.addEventListener('load',()=>setTimeout(render,250));
+  window.FFRefreshUnifiedFinancialSummary=render;
+  setTimeout(render,300);
+})();
+</script>
+
+
+<script id="ff-loan-applications-single-table-layout-v2">
+(function(){
+  'use strict';
+  function repair(){
+    const body=document.getElementById('adminLoanBody');
+    const table=body&&body.closest('table');
+    const pane=document.getElementById('ffLoansView-applications');
+    if(!table||!pane)return;
+    // Keep exactly one live register. Never clone or rebuild its rows.
+    const oldScroller=table.closest('#ffLoanMembersHorizontalScroll,.ff-admin-data-scroll');
+    const oldParent=table.parentElement;
+    const staleControls=pane.querySelectorAll('.ff-admin-sideways-controls,.ff-loan-list-scroll-controls');
+    staleControls.forEach(el=>el.remove());
+    const allTables=pane.querySelectorAll('table');
+    allTables.forEach(t=>{if(t!==table)t.remove();});
+    // Remove empty wrappers left behind by previous layout passes.
+    pane.querySelectorAll('#ffLoanMembersHorizontalScroll,.ff-admin-data-scroll').forEach(w=>{
+      if(!w.contains(table))w.remove();
+    });
+    let scroller=pane.querySelector('#ffLoanApplicationsSingleScroller');
+    if(!scroller){
+      scroller=document.createElement('div');
+      scroller.id='ffLoanApplicationsSingleScroller';
+      scroller.style.cssText='width:100%;max-width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;border:1px solid #dbe5ec;border-radius:10px;background:#fff;';
+      table.parentNode.insertBefore(scroller,table);
+      scroller.appendChild(table);
+    }else if(table.parentElement!==scroller)scroller.appendChild(table);
+    table.style.setProperty('display','table','important');
+    table.style.setProperty('width','1500px','important');
+    table.style.setProperty('min-width','1500px','important');
+    table.style.setProperty('max-width','none','important');
+    table.style.setProperty('table-layout','auto','important');
+    let controls=pane.querySelector('#ffLoanApplicationsSingleControls');
+    if(!controls){
+      controls=document.createElement('div');controls.id='ffLoanApplicationsSingleControls';
+      controls.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;';
+      const hint=document.createElement('span');hint.textContent='↔ Scroll sideways to view all loan and repayment details';hint.style.cssText='font-size:13px;color:#526579;font-weight:700;';
+      const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;';
+      [['◀ Scroll Left',-650],['Scroll Right ▶',650]].forEach(([label,delta])=>{
+        const b=document.createElement('button');b.type='button';b.textContent=label;
+        b.style.cssText='padding:9px 14px;border:0;border-radius:8px;background:#174b70;color:#fff;font-weight:700;cursor:pointer;';
+        b.addEventListener('click',()=>scroller.scrollBy({left:delta,behavior:'smooth'}));
+        actions.appendChild(b);
+      });
+      controls.append(hint,actions);scroller.parentNode.insertBefore(controls,scroller);
+    }
+    // Remove repeated loan-applications headings, retaining the single heading nearest the register.
+    const headings=Array.from(pane.querySelectorAll('h2,h3,h4')).filter(h=>/loan applications/i.test(h.textContent||''));
+    headings.slice(1).forEach(h=>h.remove());
+    // Clear any obsolete warning produced by the previous failed lookup.
+    pane.querySelectorAll('p').forEach(p=>{
+      if(/original loan applications table could not be found/i.test(p.textContent||''))p.remove();
+    });
+    if(oldScroller&&oldScroller!==scroller){
+      const previous=oldScroller.previousElementSibling;
+      if(previous&&previous.matches('.ff-admin-sideways-controls,.ff-loan-list-scroll-controls'))previous.remove();
+      if(oldScroller.parentNode){oldScroller.parentNode.insertBefore(scroller,oldScroller);oldScroller.remove();}
+    }
+    if(oldParent&&oldParent!==scroller&&!oldParent.contains(table)&&oldParent.childElementCount===0)oldParent.remove();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(repair,150));
+  else setTimeout(repair,150);
+  window.addEventListener('load',()=>setTimeout(repair,350));
+  window.FFRepairLoanApplicationsLayout=repair;
+})();
+</script>
+
+<!-- Future Finders: show Loan Applications as a standalone popup only -->
+<script id="ff-loan-applications-popup-only-v1">
+(function(){
+  'use strict';
+  if(window.FF_LOAN_APPLICATIONS_POPUP_ONLY_V1)return;
+  window.FF_LOAN_APPLICATIONS_POPUP_ONLY_V1=true;
+  let overlay=null;
+  function setup(){
+    const admin=document.getElementById('admin');
+    const pane=document.getElementById('ffLoansView-applications');
+    const menu=document.getElementById('ffLoansSubmenu');
+    if(!admin||!pane||!menu)return;
+    if(!overlay){
+      overlay=document.createElement('div');
+      overlay.id='ffLoanApplicationsPopupOverlay';
+      overlay.hidden=true;
+      overlay.setAttribute('role','presentation');
+      overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(9,25,40,.76);overflow:auto;overscroll-behavior:contain;';
+      overlay.addEventListener('click',function(e){if(e.target===overlay)closePopup();});
+      document.body.appendChild(overlay);
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay&&!overlay.hidden)closePopup();});
+    }
+    if(pane.parentElement!==overlay)overlay.appendChild(pane);
+    pane.style.cssText='display:block!important;visibility:visible!important;position:relative;box-sizing:border-box;width:min(1500px,100%);max-width:1500px;max-height:calc(100dvh - 28px);overflow:auto;margin:0;padding:clamp(14px,2vw,26px);border:1px solid #dbe5ec;border-radius:16px;background:#f8fbfd;box-shadow:0 24px 70px rgba(0,0,0,.35);';
+    pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label','Loan Applications');
+    const back=Array.from(pane.querySelectorAll('button')).find(b=>/back to loans menu/i.test(b.textContent||''));
+    if(back){
+      back.textContent='✕ Close Loan Applications';
+      back.style.cssText='display:inline-block;margin:0 0 14px auto;padding:11px 16px;border:0;border-radius:9px;background:#17384d;color:#fff;font-weight:700;cursor:pointer;';
+      back.addEventListener('click',function(){setTimeout(closePopup,0);});
+    }
+    const open=()=>{
+      setup();
+      menu.hidden=true;
+      const intro=menu.previousElementSibling;if(intro&&intro.tagName==='P')intro.hidden=true;
+      pane.hidden=false;
+      overlay.hidden=false;overlay.style.display='flex';
+      document.body.style.overflow='hidden';
+    };
+    const buttons=Array.from(menu.querySelectorAll('button')).filter(b=>/loan applications/i.test(b.textContent||''));
+    buttons.forEach(b=>{if(!b.dataset.ffPopupOnlyBound){b.dataset.ffPopupOnlyBound='1';b.addEventListener('click',()=>setTimeout(open,0));}});
+  }
+  function closePopup(){
+    if(!overlay)return;
+    overlay.hidden=true;overlay.style.display='none';
+    const pane=document.getElementById('ffLoansView-applications');if(pane)pane.hidden=true;
+    const menu=document.getElementById('ffLoansSubmenu');if(menu)menu.hidden=false;
+    const intro=menu&&menu.previousElementSibling;if(intro&&intro.tagName==='P')intro.hidden=false;
+    document.body.style.overflow='';
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+  window.addEventListener('load',setup,{once:true});
+  const observer=new MutationObserver(()=>{if(!document.getElementById('ffLoanApplicationsPopupOverlay'))setup();});
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+
+<!-- Future Finders Christmas greetings pop-ups -->
+<style id="ff-christmas-greetings-style">
+#ffChristmasOverlay{display:none;position:fixed;inset:0;z-index:1000000;background:rgba(8,24,35,.72);padding:16px;box-sizing:border-box;align-items:center;justify-content:center;overflow-y:auto}
+#ffChristmasOverlay .ff-xmas-modal{position:relative;width:min(680px,100%);max-height:92vh;overflow:auto;box-sizing:border-box;border:1px solid #e7d39a;border-radius:22px;padding:clamp(18px,4vw,30px);background:radial-gradient(circle at top,#fff9e8 0,#fff 48%,#f0fdf4 100%);box-shadow:0 22px 70px rgba(0,0,0,.35);text-align:center}
+#ffChristmasOverlay .ff-xmas-close{position:sticky;float:right;top:0;border:0;border-radius:50%;width:36px;height:36px;background:#17384d;color:#fff;font-size:22px;cursor:pointer}
+#ffChristmasOverlay .ff-xmas-title{clear:both;color:#14532d;font-size:clamp(21px,4vw,29px);font-weight:900;margin:8px 0}
+#ffChristmasOverlay .ff-xmas-sub{color:#64748b;font-size:13px;margin:0 auto 18px;max-width:520px}
+#ffChristmasOverlay .ff-xmas-leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:16px 0}
+#ffChristmasOverlay .ff-xmas-leader{border:1px solid #e6d5a8;border-radius:12px;padding:11px 8px;background:#fff;color:#713f12;font-weight:800;cursor:pointer;min-height:48px}
+#ffChristmasOverlay .ff-xmas-leader[aria-pressed="true"]{background:linear-gradient(135deg,#14532d,#15803d);border-color:#14532d;color:#fff}
+#ffChristmasOverlay .ff-xmas-message{min-height:120px;padding:20px 17px;border:1px solid #d9e9d8;border-radius:15px;background:rgba(255,255,255,.88);color:#334155;line-height:1.75;text-align:left;white-space:normal}
+#ffChristmasOverlay .ff-xmas-sign{display:block;margin-top:12px;color:#166534;font-weight:900;text-align:right}
+@media(max-width:480px){#ffChristmasOverlay{padding:9px}#ffChristmasOverlay .ff-xmas-modal{padding:16px;border-radius:17px}#ffChristmasOverlay .ff-xmas-leaders{grid-template-columns:1fr 1fr}}
+</style>
+<div id="ffChristmasOverlay" role="dialog" aria-modal="true" aria-labelledby="ffChristmasTitle" onclick="if(event.target===this)ffCloseChristmas()">
+ <div class="ff-xmas-modal">
+  <button class="ff-xmas-close" type="button" aria-label="Close Christmas wishes" onclick="ffCloseChristmas()">×</button>
+  <div style="font-size:38px;line-height:1.4;">🎄 ✨ 🎁</div>
+  <div id="ffChristmasTitle" class="ff-xmas-title">Merry Christmas, Future Finders Family!</div>
+  <p class="ff-xmas-sub">A season of gratitude, love, unity and renewed hope. Together we save, together we grow!</p>
+  <div id="ffChristmasGeneral" class="ff-xmas-message" style="display:none;text-align:center;">
+   To our dear Future Finders Chama members,<br><br>
+   May this Christmas fill your homes with peace, your hearts with joy and your families with love. Thank you for your trust, commitment, patience and the spirit of togetherness you have shown throughout our journey. Every contribution, every act of support and every encouraging word has helped make our Chama stronger.<br><br>
+   May the coming year bring new opportunities, good health, progress and many reasons to celebrate. Let us continue supporting one another, saving faithfully and building a brighter future together.<br><br>
+   <strong>Merry Christmas and a blessed New Year!</strong>
+   <span class="ff-xmas-sign">With love, Future Finders Chama Group Management ❤️</span>
+  </div>
+  <div id="ffChristmasLeaderArea" style="display:none;">
+   <p style="margin:0;color:#7c2d12;font-weight:800;">Choose a leader below to read their personal Christmas message ❤️</p>
+   <div class="ff-xmas-leaders" id="ffChristmasLeaderButtons"></div>
+   <div id="ffChristmasLeaderMessage" class="ff-xmas-message" aria-live="polite">Select any leader above. A special message is waiting for you.</div>
+  </div>
+  <div style="margin-top:18px;color:#166534;font-weight:800;font-size:13px;">🌟 Together We Save. Together We Grow. Together We Succeed. 🌟</div>
+  <button type="button" onclick="ffCloseChristmas()" style="margin-top:15px;padding:10px 24px;border:0;border-radius:10px;background:#14532d;color:#fff;font-weight:800;cursor:pointer;">Close Wishes</button>
+ </div>
+</div>
+<script id="ff-christmas-greetings-script">
+(function(){
+ const leaders=[
+  {name:"Boniface Chelluget",role:"Founder & Chief Administrator",message:"Dear Future Finders family, thank you for believing in our shared vision and for walking this journey with us. Your discipline, trust and unity give meaning to the work we do. May your Christmas be full of peace, laughter and treasured moments with those you love. May the New Year bring fresh strength, greater achievements and blessings to every home. Let us keep building our future together. Merry Christmas and a prosperous New Year!"},
+  {name:"Faith Kwamboka",role:"Chairperson",message:"To all our wonderful members, I wish you a Christmas filled with warmth, happiness and beautiful memories. Thank you for standing together, encouraging one another and making our Chama a family. May kindness live in our hearts, may peace fill our homes and may the year ahead bring growth and success to us all. Enjoy a lovely Christmas with your loved ones. You are appreciated!"},
+  {name:"Claudia Moraa",role:"Head of Welfare & Member Relations",message:"My dear Future Finders family, Christmas reminds us that the greatest gifts are love, compassion and caring for one another. Thank you for the support and kindness you continue to show within our community. May no home lack joy, may every family find comfort and may we always remain ready to lift one another. Wishing you a peaceful, loving and blessed Christmas!"},
+  {name:"Shalik Shiverenge",role:"Head of Loans & Membership Services",message:"Warm Christmas greetings to every Future Finders member! Thank you for your commitment, responsibility and determination to keep moving forward. May this festive season give you time to rest, smile and celebrate your progress. As we look to a new year, may wisdom guide our plans and may every honest effort bring rewarding results. Have a joyful Christmas and a successful New Year!"},
+  {name:"Kepha Angwenyi",role:"Head of Finance & Compliance",message:"Season's greetings, Future Finders family! Thank you for your dedication, transparency and commitment to our shared goals. Every contribution and every responsible step helps us build a stronger and more secure future. May your Christmas be peaceful and your New Year full of opportunity, stability and prosperity. Keep believing in the power of saving and working together. Merry Christmas!"}
+ ];
+ const overlay=document.getElementById('ffChristmasOverlay');
+ const general=document.getElementById('ffChristmasGeneral');
+ const leaderArea=document.getElementById('ffChristmasLeaderArea');
+ const title=document.getElementById('ffChristmasTitle');
+ const buttons=document.getElementById('ffChristmasLeaderButtons');
+ const message=document.getElementById('ffChristmasLeaderMessage');
+ function open(mode){
+  if(!overlay)return;
+  general.style.display=mode==='general'?'block':'none';
+  leaderArea.style.display=mode==='leaders'?'block':'none';
+  title.textContent=mode==='general'?'Merry Christmas from Future Finders!':'A Little Christmas Love from Our Leaders';
+  overlay.style.display='flex';document.body.style.overflow='hidden';
+ }
+ window.ffOpenChristmasMain=function(){open('general');};
+ window.ffOpenLeaderChristmas=function(){
+  if(!buttons)return;
+  buttons.innerHTML='';
+  leaders.forEach((leader,index)=>{
+   const b=document.createElement('button');b.type='button';b.className='ff-xmas-leader';b.textContent='🎄 '+leader.name.split(' ')[0];
+   b.setAttribute('aria-pressed','false');
+   b.addEventListener('click',()=>{
+    buttons.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    message.innerHTML='<strong style="color:#14532d;font-size:17px;">'+leader.name+'</strong><br><span style="color:#9a6700;font-size:12px;font-weight:800;">'+leader.role+'</span><br><br>'+leader.message.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'<span class="ff-xmas-sign">With warm wishes, '+leader.name+' ❤️</span>';
+   });
+   buttons.appendChild(b);
+  });
+  message.textContent='Choose a leader above to read their special Christmas message.';
+  open('leaders');
+ };
+ window.ffCloseChristmas=function(){if(overlay){overlay.style.display='none';document.body.style.overflow='';}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay&&overlay.style.display==='flex')window.ffCloseChristmas();});
+})();
+</script>
