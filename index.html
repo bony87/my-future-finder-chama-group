@@ -3894,14 +3894,7 @@ function closeSystemUpdatePopup(){
   <button onclick="exportLoans()" style="padding:8px 12px; margin:10px 0; background:#1976d2; color:white; border:none; border-radius:5px; cursor:pointer;">
     📂 Export Loans (CSV)
   </button>
-
-  <!-- COLLAPSIBLE ADMIN LOAN REGISTER: CLOSED UNTIL THE ADMIN OPENS IT -->
-  <button type="button" id="adminLoanRegisterToggle" aria-expanded="false" aria-controls="adminLoanRegisterContent"
-    onclick="const p=document.getElementById('adminLoanRegisterContent');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));this.textContent=p.hidden?'📋 Open Loan Register & History':'✖ Close Loan Register & History';"
-    style="display:block;width:100%;max-width:420px;margin:14px 0;padding:13px 16px;background:#075985;color:#fff;border:0;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;text-align:left;">
-    📋 Open Loan Register & History
-  </button>
-  <div id="adminLoanRegisterContent" hidden style="margin:10px 0 18px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;">
+  
   <!-- PDF DOWNLOADS: ADMIN LOAN REGISTER AND INDIVIDUAL MEMBER HISTORY -->
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
     <button type="button" onclick="downloadAdminLoansPDF()" style="padding:10px 14px;background:#075985;color:#fff;border:0;border-radius:7px;font-weight:700;cursor:pointer;">⬇ Download All Loans (PDF)</button>
@@ -3936,7 +3929,7 @@ function closeSystemUpdatePopup(){
     </tbody>
   </table>
   </div>
-  </div><!-- /adminLoanRegisterContent -->
+  
 
   <!-- 🎲 Lucky Numbers -->
   <button onclick="togglePickedNumbers()" style="padding:10px; margin:5px; background:#1976d2; color:white; border:none; border-radius:5px; cursor:pointer;">
@@ -28013,6 +28006,12 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('click',function(e){
     const button=e.target&&e.target.closest('button');if(!button)return;
     // Wait until the existing application handlers have revealed the requested pane.
+    // Loan Applications already has its own dedicated popup overlay.
+    // Do not also route that click through this older wide-workspace modal:
+    // doing so creates a second, empty popup above the live loan register.
+    if(button.closest('#ffLoansSubmenu') && /loan applications/i.test(button.textContent||'')){
+      return;
+    }
     if(button.closest('#ffAdminDashboardSubmenu,#ffMembersSubmenu,#ffLoansSubmenu')){
       setTimeout(()=>{
         const pane=findVisiblePane();if(!pane)return;
@@ -28274,6 +28273,250 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 
+<style id="ff-chamasoft-inspired-redesign">
+/* ================================================================
+   FUTURE FINDERS CHAMA — CHAMASOFT-INSPIRED VISUAL REDESIGN
+   Presentation-only layer. Existing HTML, IDs, data, scripts, events,
+   permissions, hardcoded records and workflows are intentionally kept.
+   ================================================================ */
+:root{
+  --ff-brand:#087f5b;
+  --ff-brand-dark:#075b43;
+  --ff-brand-soft:#e8f5ef;
+  --ff-accent:#14a37a;
+  --ff-ink:#172b3a;
+  --ff-muted:#687b88;
+  --ff-line:#dce8e2;
+  --ff-canvas:#f3f7f5;
+  --ff-white:#fff;
+  --ff-elev:0 10px 30px rgba(19,55,43,.075);
+  --ff-elev-soft:0 4px 15px rgba(19,55,43,.055);
+}
+html{background:var(--ff-canvas);scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:linear-gradient(180deg,#f5f9f7 0%,#f1f6f3 55%,#f7f9f8 100%)!important;color:var(--ff-ink)!important;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;line-height:1.58}
+body,body *{box-sizing:border-box}
+header{position:relative;isolation:isolate;overflow:hidden;padding:30px 20px 27px!important;text-align:center;background:linear-gradient(120deg,#064e3b 0%,#087f5b 54%,#15966f 100%)!important;color:#fff!important;box-shadow:0 8px 26px rgba(6,78,59,.19)!important;border-bottom:4px solid #b9e4ce}
+header:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;top:-245px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+header:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;border:1px solid rgba(255,255,255,.1);border-radius:50%;left:-115px;bottom:-195px;box-shadow:0 0 0 30px rgba(255,255,255,.035)}
+header h1{margin:0 auto 7px!important;color:#fff!important;font-size:clamp(25px,4vw,37px)!important;font-weight:800!important;letter-spacing:-.7px!important;text-shadow:0 2px 10px rgba(0,0,0,.13)}
+header p{margin:0 auto!important;max-width:760px;color:#e4f6ed!important;font-size:14px!important;letter-spacing:.2px}
+#navButtons{position:sticky;top:0;z-index:900;display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px!important;width:100%;max-width:none!important;margin:0 auto 22px!important;padding:12px max(14px,calc((100% - 1180px)/2))!important;background:rgba(255,255,255,.94);border-bottom:1px solid #dce8e2;box-shadow:0 5px 18px rgba(20,55,43,.07);backdrop-filter:blur(12px)}
+#navButtons .nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:10px 17px!important;border:1px solid #d7e8df!important;border-radius:11px!important;background:#f7fbf8!important;color:#17563f!important;box-shadow:none!important;font-size:13px!important;font-weight:750!important;line-height:1.3;text-decoration:none;white-space:normal;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+#navButtons .nav-btn:hover{background:#e8f5ee!important;border-color:#9bcbb2!important;color:#064e3b!important;transform:translateY(-1px);box-shadow:0 5px 13px rgba(8,127,91,.10)!important}
+#navButtons #backBtn,#navButtons #previousBtn{background:#edf3f0!important;color:#456257!important;border-color:#dce7e1!important}
+#systemBanner{border-radius:0 0 13px 13px}
+section:not(.popup):not(.modal),#dashboard{max-width:1180px;margin:22px auto;padding:clamp(18px,2.5vw,30px);border:1px solid rgba(211,226,218,.9);border-radius:19px;background:#fff;box-shadow:var(--ff-elev-soft)}
+section h1,section h2,section h3,section h4,#dashboard h1,#dashboard h2,#dashboard h3{letter-spacing:-.25px}
+section h2,#dashboard>h2{color:#104c39}
+section h3,#dashboard h3{color:#155b43}
+#home{overflow:hidden;border-top:4px solid var(--ff-brand)!important}
+#home .home-info-grid{gap:15px}
+#home .home-info-card{border:1px solid #dcebe2!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#f7fbf8)!important;box-shadow:0 5px 17px rgba(14,70,48,.055)!important;padding:20px!important;transition:transform .18s ease,box-shadow .18s ease}
+#home .home-info-card:hover{transform:translateY(-3px);box-shadow:var(--ff-elev)!important}
+#home .home-info-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e7f5ed;font-size:23px}
+#navButtons~section{scroll-margin-top:85px}
+#dashboard{border-top:4px solid #0b8a61!important;background:#fff}
+#dashboard>h3{margin-top:2px!important;padding-bottom:14px;border-bottom:1px solid #e7eee9;font-size:23px!important}
+#admin{max-width:1240px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#admin>section{max-width:none!important;margin:18px 0!important;border-radius:17px!important;border:1px solid #dce8e2!important;background:#fff!important;box-shadow:var(--ff-elev-soft)!important}
+#ffChamaFinancialOverview{border-top:4px solid #0b8a61!important}
+#ffChamaFinancialOverview h2,#ffChamaFinancialOverview h3{color:#104c39}
+.summary-card,#adminSummary .summary-card,#ffAdminMetricCards>*,#ffAdminFinancialPositionCards>*{border:1px solid #dce9e1!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#f7fbf8)!important;box-shadow:var(--ff-elev-soft)!important}
+#adminSummary,#ffAdminMetricCards,#ffAdminFinancialPositionCards,#ffAdminSavingsSummaryCards{gap:13px}
+#ffMemberMenuGrid .ff-member-menu{border-color:#dce9e1!important;border-radius:15px!important;box-shadow:var(--ff-elev-soft)!important}
+#ffMemberMenuGrid .ff-member-menu summary{background:linear-gradient(90deg,#f3faf6,#fff)!important;color:#14563f!important}
+#ffChristmasActions button{border-radius:13px!important}
+button,.btn,.action-btn,.check-loan-btn,.download-btn,input[type=button],input[type=submit]{border-radius:10px;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+button:hover,.btn:hover,.action-btn:hover,.check-loan-btn:hover,.download-btn:hover,input[type=button]:hover,input[type=submit]:hover{filter:brightness(1.035);box-shadow:0 5px 15px rgba(15,65,46,.13)}
+button:active,.btn:active,.action-btn:active{transform:translateY(1px)}
+.action-btn,.check-loan-btn{background:linear-gradient(135deg,#087f5b,#0b956b)!important;color:#fff!important;border:0!important;box-shadow:0 4px 11px rgba(8,127,91,.15)}
+.download-btn{background:#176b9b!important;color:#fff!important}
+input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range]),select,textarea{border:1px solid #d2e0d8!important;border-radius:10px!important;background:#fff!important;color:#1d3544!important;box-shadow:inset 0 1px 2px rgba(20,55,43,.025);max-width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(8,127,91,.13)!important;border-color:#36a77d!important}
+label{color:#304d40}
+table{border:1px solid #dce8e2!important;border-radius:12px!important;border-spacing:0!important;overflow:hidden;background:#fff;box-shadow:0 3px 12px rgba(20,55,43,.035)}
+thead th,table th{background:#eaf5ee!important;color:#174f3b!important;font-weight:800!important;border-color:#dce8e2!important}
+table td{border-color:#e7eee9!important;color:#30443a}
+tbody tr:nth-child(even){background:#f8fbf9!important}
+tbody tr:hover{background:#eef8f2!important}
+.table-container{border-radius:12px}
+.modal,.popup,.popup-content,[role=dialog],.dashboardPopup,.popup-overlay{border-radius:17px}
+footer{background:#073e30!important;color:#e8f7ef!important;border-top:3px solid #168b63;box-shadow:0 -4px 18px rgba(7,62,48,.12)}
+#membership{background:#f4f8f5!important}
+#membership .ff-panel{border-color:#dce9e1!important;box-shadow:var(--ff-elev-soft)!important}
+#membership .ff-hero{box-shadow:var(--ff-elev)!important}
+#membership .ff-category{box-shadow:0 4px 13px rgba(15,65,46,.045)}
+#membershipWizardStep input,#membershipWizardStep select{width:100%}
+#loginForm,#membershipChoice,#exploreChoice,#services,#newMemberInfo,#updates,#contact,#about,#adminLogin,#picker,#ffConstitutionReader{border-top:3px solid #d4eadc}
+#adminLogin{max-width:680px!important}
+#adminLoginHeading{color:#14563f}
+#logoutBtn{border-radius:10px!important}
+#ffChristmasOverlay{backdrop-filter:blur(5px)}
+#ffChristmasOverlay>div{border-radius:20px!important;box-shadow:0 22px 65px rgba(15,45,30,.22)!important}
+#ffChristmasLeaderButtons button{border-radius:999px!important}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ #navButtons{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:10px 12px!important;scrollbar-width:thin}
+ #navButtons .nav-btn{flex:0 0 auto;white-space:nowrap}
+ section:not(.popup):not(.modal),#dashboard{margin:15px 10px;padding:17px;border-radius:15px}
+ #admin>section{margin:14px 0!important}
+}
+@media(max-width:600px){
+ header{padding:23px 15px 20px!important}
+ header h1{font-size:24px!important}
+ header p{font-size:12px!important}
+ #navButtons{gap:7px!important}
+ #navButtons .nav-btn{min-height:40px;padding:9px 12px!important;font-size:12px!important}
+ section:not(.popup):not(.modal),#dashboard{margin:12px 8px;padding:14px;border-radius:13px}
+ #home .home-info-card{padding:15px!important}
+ #dashboard>h3{font-size:19px!important}
+ table{font-size:12px}
+ th,td{padding:8px 9px!important}
+ #ffChristmasActions{display:grid!important;grid-template-columns:1fr}
+ #ffChristmasActions button{width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+</style>
+
+<style id="ff-home-dashboard-refinement">
+/* Future Finders: homepage + dashboard presentation pass (CSS only) */
+:root{
+  --ff-deep:#064e3b;--ff-green:#087f5b;--ff-green2:#16a36a;--ff-mint:#ecfdf5;
+  --ff-ink:#16352b;--ff-muted:#64748b;--ff-line:#dce9e2;--ff-surface:#fff;
+}
+body{background:#f4f8f5;color:var(--ff-ink)}
+body>header:first-of-type{
+  position:relative;overflow:hidden;padding:clamp(25px,4vw,42px) 20px 34px!important;
+  background:linear-gradient(118deg,#064e3b 0%,#087f5b 52%,#16a36a 100%)!important;
+  color:#fff!important;text-align:center;border:0!important;border-radius:0 0 28px 28px!important;
+  box-shadow:0 12px 30px rgba(6,78,59,.16)!important;
+}
+body>header:first-of-type:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-90px;top:-180px;box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 66px rgba(255,255,255,.025)}
+body>header:first-of-type h1{position:relative;z-index:1;color:#fff!important;font-size:clamp(25px,4vw,36px)!important;letter-spacing:-.7px;text-shadow:none!important}
+body>header:first-of-type p{position:relative;z-index:1;color:#e1f8ec!important;font-size:14px!important;letter-spacing:.2px}
+#navButtons{position:sticky;top:0;z-index:1000;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 16px!important;margin:0 auto 18px!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e3eee7;box-shadow:0 5px 18px rgba(15,60,42,.06);backdrop-filter:blur(12px)}
+#navButtons .nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px!important;min-height:42px;border:1px solid #dbe9df!important;border-radius:12px!important;background:#fff!important;color:#24513d!important;font-weight:750!important;text-decoration:none!important;box-shadow:none!important;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+#navButtons .nav-btn:hover,#navButtons .nav-btn.active{background:#eaf8ef!important;border-color:#9ed5b2!important;color:#075c3e!important;transform:translateY(-1px)}
+#home{position:relative;isolation:isolate;max-width:1240px;margin:22px auto!important;padding:clamp(22px,4vw,46px)!important;border:1px solid #e0ebe4;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#f8fcf9 68%,#effaf3 100%);box-shadow:0 14px 40px rgba(22,70,47,.07);overflow:hidden}
+#home:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-180px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(22,163,106,.12),rgba(22,163,106,0) 70%)}
+#home>div:first-child{max-width:1120px!important}
+#home>div:first-child>div:first-child{padding:14px 10px 30px!important}
+#home>div:first-child>div:first-child>span{background:#e7f7ed!important;color:#087f5b!important;border:1px solid #ccebd7;letter-spacing:1.4px!important}
+#home h2{color:#104b35!important;font-size:clamp(28px,4.2vw,42px)!important;letter-spacing:-1.1px;line-height:1.16}
+#home p{color:#5c7167!important}
+#home p[data-ff-typing="true"]:last-child{display:inline-block;margin-top:18px!important;padding:10px 16px;border:1px solid #cdebd7;border-radius:999px;background:#effaf2;color:#087f5b!important}
+#home .home-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+#home .home-info-card{position:relative;padding:24px 22px!important;min-height:190px;border:1px solid #deebe2!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 22px rgba(20,75,48,.045)!important;transition:transform .2s ease,box-shadow .2s ease}
+#home .home-info-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(20,75,48,.09)!important}
+#home .home-info-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:14px;background:#eaf8ef;font-size:24px}
+#home .home-info-card h3{margin:0 0 9px;color:#14583c;font-size:18px}
+#home .home-info-card p{margin:0;line-height:1.75;font-size:14px}
+#home>div:first-child>div:last-child{margin-top:22px!important;padding:22px clamp(18px,3vw,28px)!important;border:1px solid #dcebe1!important;border-radius:18px!important;background:linear-gradient(110deg,#f0faf3,#fff)!important}
+#home>div:first-child>div:last-child h3{color:#14583c!important;font-size:19px}
+#ffAdminOverviewDashboard{max-width:1280px!important;margin:22px auto!important;padding:clamp(18px,2.5vw,30px)!important;border:1px solid #dce9e1!important;border-top:5px solid #087f5b!important;border-radius:20px!important;background:#f8fbf9!important;box-shadow:0 12px 34px rgba(18,68,43,.07)!important}
+#ffAdminOverviewDashboard>div:first-child h2{color:#104b35!important;font-size:clamp(22px,3vw,28px)!important;letter-spacing:-.4px}
+#ffAdminOverviewDashboard>div:first-child p{color:#667a70!important;font-size:13px}
+#ffAdminOverviewDashboard>div:first-child button{background:linear-gradient(110deg,#087f5b,#16a36a)!important;border-radius:10px!important;box-shadow:0 5px 12px rgba(8,127,91,.16)}
+#ffAdminMetricCards,#ffAdminFinancialPositionCards{gap:13px!important}
+#ffAdminMetricCards>div,#ffAdminFinancialPositionCards>div{min-height:92px;border:1px solid #dfebe3!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#fafffb)!important;box-shadow:0 5px 15px rgba(20,70,45,.045);padding:17px!important}
+#ffAdminFinancialPosition{border:1px solid #deebe2!important;border-radius:16px!important;background:#fff!important;padding:19px!important}
+#ffAdminFinancialPosition h3{color:#14583c!important}
+#ffAdminOverviewDashboard>div[style*="grid-template-columns"]>div{border:1px solid #e0ebe4!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(20,70,45,.035)}
+#ffAdminOverviewDashboard h3{color:#14583c}
+#ffAdminOverviewDashboard button{border-radius:9px!important;transition:filter .18s ease,transform .18s ease}
+#ffAdminOverviewDashboard button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+#ffAdminOverviewDashboard table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border:1px solid #e2ebe5;border-radius:12px}
+#ffAdminOverviewDashboard th{background:#edf7f0;color:#24513d}
+@media(max-width:760px){
+  #home{margin:12px!important;padding:20px 15px!important;border-radius:18px}
+  #home .home-info-grid{grid-template-columns:1fr;gap:11px}
+  #home .home-info-card{min-height:0;padding:19px!important}
+  #navButtons{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px!important;scrollbar-width:thin}
+  #navButtons .nav-btn{flex:0 0 auto;padding:9px 13px!important;font-size:13px}
+  #ffAdminOverviewDashboard{margin:12px!important;padding:16px!important;border-radius:16px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .home-info-card,#navButtons .nav-btn,#ffAdminOverviewDashboard button{transition:none!important}}
+
+</style>
+
+<!-- FUTURE FINDERS COMPLETE PRESENTATION REFINEMENT -->
+<style id="ff-complete-platform-redesign">
+/* FUTURE FINDERS — COMPLETE PRESENTATION REFINEMENT (CSS ONLY) */
+:root{--ff-primary:#126b45;--ff-primary-dark:#0b4d34;--ff-primary-soft:#eaf5ee;--ff-gold:#b8892d;--ff-ink:#172b22;--ff-muted:#65756c;--ff-line:#dce8df;--ff-page:#f4f8f5;--ff-card:#fff;--ff-shadow:0 10px 28px rgba(18,55,35,.075);--ff-radius:18px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--ff-page)!important;color:var(--ff-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+body>header{position:relative;isolation:isolate;padding:clamp(24px,4vw,42px) 18px!important;background:linear-gradient(120deg,#073d2b 0%,#116b45 58%,#b18a39 145%)!important;color:#fff!important;border:0!important;box-shadow:0 8px 26px rgba(8,65,40,.16)}
+body>header:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.16),transparent 30%),linear-gradient(90deg,transparent,rgba(255,255,255,.035));pointer-events:none}
+body>header h1{font-weight:850!important;letter-spacing:-.035em!important;text-shadow:0 2px 14px rgba(0,0,0,.15)}
+body>header p{color:rgba(255,255,255,.86)!important;max-width:760px;margin:8px auto 0!important}
+#navButtons{position:sticky;top:0;z-index:1000;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px!important;padding:12px clamp(10px,3vw,28px)!important;background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--ff-line);box-shadow:0 5px 18px rgba(20,55,35,.07);backdrop-filter:blur(14px)}
+#navButtons .nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 17px!important;border:1px solid #d9e8dd!important;border-radius:999px!important;background:#fff!important;color:#24533b!important;font-size:14px;font-weight:750;text-decoration:none!important;box-shadow:none!important;transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease}
+#navButtons .nav-btn:hover,#navButtons .nav-btn:focus-visible{background:var(--ff-primary)!important;border-color:var(--ff-primary)!important;color:#fff!important;transform:translateY(-1px)}
+#navButtons .nav-btn.active,#navButtons .nav-btn[aria-current="page"]{background:var(--ff-primary)!important;color:#fff!important;border-color:var(--ff-primary)!important}
+#navButtons .nav-btn .spinner{margin-left:2px}
+body>section,body>#dashboard,body>#admin{width:min(1220px,calc(100% - 30px));margin:22px auto!important;border:1px solid rgba(210,226,215,.8);border-radius:22px;background:#fff;box-shadow:var(--ff-shadow);overflow:visible}
+body>#home{width:min(1220px,calc(100% - 30px));margin:22px auto!important;border:1px solid var(--ff-line);border-radius:22px;background:#fff!important;box-shadow:var(--ff-shadow);overflow:hidden}
+#home h2,#home h3,#exploreChoice h2,#membership h2{letter-spacing:-.025em}
+#home [style*="border-radius"],#exploreChoice [style*="border-radius"]{max-width:100%}
+#dashboard{padding:clamp(16px,3vw,30px)!important;background:linear-gradient(180deg,#fff,#fbfdfb)!important;border:1px solid var(--ff-line)!important;border-radius:22px!important}
+#dashboard>h3{font-size:clamp(22px,3vw,30px);color:var(--ff-primary-dark);letter-spacing:-.03em;margin:4px 0 16px}
+#dashboard>div,#dashboard>section{max-width:100%}
+#admin{padding:clamp(14px,2.5vw,26px)!important;background:#fff!important;border:1px solid var(--ff-line)!important;border-radius:22px!important}
+#admin h2,#admin h3,#admin h4{color:#174d34}
+#admin section,#admin .ff-panel,#admin .card,#dashboard .ff-panel,#dashboard .card{border-radius:16px!important}
+#admin section{margin-bottom:18px}
+/* Consistent panel and metric-card language across the whole site */
+.ff-panel,.ff-card,.stat-card,.summary-card,.metric-card,.dashboard-card,.report-card,.service-card,.info-card{border-radius:16px!important;border-color:var(--ff-line)!important;box-shadow:0 5px 18px rgba(25,65,42,.055)!important}
+:is(#dashboard,#admin,#home,#membership,#exploreChoice) [style*="box-shadow"]{box-shadow:0 5px 18px rgba(25,65,42,.065)!important}
+:is(#dashboard,#admin,#home,#membership,#exploreChoice) [style*="border-radius"]{border-radius:14px}
+:is(#dashboard,#admin,#home,#membership,#exploreChoice) h2,:is(#dashboard,#admin,#home,#membership,#exploreChoice) h3{line-height:1.25}
+:is(#dashboard,#admin,#home,#membership,#exploreChoice) p{line-height:1.6}
+/* Forms and controls */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{max-width:100%;min-height:42px;border:1px solid #cbdccf!important;border-radius:10px!important;background:#fff!important;color:#183528!important;padding:10px 12px!important;box-shadow:inset 0 1px 2px rgba(20,55,35,.025);transition:border-color .15s,box-shadow .15s}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#278456!important;box-shadow:0 0 0 3px rgba(39,132,86,.14)!important}
+button,.button,.btn{font-family:inherit;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:not(:disabled):hover,.button:hover,.btn:hover{filter:brightness(1.035);transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px solid rgba(184,137,45,.55)!important;outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.58}
+/* Tables: cleaner scan lines, sticky headers where scrolling containers exist */
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--ff-line);border-radius:13px;overflow:hidden;background:#fff;font-variant-numeric:tabular-nums}
+thead th,table tr:first-child th{background:#edf5ef;color:#214c35;font-weight:800}
+th,td{padding:10px 12px;border-bottom:1px solid #e7eee9;vertical-align:middle}
+tbody tr:nth-child(even){background:#fbfdfb}
+tbody tr:hover{background:#f0f7f1}
+tbody tr:last-child td{border-bottom:0}
+/* Membership and public information sections */
+#membership,#exploreChoice,#services,#newMemberInfo,#updates,#contact,#about{background:#fff!important;color:var(--ff-ink)}
+#membership .ff-hero{box-shadow:0 12px 26px rgba(8,85,55,.14)}
+#membership .ff-panel{background:#fff;border:1px solid var(--ff-line);box-shadow:0 5px 18px rgba(25,65,42,.05)}
+#exploreChoice>div,#services>div,#newMemberInfo>div,#updates>div,#contact>div{max-width:1120px;margin-inline:auto}
+/* Leadership and administrative portals */
+#adminLogin{background:#fff!important;border:1px solid var(--ff-line)!important;border-radius:20px!important;box-shadow:var(--ff-shadow)!important;padding:clamp(18px,3vw,30px)!important}
+#adminLogin h2,#adminLogin h3{color:var(--ff-primary-dark)}
+#ffLeaderMemberContacts{background:linear-gradient(135deg,#f1faf3,#fff)!important;border-color:#cde5d2!important}
+/* Dialogs and overlays: retain their existing visibility and behavior */
+[role=dialog],.modal-content,.popup-content,.ff-modal-content{border-radius:18px!important;box-shadow:0 22px 70px rgba(8,35,22,.24)!important}
+/* Keep image and logo proportions stable */
+img{max-width:100%;height:auto}
+/* Small-screen refinements */
+@media(max-width:760px){
+ body>header{padding:24px 14px!important}
+ #navButtons{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:9px 10px!important}
+ #navButtons .nav-btn{flex:0 0 auto;min-height:40px;padding:9px 13px!important;font-size:13px}
+ body>section,body>#dashboard,body>#admin,body>#home{width:calc(100% - 16px);margin:10px auto!important;border-radius:16px}
+ #dashboard,#admin{padding:13px!important}
+ table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ th,td{padding:9px 10px;font-size:13px}
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+ #ffChristmasActions{display:grid!important;grid-template-columns:1fr}
+}
+@media(max-width:420px){#navButtons .nav-btn{padding:8px 11px!important;font-size:12px}body>header h1{font-size:clamp(21px,7vw,30px)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{#navButtons,button,.nav-btn,#splash{display:none!important}body{background:#fff!important}body>section,body>#dashboard,body>#admin,body>#home{width:100%;margin:0!important;box-shadow:none!important;border:0!important}}
+
+</style>
 </body>
 </html>
 
@@ -28788,5 +29031,269 @@ document.addEventListener('DOMContentLoaded', function(){
  };
  window.ffCloseChristmas=function(){if(overlay){overlay.style.display='none';document.body.style.overflow='';}};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay&&overlay.style.display==='flex')window.ffCloseChristmas();});
+})();
+</script>
+
+
+<script id="ff-loan-single-view-cleanup-v1">
+/* Future Finders: one Loan Applications view; retire the duplicate register toggle. */
+(function(){
+  'use strict';
+  if(window.FF_LOAN_SINGLE_VIEW_CLEANUP_V1)return;
+  window.FF_LOAN_SINGLE_VIEW_CLEANUP_V1=true;
+
+  function repair(){
+    const admin=document.getElementById('admin');
+    if(!admin)return;
+
+    // Remove the unwanted secondary button and unwrap its contents so no
+    // hidden parent can conceal the original live register or PDF controls.
+    const oldToggle=document.getElementById('adminLoanRegisterToggle');
+    if(oldToggle)oldToggle.remove();
+    const oldWrap=document.getElementById('adminLoanRegisterContent');
+    if(oldWrap){
+      const parent=oldWrap.parentNode;
+      if(parent){while(oldWrap.firstChild)parent.insertBefore(oldWrap.firstChild,oldWrap);oldWrap.remove();}
+    }
+
+    const pane=document.getElementById('ffLoansView-applications');
+    const panelNodes=Array.from(admin.querySelectorAll('#loanApplicationsPanel'));
+    const panel=panelNodes[0]||null;
+    if(pane&&panel&&!pane.contains(panel))pane.appendChild(panel);
+    panelNodes.slice(1).forEach(node=>node.remove());
+
+    // Keep the one original table (the one with the live adminLoanBody).
+    const allTables=Array.from(admin.querySelectorAll('table'));
+    const liveBody=document.getElementById('adminLoanBody');
+    const primary=liveBody&&liveBody.closest('table');
+    allTables.forEach(table=>{
+      if(table===primary)return;
+      const txt=(table.innerText||table.textContent||'').toLowerCase();
+      const looksLikeLoanApplications=!!table.querySelector('[id="adminLoanBody"]') ||
+        (txt.includes('qualified loan')&&txt.includes('requested amount')&&txt.includes('repayment'));
+      if(looksLikeLoanApplications)table.remove();
+    });
+
+    if(primary){
+      if(pane&&!pane.contains(primary))pane.appendChild(primary);
+      primary.style.setProperty('display','table','important');
+      primary.style.setProperty('visibility','visible','important');
+    }
+
+    // Retain one clear title and the original description in the single view.
+    if(pane){
+      const titles=Array.from(pane.querySelectorAll('h2,h3,h4')).filter(h=>/loan applications/i.test(h.textContent||''));
+      titles.slice(1).forEach(h=>h.remove());
+      const menu=document.getElementById('ffLoansSubmenu');
+      if(menu){
+        const appButtons=Array.from(menu.querySelectorAll('button')).filter(b=>/loan applications/i.test(b.textContent||''));
+        appButtons.slice(1).forEach(b=>b.remove());
+      }
+    }
+
+    // Keep the primary action label singular and make the form panel ready
+    // whenever the existing Loan Applications menu item opens it.
+    const menu=document.getElementById('ffLoansSubmenu');
+    if(menu){
+      const appButton=Array.from(menu.querySelectorAll('button')).find(b=>/loan applications/i.test(b.textContent||''));
+      if(appButton)appButton.textContent='📜 Loan Applications';
+    }
+  }
+
+  function schedule(){
+    repair();
+    setTimeout(repair,120);
+    setTimeout(repair,500);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  else schedule();
+  window.addEventListener('load',schedule,{once:true});
+})();
+
+</script>
+
+
+<!-- Future Finders: Loan Applications first-open refresh and duplicate-control repair -->
+<script id="ff-loan-applications-first-open-repair-v1">
+(function () {
+  'use strict';
+  if (window.FF_LOAN_APPLICATIONS_FIRST_OPEN_REPAIR_V1) return;
+  window.FF_LOAN_APPLICATIONS_FIRST_OPEN_REPAIR_V1 = true;
+
+  function repairLoanApplicationsView() {
+    const pane = document.getElementById('ffLoansView-applications');
+    const menu = document.getElementById('ffLoansSubmenu');
+    const overlay = document.getElementById('ffLoanApplicationsPopupOverlay');
+    if (!pane) return;
+
+    // Keep one close button only. Earlier layout passes could leave several
+    // copies of the same control in the popup.
+    const closeButtons = Array.from(pane.querySelectorAll('button'))
+      .filter(button => /close loan applications|back to loans menu/i.test(button.textContent || ''));
+    if (closeButtons.length) {
+      const close = closeButtons[0];
+      close.textContent = '✕ Close Loan Applications';
+      closeButtons.slice(1).forEach(button => button.remove());
+      close.type = 'button';
+      close.style.cssText = 'display:block;margin:0 0 14px auto;padding:11px 16px;border:0;border-radius:9px;background:#17384d;color:#fff;font-weight:700;cursor:pointer;';
+    }
+
+    // Remove obsolete scroll-control rows left by previous layout versions.
+    pane.querySelectorAll('.ff-loan-list-scroll-controls,.ff-admin-sideways-controls,#ffLoanApplicationsSingleControls')
+      .forEach(node => node.remove());
+
+    // The live table is always rendered from the published member loan records
+    // when the popup opens, not from an earlier empty placeholder.
+    if (typeof window.loadLoanApplications === 'function') {
+      try { window.loadLoanApplications(); }
+      catch (error) { console.error('Loan Applications refresh failed:', error); }
+    }
+
+    // Make the single live register and its data visible.
+    const body = document.getElementById('adminLoanBody');
+    const table = body && body.closest('table');
+    if (table) {
+      table.style.setProperty('display', 'table', 'important');
+      table.style.setProperty('visibility', 'visible', 'important');
+      table.style.setProperty('width', '1500px', 'important');
+      table.style.setProperty('min-width', '1500px', 'important');
+      table.style.setProperty('max-width', 'none', 'important');
+      let scroller = document.getElementById('ffLoanApplicationsSingleScroller');
+      if (!scroller) {
+        scroller = document.createElement('div');
+        scroller.id = 'ffLoanApplicationsSingleScroller';
+        scroller.style.cssText = 'width:100%;max-width:100%;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;border:1px solid #dbe5ec;border-radius:10px;background:#fff;';
+        table.parentNode.insertBefore(scroller, table);
+        scroller.appendChild(table);
+      } else if (table.parentElement !== scroller) {
+        scroller.appendChild(table);
+      }
+      if (!pane.querySelector('#ffLoanApplicationsSingleControls')) {
+        const controls = document.createElement('div');
+        controls.id = 'ffLoanApplicationsSingleControls';
+        controls.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;';
+        const hint = document.createElement('span');
+        hint.textContent = '↔ Scroll sideways to view all loan and repayment details';
+        hint.style.cssText = 'font-size:13px;color:#526579;font-weight:700;';
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+        [['◀ Scroll Left', -650], ['Scroll Right ▶', 650]].forEach(([label, delta]) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = label;
+          button.style.cssText = 'padding:9px 14px;border:0;border-radius:8px;background:#174b70;color:#fff;font-weight:700;cursor:pointer;';
+          button.addEventListener('click', () => scroller.scrollBy({ left: delta, behavior: 'smooth' }));
+          actions.appendChild(button);
+        });
+        controls.append(hint, actions);
+        scroller.parentNode.insertBefore(controls, scroller);
+      }
+    }
+
+    if (overlay && !overlay.hidden) {
+      pane.hidden = false;
+      overlay.style.display = 'flex';
+    }
+    if (menu) {
+      const applicationButtons = Array.from(menu.querySelectorAll('button'))
+        .filter(button => /loan applications/i.test(button.textContent || ''));
+      applicationButtons.slice(1).forEach(button => button.remove());
+    }
+  }
+
+  function refreshAfterOpen() {
+    // Run after the existing popup opener has moved and displayed the pane.
+    requestAnimationFrame(() => {
+      repairLoanApplicationsView();
+      setTimeout(repairLoanApplicationsView, 180);
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    const button = event.target && event.target.closest('#ffLoansSubmenu button');
+    if (button && /loan applications/i.test(button.textContent || '')) refreshAfterOpen();
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(repairLoanApplicationsView, 250), { once: true });
+  } else {
+    setTimeout(repairLoanApplicationsView, 250);
+  }
+  window.addEventListener('load', () => setTimeout(repairLoanApplicationsView, 350), { once: true });
+})();
+</script>
+
+
+
+<!-- Future Finders: combine Member Management and Loan Applications into one workspace -->
+<script id="ff-combined-member-loan-workspace-v1">
+(function(){
+  'use strict';
+  if(window.FF_COMBINED_MEMBER_LOAN_WORKSPACE_V1) return;
+  window.FF_COMBINED_MEMBER_LOAN_WORKSPACE_V1 = true;
+
+  function combineMemberAndLoanViews(){
+    const menu=document.getElementById('ffLoansSubmenu');
+    const memberPane=document.getElementById('ffLoansView-members');
+    const applicationPane=document.getElementById('ffLoansView-applications');
+    if(!menu || !memberPane || !applicationPane) return false;
+
+    const buttons=Array.from(menu.querySelectorAll('button'));
+    const memberButton=buttons.find(b=>/member management/i.test(b.textContent||''));
+    const applicationButton=buttons.find(b=>/loan applications/i.test(b.textContent||''));
+    if(!applicationButton) return false;
+
+    // Keep the existing Loan Applications opener and its listeners, so the
+    // established popup/close behavior continues to work.
+    applicationButton.textContent='👥 Member Management & Loan Applications';
+    applicationButton.setAttribute('aria-label','Open Member Management and Loan Applications');
+    if(memberButton && memberButton!==applicationButton) memberButton.remove();
+    buttons.filter(b=>b!==memberButton && b!==applicationButton && /member management|loan applications/i.test(b.textContent||'' )).forEach(b=>b.remove());
+
+    // Move the original live member-management controls into the same pane.
+    // Nodes are moved, never cloned, preserving IDs and existing handlers.
+    const memberChildren=Array.from(memberPane.children);
+    const memberBack=memberChildren.find(el=>el.tagName==='BUTTON' && /back to loans menu|close loan applications/i.test(el.textContent||''));
+    const nodes=memberChildren.filter(el=>el!==memberBack);
+    let memberSection=applicationPane.querySelector('#ffCombinedMemberManagementSection');
+    if(!memberSection){
+      memberSection=document.createElement('section');
+      memberSection.id='ffCombinedMemberManagementSection';
+      memberSection.style.cssText='margin:4px 0 20px;padding:16px;border:1px solid #cbd5e1;border-left:5px solid #0f766e;border-radius:11px;background:#f8fbfc;';
+      const title=document.createElement('h3');
+      title.textContent='👤 Member Management';
+      title.style.cssText='margin:0 0 12px;color:#0f766e;';
+      memberSection.appendChild(title);
+      // Place the section immediately after the popup's close/back control.
+      const close=Array.from(applicationPane.children).find(el=>el.tagName==='BUTTON' && /close loan applications|back to loans menu/i.test(el.textContent||''));
+      if(close && close.parentNode===applicationPane) close.insertAdjacentElement('afterend',memberSection);
+      else applicationPane.insertBefore(memberSection,applicationPane.firstChild);
+    }
+    nodes.forEach(node=>{ if(node!==memberSection && !memberSection.contains(node)) memberSection.appendChild(node); });
+
+    // The application register remains directly below the member-management
+    // controls in this same workspace.
+    applicationPane.hidden=true;
+    memberPane.hidden=true;
+    memberPane.setAttribute('aria-hidden','true');
+    memberPane.style.setProperty('display','none','important');
+
+    // Remove any duplicate Member Management/Loan Applications menu entries.
+    Array.from(menu.querySelectorAll('button')).forEach(b=>{
+      if(b!==applicationButton && /member management|loan applications/i.test(b.textContent||'')) b.remove();
+    });
+    return true;
+  }
+
+  function run(){
+    combineMemberAndLoanViews();
+    // A few legacy layout initializers run after DOM ready; re-apply after them.
+    setTimeout(combineMemberAndLoanViews,150);
+    setTimeout(combineMemberAndLoanViews,450);
+    setTimeout(combineMemberAndLoanViews,900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+  window.addEventListener('load',run,{once:true});
 })();
 </script>
