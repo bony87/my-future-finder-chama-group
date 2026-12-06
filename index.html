@@ -8845,7 +8845,7 @@ document.addEventListener(
   To change availability later, edit the value below and republish index.html.
   No admin control is used for this setting.
 */
-const PUBLISHED_LOANS_OPEN = true;
+const PUBLISHED_LOANS_OPEN = false;
 const PUBLISHED_LOAN_AVAILABILITY_REASON = "The Chama's normal loan operating period runs annually from 1 January to 31 October. Loan applications and new loan disbursements are closed from 1 November to 31 December each year to allow the Chama to prepare for its December activities and the close of the year. Normal loan services will resume on 1 January of the following year, subject to the availability of funds and the usual approval requirements.";
 
 function getLoanAvailabilityState() {
@@ -8872,12 +8872,15 @@ function updateLoanUnavailablePopupMessage() {
         heading.textContent = "Loan Applications Are Open";
         body.innerHTML = `<p>Loan applications are currently open. You may proceed to check your eligibility and submit an application.</p>`;
     } else {
-        heading.textContent = "Loan Applications Are Closed — Annual Closure";
-        body.innerHTML = `<p><b>Dear Member,</b></p>
-          <p>${state.reason}</p>
-          <p><b>Closure period:</b> 1 November to 31 December each year.</p>
-          <p><b>Expected reopening:</b> 1 January, subject to availability of funds and the usual approval requirements.</p>
-          <p>Thank you for your understanding and continued commitment to Future Finders Chama Group.</p>`;
+        heading.textContent = "Important Management Notice — December Financial Reconciliation";
+        body.innerHTML = `<p><b>Dear Future Finders Chama Members,</b></p>
+          <p>Management has temporarily closed new loan applications and disbursements from <b>1 November to 31 December 2026</b>.</p>
+          <p>This is a planned management exercise. The temporary closure allows us to consolidate and reconcile all Chama financial records, including members' contributions, savings, loan repayments, penalties and other obligations.</p>
+          <p>This reconciliation will help establish the correct financial position of the group and prepare the <b>December savings distribution and members' rewards packages</b>.</p>
+          <p>Members are kindly requested to cooperate by ensuring that outstanding obligations are settled and their financial records are up to date.</p>
+          <p><b>Expected reopening:</b> 1 January 2027, subject to the availability of funds and the usual approval requirements.</p>
+          <p>Thank you for your cooperation and continued commitment.</p>
+          <p><b>FUTURE FINDERS CHAMA MANAGEMENT</b></p>`;
     }
 }
 
