@@ -11592,10 +11592,17 @@ function calculate2026() {
       rewardRate = 0.30;
     }
 
-    const reward = Math.round(rewardBase * rewardRate);
-    // This column is the 2026 year's savings after its reward only.
-    // 2025 retained savings remain in .saved2025 and are carried separately.
-    const saved = currentSavings - reward;
+    let reward = Math.round(rewardBase * rewardRate);
+    // Samuel Oyugi has exited. His contribution history remains visible, but
+    // his reconciled exit settlement replaces the normal annual reward formula.
+    // The approved KSh 2,362 is still payable and must not be shown as paid.
+    const isSamuelExited = memberName === "SAMUEL OYUGI";
+    if (isSamuelExited) reward = 2362;
+
+    // This column is the 2026 year's retained savings after the applicable
+    // payout/settlement. Samuel's verified savings have been fully allocated
+    // to his approved exit settlement, so no balance is carried forward.
+    const saved = isSamuelExited ? 0 : currentSavings - reward;
 
     // Row total remains cumulative (2025 + 2026); saved2026 is annual-only.
     rowTotalCell.textContent = money(totalSavings);
@@ -11618,31 +11625,26 @@ function calculate2026() {
         statusCell.style.backgroundColor = "#ecfdf3";
         statusCell.style.fontWeight = "700";
         row.style.backgroundColor = "#f0fdf4";
-      } else if (memberName === "CANZEDENA ANYANGO") {
-        statusCell.innerHTML = "⏸️ <strong>DEFERRED TO 2027</strong><br><small>Member requested to receive her savings next year.</small>";
-        statusCell.style.color = "#854d0e";
-        statusCell.style.backgroundColor = "#fef3c7";
+      } else if (isSamuelExited) {
+        statusCell.innerHTML = "✅ <strong>APPROVED — PAYMENT PENDING</strong><br><strong>Approved exit settlement: KSh 2,362</strong><br><small>Exit effective 3 December 2026. Reconciled net amount after KSh 360 fines and KSh 400 welfare deductions. This amount has not yet been paid.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(\"SAMUEL OYUGI\",2362)' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
+        statusCell.style.color = "#075985";
+        statusCell.style.backgroundColor = "#eff6ff";
         statusCell.style.fontWeight = "700";
-        row.style.backgroundColor = "#fffbeb";
+        row.style.backgroundColor = "#eff6ff";
       } else if (rewardBase >= 1500) {
-        statusCell.innerHTML = "🎉 <strong>APPROVED FOR DECEMBER PAYOUT</strong><br><small>Your savings payout is scheduled for 15 December 2026. Thank you for saving with Future Finders!</small>";
-        statusCell.style.color = "";
-        statusCell.style.backgroundColor = "";
-        row.style.backgroundColor = "";
+        statusCell.innerHTML = "✅ <strong>APPROVED FOR DECEMBER PAYOUT</strong><br><small>Payment status: <b>APPROVED — NOT YET PAID</b>. Approved amount: KSh " + reward.toLocaleString("en-KE") + ". Scheduled payout date: 15 December 2026.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(" + JSON.stringify(nameCell.textContent.trim()) + "," + reward + ")' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
+        statusCell.style.color = "#075985";
+        statusCell.style.backgroundColor = "#eff6ff";
+        row.style.backgroundColor = "#f8fbff";
       } else if (rewardBase >= 1000) {
-        statusCell.innerHTML = "🌟 <strong>PARTIAL PAYOUT APPROVED</strong><br><small>Your approved savings payout is scheduled for 15 December 2026. Thank you for being part of Future Finders!</small>";
-        statusCell.style.color = "";
-        statusCell.style.backgroundColor = "";
-        row.style.backgroundColor = "";
-      } else if (rewardBase >= 1) {
-        statusCell.textContent = "🔴 YOU ARE NOT ELIGIBLE";
-        statusCell.style.color = "";
-        statusCell.style.backgroundColor = "";
-        row.style.backgroundColor = "";
+        statusCell.innerHTML = "✅ <strong>APPROVED — PARTIAL PAYOUT</strong><br><small>Payment status: <b>APPROVED — NOT YET PAID</b>. Approved amount: KSh " + reward.toLocaleString("en-KE") + ". Scheduled payout date: 15 December 2026.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(" + JSON.stringify(nameCell.textContent.trim()) + "," + reward + ")' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
+        statusCell.style.color = "#075985";
+        statusCell.style.backgroundColor = "#eff6ff";
+        row.style.backgroundColor = "#f8fbff";
       } else {
-        statusCell.textContent = "⚪ NO SAVINGS YET";
-        statusCell.style.color = "";
-        statusCell.style.backgroundColor = "";
+        statusCell.innerHTML = "🌱 <strong>SEE YOU NEXT YEAR</strong><br><small>Your 2026 savings do not qualify for a December Reward Back payment. Thank you for being part of Future Finders Chama Group. We look forward to saving with you next year.</small>";
+        statusCell.style.color = "#64748b";
+        statusCell.style.backgroundColor = "#f8fafc";
         row.style.backgroundColor = "";
       }
     }
@@ -13073,7 +13075,7 @@ const members = {
     savings: 0,
     rewardBack: 2362,
     monthly: [1922, 400, 450, 350],
-    note: "EXIT NOTICE: FFC-EXIT-2026-66752312 — Approved; awaiting final payment. Verified eligible personal savings before deductions: KSh 3,122. KSh 360 outstanding fines CLEARED through deduction from exit settlement; KSh 400 welfare support obligation CLEARED through deduction from exit settlement. Total deductions: KSh 760. No outstanding loans (loan records checked: none). Final December 2026 net settlement: KSh 2,362, approved and payable on or before 15 December 2026; NOT YET PAID.",
+    note: "EXIT COMPLETED — FFC-EXIT-2026-66752312. Membership exit effective 3 December 2026. Financial reconciliation approved: verified eligible personal savings KSh 3,122 less KSh 360 cleared fines and KSh 400 cleared welfare support (total deductions KSh 760). No outstanding loans. Final approved net settlement: KSh 2,362, payable to Samuel after reconciliation. Payment is still pending; do not mark paid until actually received.",
     contracts: [],
     loans: [],
     exits: [{
@@ -13092,12 +13094,12 @@ const members = {
       signature: "Submitted notice on record",
       signedAt: "03 November 2026",
       signedAtISO: "2026-11-03T00:00:00.000Z",
-      status: "Approved",
+      status: "Exit Recorded",
       reconciliationDate: "2026-12-02",
       settlementDate: "",
       paymentMethod: "",
       paymentReference: "",
-      effectiveExitDate: "",
+      effectiveExitDate: "2026-12-03",
       paymentStatus: "Pending",
       paidAmount: 0,
       eligibleSavings: 3122,
@@ -13109,12 +13111,12 @@ const members = {
       welfareSupportClearanceStatus: "Cleared in full through deduction from final exit settlement; KSh 400",
       loanClearanceStatus: "No outstanding loans — no loan records found",
       rewardBackMonth: "December 2026",
-      rewardBackStatus: "APPROVED — AWAITING FINAL PAYMENT. KSh 2,362 payable on or before 15 December 2026; not yet paid.",
+      rewardBackStatus: "EXIT SETTLEMENT APPROVED — KSh 2,362 net payable after reconciliation; payment pending and not yet received.",
       approvedDue: 0,
       obligations: 760,
       settlement: 2362,
-      adminRemarks: "EXIT APPROVED — AWAITING FINAL PAYMENT. Financial reconciliation completed: KSh 360 outstanding fines cleared in full by deduction; KSh 400 welfare support obligation cleared in full by deduction; total deductions KSh 760. No outstanding loans; no loan records found. Final net settlement KSh 2,362 payable on or before 15 December 2026. Do not mark paid until actual payment is received.",
-      chairladyRemarks: "CONFIRMED: All recorded obligations are cleared through deductions from the exit settlement: KSh 360 fines and KSh 400 welfare support. No loans are outstanding. Net amount of KSh 2,362 is approved and awaiting payment by 15 December 2026. Payment remains pending until actually received.",
+      adminRemarks: "EXIT COMPLETED EFFECTIVE 3 DECEMBER 2026. Financial reconciliation approved: KSh 3,122 eligible savings less KSh 360 fines and KSh 400 welfare support cleared by deduction; total deductions KSh 760. No outstanding loans. Final net settlement KSh 2,362 approved for payment to the exited member. Payment remains pending; record as paid only after actual payment is made.",
+      chairladyRemarks: "CONFIRMED: Samuel exited effective 3 December 2026. All recorded obligations are cleared through deductions: KSh 360 fines and KSh 400 welfare support. No loans are outstanding. Net settlement of KSh 2,362 is approved for payment after reconciliation; payment remains pending until actually received.",
       reconciliationDate: "2026-11-29",
       expectedSettlementDate: "2026-12-15",
       settlementDate: "",
@@ -13725,7 +13727,7 @@ const members = {
     password: "Canze",
     savings: 3260,
     monthly: [0, 0, 195, 170, 40, 0, 0, 0, 0],
-    note: "Member has requested to defer receipt of her savings from December 2026 to 2027. Payout status: Deferred to 2027.",
+    note: "UPDATED 9 DECEMBER 2026: Member changed her earlier decision and confirmed she will receive her 2026 savings/reward payout with the other eligible members in December 2026. Approved for the normal December payout process.",
     contracts: [{
       id: "FFC-2026-1662304",
       member: "CANZEDENA ANYANGO",
@@ -29536,5 +29538,95 @@ img{max-width:100%;height:auto}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
   else run();
   window.addEventListener('load',run,{once:true});
+})();
+</script>
+
+
+<!-- Future Finders: approved-but-unpaid Reward Back payment advice -->
+<script id="ff-unpaid-reward-payment-advice-v1">
+(function(){
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = v => String(v||'').trim().replace(/\s+/g,' ').toUpperCase();
+  window.downloadFFUnpaidPayoutAdvice = async function(memberName, amount){
+    try{
+      const table=document.getElementById('table2026');
+      if(!table) throw new Error('The 2026 contribution register is unavailable. Please refresh and try again.');
+      const row=Array.from(table.querySelectorAll('tbody tr')).find(tr=>norm(tr.cells[0]?.textContent)===norm(memberName));
+      if(!row) throw new Error('The member was not found in the 2026 contribution register.');
+      const status=String(row.querySelector('.paymentStatus')?.innerText||row.querySelector('.paymentStatus')?.textContent||'').toUpperCase();
+      if(!/APPROVED/.test(status)) throw new Error('This member does not currently have an approved payout.');
+      if(/\bPAID\b/.test(status) && !/NOT YET PAID|PAYMENT PENDING|UNPAID|AWAITING/.test(status)) throw new Error('This payment is already recorded as paid. Please use the official paid receipt instead.');
+      const rewardCell=row.querySelector('.reward2026');
+      const liveAmount=Number(String(rewardCell?.textContent||'').replace(/[^0-9.-]/g,''))||0;
+      const approvedAmount=norm(memberName)==='SAMUEL OYUGI'?2362:liveAmount;
+      if(!(approvedAmount>0) || Math.abs(Number(amount)-approvedAmount)>0.01) throw new Error('The approved amount has changed. Refresh the page and use the current payment advice button.');
+      if(!window.jspdf||!window.jspdf.jsPDF) throw new Error('The PDF service is unavailable. Please refresh the website and try again.');
+      const {jsPDF}=window.jspdf;
+      const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+      const w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight();
+      const navy=[9,43,75],gold=[190,148,53],green=[22,101,52];
+      doc.setFillColor(...navy);doc.rect(0,0,w,43,'F');
+      doc.setFillColor(...gold);doc.rect(0,43,w,1.5,'F');
+      try{
+        const logoData=window.FF_COMPLIANCE_LOGO_DATA;
+        if(logoData) doc.addImage(logoData,'JPEG',12,6,29,29,undefined,'FAST');
+        else throw new Error('Logo unavailable');
+      }catch(e){doc.setDrawColor(255,255,255);doc.circle(26,20,12,'S');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('FF',26,23,{align:'center'});}
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);
+      doc.text('FUTURE FINDERS CHAMA GROUP',w/2+8,15,{align:'center'});
+      doc.setFontSize(10);doc.text('2026 APPROVED REWARD BACK',w/2+8,23,{align:'center'});
+      doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.text('Together We Save. Together We Grow. Together We Succeed.',w/2+8,31,{align:'center'});
+
+      let y=58;
+      doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(15);
+      doc.text('UNPAID PAYMENT ADVICE',14,y);y+=8;
+      doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90,105,120);
+      doc.text('Approved payout notice — this document is NOT proof of payment.',14,y);y+=9;
+      doc.setDrawColor(...gold);doc.setLineWidth(.6);doc.line(14,y,w-14,y);y+=10;
+
+      const fields=[
+        ['Advice reference','FFC-ADV-2026-'+norm(memberName).replace(/[^A-Z0-9]/g,'').slice(0,12)],
+        ['Member name',String(memberName).trim()],
+        ['Payment description',norm(memberName)==='SAMUEL OYUGI'?'Approved exit settlement after reconciliation':'2026 annual Reward Back payout'],
+        ['Approved amount to receive','KSh '+approvedAmount.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2})],
+        ['Payment status','APPROVED — UNPAID / AWAITING DISBURSEMENT'],
+        ['Expected payment date','15 December 2026'],
+        ['Payment method','To be confirmed when payment is made'],
+        ['Transaction reference','Not yet issued — payment pending']
+      ];
+      fields.forEach(([label,value],i)=>{
+        if(i===3){doc.setFillColor(239,247,242);doc.roundedRect(14,y-4,w-28,17,2,2,'F');}
+        doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(65,80,95);doc.text(label.toUpperCase(),18,y+2);
+        doc.setFont('helvetica',i===3?'bold':'normal');doc.setFontSize(i===3?11:9);doc.setTextColor(i===3?22:25,i===3?101:40,i===3?52:55);
+        const lines=doc.splitTextToSize(String(value),w-105);doc.text(lines,91,y+2);
+        y+=Math.max(10,lines.length*4.5+4);doc.setDrawColor(225,231,237);doc.line(16,y-2,w-16,y-2);
+      });
+      y+=5;
+      doc.setFillColor(255,248,230);doc.setDrawColor(226,190,104);doc.roundedRect(14,y,w-28,25,2,2,'FD');
+      doc.setTextColor(125,78,13);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('IMPORTANT PAYMENT NOTICE',19,y+7);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);
+      doc.text(doc.splitTextToSize('Your payout has been approved and is awaiting payment. No money is acknowledged as received on this document. An official payment receipt will be issued only after the actual payment has been made and recorded by the Administration.',w-40),19,y+13);
+      y+=37;
+
+      if(y+43>h-25){doc.addPage();y=35;}
+      doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('AUTHORISED BY',14,y);y+=14;
+      const gap=14,boxW=(w-28-gap)/2;
+      doc.setDrawColor(90,108,126);doc.setLineWidth(.45);
+      doc.line(14,y+7,14+boxW,y+7);doc.line(14+boxW+gap,y+7,w-14,y+7);
+      doc.setFont('helvetica','italic');doc.setFontSize(10);doc.setTextColor(35,48,60);
+      doc.text('Faith Mokogi',14+boxW/2,y+4,{align:'center'});doc.text('Boniface Chelluget',14+boxW+gap+boxW/2,y+4,{align:'center'});
+      doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(65,80,95);
+      doc.text('FAITH MOKOGI',14+boxW/2,y+14,{align:'center'});doc.text('BONIFACE CHELLUGET',14+boxW+gap+boxW/2,y+14,{align:'center'});
+      doc.setFont('helvetica','normal');doc.setFontSize(7.5);
+      doc.text('Chairperson',14+boxW/2,y+19,{align:'center'});doc.text('Administrator',14+boxW+gap+boxW/2,y+19,{align:'center'});
+      doc.setFontSize(7);doc.setTextColor(105,115,125);doc.text('Signature lines for authorised approval',w/2,y+28,{align:'center'});
+
+      doc.setDrawColor(190,202,214);doc.line(14,h-17,w-14,h-17);
+      doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(95,108,120);
+      doc.text('Future Finders Chama Group • Official approved payout advice • Not a payment receipt',14,h-11);
+      doc.text('Member copy',w-14,h-11,{align:'right'});
+      doc.save('Future_Finders_2026_Unpaid_Payment_Advice_'+norm(memberName).replace(/[^A-Z0-9]+/g,'_')+'.pdf');
+    }catch(error){alert('Could not prepare the unpaid payment advice. '+(error?.message||error));}
+  };
 })();
 </script>
