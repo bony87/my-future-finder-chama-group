@@ -11593,15 +11593,26 @@ function calculate2026() {
     }
 
     let reward = Math.round(rewardBase * rewardRate);
+    // Reconciled member-requested Reward Back amounts (10 December 2026).
+    // These override the normal reward formula while leaving monthly
+    // contribution entries unchanged. The remaining 2026 savings are carried forward.
+    const reconciledRewardBack = {
+      "JAPHET MULI": 65000,
+      "JAPHETH MULI": 65000,
+      "SHALIK SHIVERENGE": 3000,
+      "DEFTERS PHOLIUS": 5000
+    };
+    const hasReconciledRewardBack = Object.prototype.hasOwnProperty.call(reconciledRewardBack, memberName);
+    if (hasReconciledRewardBack) reward = reconciledRewardBack[memberName];
+
     // Samuel Oyugi has exited. His contribution history remains visible, but
     // his reconciled exit settlement replaces the normal annual reward formula.
     // The approved KSh 2,362 is still payable and must not be shown as paid.
     const isSamuelExited = memberName === "SAMUEL OYUGI";
     if (isSamuelExited) reward = 2362;
 
-    // This column is the 2026 year's retained savings after the applicable
-    // payout/settlement. Samuel's verified savings have been fully allocated
-    // to his approved exit settlement, so no balance is carried forward.
+    // The retained amount is the 2026 monthly savings less the reconciled
+    // payout. Samuel's verified savings have been fully allocated to his exit settlement.
     const saved = isSamuelExited ? 0 : currentSavings - reward;
 
     // Row total remains cumulative (2025 + 2026); saved2026 is annual-only.
