@@ -11640,10 +11640,13 @@ function calculate2026() {
     let reward = Math.round(rewardBase * rewardRate);
 
     // Verified individual Reward Back reconciliation.
-    // Nelly Karimi's 2026 eligible savings are KSh 2,490:
-    // approved payout KSh 2,000; retained 2026 savings KSh 490.
+    // These four reconciled rewards are approved but still awaiting payment.
+    // Their net retained 2026 savings automatically flow into the 2027 opening balance.
     const reconciledRewardBack = {
-      "NELLY KARIMI": 2000
+      "JAPHET MULI": 65000,
+      "DEFTERS PHOLIUS": 5000,
+      "NELLY KARIMI": 2000,
+      "SHALIK SHIVERENGE": 3000
     };
     if (Object.prototype.hasOwnProperty.call(reconciledRewardBack, memberName)) {
       reward = reconciledRewardBack[memberName];
@@ -11688,12 +11691,12 @@ function calculate2026() {
         statusCell.style.fontWeight = "700";
         row.style.backgroundColor = "#eff6ff";
       } else if (rewardBase >= 1500) {
-        statusCell.innerHTML = "✅ <strong>APPROVED FOR DECEMBER PAYOUT</strong><br><small>Payment status: <b>APPROVED — NOT YET PAID</b>. Approved amount: KSh " + reward.toLocaleString("en-KE") + ". Scheduled payout date: 15 December 2026.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(" + JSON.stringify(nameCell.textContent.trim()) + "," + reward + ")' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
+        statusCell.innerHTML = "✅ <strong>APPROVED — PAYMENT AWAITING</strong><br><small>Payment status: <b>NOT YET PAID</b>. Reconciled Reward Back: KSh " + reward.toLocaleString("en-KE") + ". Scheduled payout date: 15 December 2026.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(" + JSON.stringify(nameCell.textContent.trim()) + "," + reward + ")' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
         statusCell.style.color = "#075985";
         statusCell.style.backgroundColor = "#eff6ff";
         row.style.backgroundColor = "#f8fbff";
       } else if (rewardBase >= 1000) {
-        statusCell.innerHTML = "✅ <strong>APPROVED — PARTIAL PAYOUT</strong><br><small>Payment status: <b>APPROVED — NOT YET PAID</b>. Approved amount: KSh " + reward.toLocaleString("en-KE") + ". Scheduled payout date: 15 December 2026.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(" + JSON.stringify(nameCell.textContent.trim()) + "," + reward + ")' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
+        statusCell.innerHTML = "✅ <strong>APPROVED — PARTIAL PAYOUT</strong><br><small>Payment status: <b>NOT YET PAID</b>. Reconciled Reward Back: KSh " + reward.toLocaleString("en-KE") + ". Scheduled payout date: 15 December 2026.</small><br><button type='button' class='ff-unpaid-payout-advice-btn' onclick='downloadFFUnpaidPayoutAdvice(" + JSON.stringify(nameCell.textContent.trim()) + "," + reward + ")' style='margin-top:7px;background:#12384a;color:#fff;border:0;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer;'>⬇ Download unpaid payment advice</button>";
         statusCell.style.color = "#075985";
         statusCell.style.backgroundColor = "#eff6ff";
         row.style.backgroundColor = "#f8fbff";
@@ -14158,8 +14161,28 @@ const members = {
     password: "0757167195",
     savings: 0,
     monthly: [],
-    note: "New member account created; membership and savings details awaiting admin confirmation.",
-    contracts: [],
+    note: "Membership approved and active. Participates in weekly merry-go-round only. KSh 200 registration fee paid.",
+    contracts: [
+      {
+        id: "FFC-2026-9341601",
+        member: "DAMIAN ONYANGO",
+        type: "New Membership Contract",
+        participation: "Weekly merry-go-round only",
+        feeCategory: "Registration fee paid — KSh 200",
+        contractFee: 200,
+        registrationFeePaid: true,
+        signatureName: "DAMIAN ONYANGO",
+        signedAt: "10 December 2026 at 22:02 (EAT)",
+        signedAtISO: "2026-12-10T22:02:00+03:00",
+        adminStatus: "Approved / Active",
+        startDate: "2026-12-10",
+        expiryDate: "2027-12-31",
+        adminNotes: "Approved by Admin on 10 December 2026. Participation plan corrected and recorded as Weekly merry-go-round only (weekly chama); monthly participation does not apply. Registration fee of KSh 200 recorded as PAID. Contract is approved and active from 10 December 2026 through 31 December 2027.",
+        createdAt: "2026-12-10T22:02:00+03:00",
+        approvedAt: "2026-12-10T22:14:00+03:00",
+        version: 2
+      }
+    ],
     loans: []
   }
 };
@@ -24373,7 +24396,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if(paid)status='PAID';
       else if(raw.includes('DEFERRED'))status='DEFERRED TO 2027';
       else if(raw.includes('PARTIAL PAYOUT APPROVED'))status='PARTIAL PAYOUT APPROVED';
-      else if(raw.includes('APPROVED FOR DECEMBER PAYOUT'))status='APPROVED FOR DECEMBER PAYOUT';
+      else if(raw.includes('APPROVED FOR DECEMBER PAYOUT') || raw.includes('APPROVED — PAYMENT AWAITING'))status='APPROVED FOR DECEMBER PAYOUT';
       else if(raw.includes('NO SAVINGS'))status='NO SAVINGS YET';
       else if(raw.includes('NOT ELIGIBLE'))status='NOT ELIGIBLE';
       const approved=['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED','PAID'].includes(status);
@@ -24400,7 +24423,7 @@ document.addEventListener('DOMContentLoaded', function () {
     host.innerHTML=`<section style="width:100%;box-sizing:border-box;">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;"><div><h2 style="margin:0;color:#12384a;font-size:22px;">🎁 December 2026 Payout Centre</h2><p style="margin:6px 0 0;color:#64748b;line-height:1.5;">Live from the existing 2026 Contributions & Savings table. Payout amounts below are read from each member's Reward Back column. Scheduled payment date: <b>15 December 2026</b>.</p></div><button type="button" onclick="ffRenderDecemberPayoutCentre(document.getElementById('ffDecemberPayoutCentreHost'))" style="border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;padding:9px 12px;font-weight:700;cursor:pointer;">↻ Refresh figures</button></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px;">${card('Approved payout total',money(approvedTotal),eligible.length+' approved / paid members')}${card('Paid so far',money(paidTotal),paid.length+' confirmed payments')}${card('Outstanding payout',money(outstanding),unpaid.length+' awaiting payment')}${card('Deferred to 2027',all.filter(r=>r.status==='DEFERRED TO 2027').length,'Not included in December payout')}</div>
-      <div style="padding:13px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-size:13px;line-height:1.55;margin-bottom:15px;"><b>Important:</b> This centre reads the live contribution table. To confirm a payment, enter the actual payment details below and prepare a hard-coded record. The record becomes official and appears on the member side only after it is added to <code>FF_YEARLY_REWARD_PAYMENTS</code> in the website source and the updated <code>index.html</code> is published. Do not mark a payment Paid before the money is sent and verified.</div>
+      <div style="padding:13px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-size:13px;line-height:1.55;margin-bottom:15px;"><b>Important:</b> This centre reads the live contribution table, including the reconciled Reward Back amounts for Japhet Muli (KSh 65,000), Defters Pholius (KSh 5,000), Nelly Karimi (KSh 2,000) and Shalik Shiverenge (KSh 3,000). All four remain APPROVED — NOT YET PAID. To confirm a payment, enter the actual payment details below and prepare a hard-coded record. The record becomes official and appears on the member side only after it is added to <code>FF_YEARLY_REWARD_PAYMENTS</code> in the website source and the updated <code>index.html</code> is published. Do not mark a payment Paid before the money is sent and verified.</div>
       <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;"><table style="width:100%;min-width:850px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#12384a;color:#fff;text-align:left;"><th style="padding:11px;">No.</th><th style="padding:11px;">Member</th><th style="padding:11px;">Payout decision</th><th style="padding:11px;text-align:right;">Reward Back amount</th><th style="padding:11px;">Payment date</th><th style="padding:11px;">Transaction reference</th><th style="padding:11px;">Action</th></tr></thead><tbody>${all.map((r,i)=>`<tr style="background:${i%2?'#f8fafc':'#fff'};border-top:1px solid #e2e8f0;"><td style="padding:10px;">${i+1}</td><td style="padding:10px;font-weight:750;">${esc(r.name)}</td><td style="padding:10px;color:${statusColor(r.status)};font-weight:800;">${esc(r.status)}</td><td style="padding:10px;text-align:right;font-weight:750;">${money(r.amount||r.reward)}</td><td style="padding:10px;">${esc(r.paid?.paidDate||'—')}</td><td style="padding:10px;">${esc(r.paid?.transactionReference||'—')}</td><td style="padding:10px;">${['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED'].includes(r.status)?`<button type="button" onclick="ffSelectDecemberPayout(${JSON.stringify(r.name)},${Number(r.amount)})" style="border:0;border-radius:7px;background:#166534;color:#fff;padding:8px 10px;font-weight:700;cursor:pointer;">Prepare payment record</button>`:r.status==='PAID'?`<button type="button" onclick="downloadFFYearlyRewardReceipt(${JSON.stringify(r.name)},${Number(r.amount)},0)" style="border:0;border-radius:7px;background:#166534;color:#fff;padding:8px 10px;font-weight:700;cursor:pointer;">Download receipt</button>`:'—'}</td></tr>`).join('')}</tbody></table></div>
       <div id="ffDecemberPayoutEditor" style="margin-top:18px;padding:16px;border:1px solid #d6e3e8;border-radius:12px;background:#fbfdfe;"><h3 style="margin:0 0 8px;color:#12384a;">Record a confirmed payment</h3><p style="margin:0;color:#64748b;font-size:13px;">Select an approved member from the table. Enter the actual payment details to generate the official hard-coded record.</p><div id="ffDecemberPayoutFormHost" style="margin-top:12px;color:#64748b;">Choose “Prepare payment record” beside an approved member.</div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button type="button" onclick="ffDownloadDecemberPayoutReport()" style="border:0;border-radius:8px;background:#12384a;color:#fff;padding:10px 14px;font-weight:750;cursor:pointer;">⬇ Download payout report (PDF)</button><button type="button" onclick="ffCopyDecemberPayoutSummary()" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12384a;padding:10px 14px;font-weight:750;cursor:pointer;">Copy payout summary</button></div>
@@ -25300,7 +25323,7 @@ async function downloadIndividualSavingsReportsPDF() {
       <p><b>Fee classification:</b> ${esc(c.feeCategory||'Not recorded')}.</p>
       <p><b>Previous registration fee paid:</b> ${c.registrationFeePaid===true?'Yes':c.registrationFeePaid===false?(c.type==='New Membership Contract'?'Not applicable — new admission':'No'):'Not recorded'}.</p>
       <p><b>Applicable fee recorded at submission:</b> KSh ${Number(c.contractFee||0).toLocaleString('en-KE')}.</p>
-      <p>New members joining under the current fee structure shall pay a one-time registration fee of KSh 500. For the 2027 contract renewal, members who joined during 2026 and already paid the former registration fee of KSh 200 shall be exempt from an additional renewal fee. Members who joined the Chama but have never paid the registration fee shall pay KSh 200 to regularize their membership. The member’s declaration in the contract form determines the fee recorded for review. All payments shall be acknowledged and recorded by the Chama for transparency and accountability. These fees are separate from savings, Merry-Go-Round contributions, loan repayments, welfare contributions and other obligations.</p>
+      <p>${Number(c.contractFee||0)===200 && c.registrationFeePaid===true ? 'For this member, Admin has verified and recorded the one-time registration fee of KSh 200 as PAID. This member-specific recorded fee is separate from weekly Merry-Go-Round contributions, savings, loan repayments, welfare contributions and other obligations.' : 'New members joining under the current fee structure shall pay a one-time registration fee of KSh 500. For the 2027 contract renewal, members who joined during 2026 and already paid the former registration fee of KSh 200 shall be exempt from an additional renewal fee. Members who joined the Chama but have never paid the registration fee shall pay KSh 200 to regularize their membership. The member’s declaration in the contract form determines the fee recorded for review. All payments shall be acknowledged and recorded by the Chama for transparency and accountability. These fees are separate from savings, Merry-Go-Round contributions, loan repayments, welfare contributions and other obligations.'}</p>
       <h3>8. Conduct, confidentiality and accountability</h3>
       <p>I undertake to act with honesty, integrity, respect, fairness, discipline and accountability; respect the leadership and decisions properly adopted under the Constitution; safeguard Chama funds, property, records and confidential information; provide truthful information; and cooperate in keeping accurate membership and financial records. I will raise concerns respectfully and use the group’s approved channels to resolve discrepancies.</p>
       <h3>9. Discipline, disputes, suspension and withdrawal</h3>
