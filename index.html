@@ -7893,6 +7893,7 @@ y += 38;
 <option>ESTHER OBEGI</option>
 <option>BRIDGET KADUNYI</option>
 <option>DAMIAN ONYANGO</option>
+<option>VANNESSA MUHONJA</option>
 <option>SARAH MORAA</option>
 <option>TELEZA AYILO</option>
 </select>
@@ -14190,6 +14191,40 @@ const members = {
     loans: []
   },
 
+  "VANNESSA MUHONJA": {
+    idNumber: "39767645",
+    phone: "0795473438",
+    password: "0795473438",
+    savings: 0,
+    monthly: [],
+    note: "New member account created. Membership contract approved and active from 11 December 2026. Participates in weekly merry-go-round only. KSh 200 registration fee remains outstanding and unpaid.",
+    applicationStatus: "Approved / Active",
+    contracts: [
+      {
+        id: "FFC-2026-7842196",
+        member: "VANNESSA MUHONJA",
+        type: "New Membership Contract",
+        participation: "Weekly merry-go-round only",
+        feeCategory: "Registration fee outstanding — KSh 200 unpaid",
+        contractFee: 200,
+        registrationFeePaid: false,
+        registrationFeeAmountPaid: 0,
+        registrationFeeBalance: 200,
+        signatureName: "VANNESSA MUHONJA",
+        signedAt: "11 December 2026 at 16:49 (EAT)",
+        signedAtISO: "2026-12-11T16:49:00+03:00",
+        adminStatus: "Approved / Active",
+        startDate: "2026-12-11",
+        expiryDate: "2027-12-31",
+        adminNotes: "Approved by Admin on 11 December 2026. New member contract approved and activated from 11 December 2026 through 31 December 2027. Participation plan is Weekly merry-go-round only (weekly chama); monthly participation and savings are not included. KSh 200 registration fee has not been paid and remains outstanding.",
+        createdAt: "2026-12-11T16:49:00+03:00",
+        approvedAt: "2026-12-11T16:49:00+03:00",
+        version: 1
+      }
+    ],
+    loans: []
+  },
+
   "SARAH MORAA": {
     applicationReference: "FFC-APP-70673138",
     idNumber: "42322977",
@@ -14620,7 +14655,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // On first load, show only the placeholder in the member dropdown.
   if (select) {
+    // Keep the login dropdown synchronized with the hard-coded approved member register.
+    // This prevents newly added members from being searchable only in the records but absent from login.
     try {
+      if (typeof members !== "undefined" && members) {
+        Object.keys(members).forEach(fullName => {
+          const normalizedName = String(fullName).trim().toLocaleLowerCase();
+          if (normalizedName && !Array.from(select.options).some(option => option.value.trim().toLocaleLowerCase() === normalizedName || option.textContent.trim().toLocaleLowerCase() === normalizedName)) {
+            const option = document.createElement("option");
+            option.value = fullName;
+            option.textContent = fullName;
+            select.appendChild(option);
+          }
+        });
+      }
       const locallyRegistered = JSON.parse(localStorage.getItem("members") || "[]");
       if (Array.isArray(locallyRegistered)) locallyRegistered.forEach(record => {
         const fullName = String(record && record.name || "").trim();
