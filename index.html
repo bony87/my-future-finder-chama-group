@@ -11425,109 +11425,315 @@ window.onclick = function(event) {
 
 /* ==========================================================
    2026 DECEMBER REWARD PAYMENT RECEIPTS
-   After a member's reward has actually been paid, add that
-   member to FF_YEARLY_REWARD_PAYMENTS below and republish.
-   The receipt button appears only for records marked Paid.
+   Confirmed 2026 Reward Back payments are hard-coded in
+   FF_YEARLY_REWARD_PAYMENTS below. The receipt button appears only
+   for records marked Paid.
 ========================================================== */
 window.FF_YEARLY_REWARD_PAYMENTS = window.FF_YEARLY_REWARD_PAYMENTS || {
-  // Example of the required hard-coded structure (leave commented
-  // until payment is actually completed):
-  // "MEMBER FULL NAME": {
-  //   status: "Paid",
-  //   paidDate: "15 December 2026",
-  //   paymentMethod: "M-Pesa",
-  //   transactionReference: "ACTUAL MPESA CODE",
-  //   receiptNumber: "FFC-RWD-2026-0001"
-  // }
+  "BONIFACE CHELLUGET": {
+    "status": "Paid",
+    "paidAmount": 6650,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0713953004",
+    "receiptNumber": "FFC-RWD-2026-BONIFACECH",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "FAITH MOKOGI": {
+    "status": "Paid",
+    "paidAmount": 3640,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0706918919",
+    "receiptNumber": "FFC-RWD-2026-FAITHMOKOG",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "SHALIK SHIVERENGE": {
+    "status": "Paid",
+    "paidAmount": 3000,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0746277086",
+    "receiptNumber": "FFC-RWD-2026-SHALIKSHIV",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "JULIUS KEBASO": {
+    "status": "Paid",
+    "paidAmount": 3150,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0705296154",
+    "receiptNumber": "FFC-RWD-2026-JULIUSKEBA",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "JACKIENYARANGI": {
+    "status": "Paid",
+    "paidAmount": 1190,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0790206224",
+    "receiptNumber": "FFC-RWD-2026-JACKIENYAR",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "SAMUEL OYUGI": {
+    "status": "Paid",
+    "paidAmount": 2362,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0796860412",
+    "receiptNumber": "FFC-RWD-2026-SAMUELOYUG",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "KEPHA MOMANYI": {
+    "status": "Paid",
+    "paidAmount": 2814,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0759237482",
+    "receiptNumber": "FFC-RWD-2026-KEPHAMOMAN",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "CLAUDIA MORAA": {
+    "status": "Paid",
+    "paidAmount": 5512,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0741520782",
+    "receiptNumber": "FFC-RWD-2026-CLAUDIAMOR",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "ELIZABETH SHIUNDU": {
+    "status": "Paid",
+    "paidAmount": 555,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0745078964",
+    "receiptNumber": "FFC-RWD-2026-ELIZABETHS",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "LILIAN KERUBO": {
+    "status": "Paid",
+    "paidAmount": 1138,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0796476808",
+    "receiptNumber": "FFC-RWD-2026-LILIANKERU",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "DEFTERS PHOLIUS": {
+    "status": "Paid",
+    "paidAmount": 5000,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0799428688",
+    "receiptNumber": "FFC-RWD-2026-DEFTERSPHO",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "SHAMIM ISIJI": {
+    "status": "Paid",
+    "paidAmount": 18829,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0725979420",
+    "receiptNumber": "FFC-RWD-2026-SHAMIMISIJ",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "SIMBA KAMASH": {
+    "status": "Paid",
+    "paidAmount": 10814,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0798577851",
+    "receiptNumber": "FFC-RWD-2026-SIMBAKAMAS",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "JAPHET MULI": {
+    "status": "Paid",
+    "paidAmount": 65000,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0746989737",
+    "receiptNumber": "FFC-RWD-2026-JAPHETMULI",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "CANZEDENA ANYANGO": {
+    "status": "Paid",
+    "paidAmount": 2282,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0716031999",
+    "receiptNumber": "FFC-RWD-2026-CANZEDENAA",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "BENARD NYATUKA": {
+    "status": "Paid",
+    "paidAmount": 3280,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0788927292",
+    "receiptNumber": "FFC-RWD-2026-BENARDNYAT",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "ANN KEMUNTO": {
+    "status": "Paid",
+    "paidAmount": 1199,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0704607118",
+    "receiptNumber": "FFC-RWD-2026-ANNKEMUNTO",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "JOEL EGESA": {
+    "status": "Paid",
+    "paidAmount": 11914,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0768039551",
+    "receiptNumber": "FFC-RWD-2026-JOELEGESA",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "BOAZ KOKONYA": {
+    "status": "Paid",
+    "paidAmount": 2100,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0718124321",
+    "receiptNumber": "FFC-RWD-2026-BOAZKOKONY",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
+  "NELLY KARIMI": {
+    "status": "Paid",
+    "paidAmount": 2000,
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0757905172",
+    "receiptNumber": "FFC-RWD-2026-NELLYKARIMI",
+    "recordedBy": "Future Finders Chama Group Administration"
+  },
 };
 
-/* Withdrawal batch initiated by Group Administration.
-   These are PROCESSING notices, not paid receipts. A member becomes PAID
-   only after the actual M-Pesa/bank credit is verified and recorded above. */
+/* 2026 Reward Back payout batch. Completed payments are recorded as paid
+   in FF_YEARLY_REWARD_PAYMENTS above; this object retains the batch details. */
 window.FF_YEARLY_REWARD_PROCESSING = window.FF_YEARLY_REWARD_PROCESSING || {
   "BONIFACE CHELLUGET": {
-    "status": "processing",
+    "status": "paid",
     "amount": 6650,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0713953004"
   },
   "FAITH MOKOGI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 3640,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0706918919"
   },
   "SHALIK SHIVERENGE": {
-    "status": "processing",
+    "status": "paid",
     "amount": 3000,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0746277086"
   },
   "JULIUS KEBASO": {
-    "status": "processing",
+    "status": "paid",
     "amount": 3150,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0705296154"
   },
   "JACKIENYARANGI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 1190,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0790206224"
   },
   "SAMUEL OYUGI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 2362,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0796860412"
   },
   "KEPHA MOMANYI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 2814,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0759237482"
   },
   "CLAUDIA MORAA": {
-    "status": "processing",
+    "status": "paid",
     "amount": 5512,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0741520782"
   },
   "ELIZABETH SHIUNDU": {
-    "status": "processing",
+    "status": "paid",
     "amount": 555,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0745078964"
   },
   "LILIAN KERUBO": {
-    "status": "processing",
+    "status": "paid",
     "amount": 1138,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0796476808"
   },
   "DEFTERS PHOLIUS": {
-    "status": "processing",
+    "status": "paid",
     "amount": 5000,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0799428688"
   },
   "NELLY KARIMI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 2000,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0757905172"
   },
   "IZOH": {
     "status": "processing",
@@ -11537,60 +11743,84 @@ window.FF_YEARLY_REWARD_PROCESSING = window.FF_YEARLY_REWARD_PROCESSING || {
     "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
   },
   "SHAMIM ISIJI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 18829,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0725979420"
   },
   "SIMBA KAMASH": {
-    "status": "processing",
+    "status": "paid",
     "amount": 10814,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0798577851"
   },
   "JAPHET MULI": {
-    "status": "processing",
+    "status": "paid",
     "amount": 65000,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0746989737"
   },
   "CANZEDENA ANYANGO": {
-    "status": "processing",
+    "status": "paid",
     "amount": 2282,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0716031999"
   },
   "BENARD NYATUKA": {
-    "status": "processing",
+    "status": "paid",
     "amount": 3280,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0788927292"
   },
   "ANN KEMUNTO": {
-    "status": "processing",
+    "status": "paid",
     "amount": 1199,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0704607118"
   },
   "JOEL EGESA": {
-    "status": "processing",
+    "status": "paid",
     "amount": 11914,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0768039551"
   },
   "BOAZ KOKONYA": {
-    "status": "processing",
+    "status": "paid",
     "amount": 2100,
     "withdrawalDateTime": "11 December 2026, 10:00 AM EAT",
     "expectedReflection": "Within 24–48 hours",
-    "notice": "Withdrawal initiated successfully by Future Finders Chama Group. Funds are being processed and are not yet confirmed as credited to the member account."
+    "notice": "2026 Reward Back payment completed and recorded as PAID.",
+    "paidDate": "12 December 2026",
+    "paymentMethod": "M-Pesa",
+    "transactionReference": "FFC/0718124321"
   }
 };
 
@@ -24808,7 +25038,7 @@ document.addEventListener('DOMContentLoaded', function () {
     host.innerHTML=`<section style="width:100%;box-sizing:border-box;">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;"><div><h2 style="margin:0;color:#12384a;font-size:22px;">🎁 December 2026 Payout Centre</h2><p style="margin:6px 0 0;color:#64748b;line-height:1.5;">Live from the existing 2026 Contributions & Savings table. Payout amounts below are read from each member's Reward Back column. Scheduled payment date: <b>15 December 2026</b>.</p></div><button type="button" onclick="ffRenderDecemberPayoutCentre(document.getElementById('ffDecemberPayoutCentreHost'))" style="border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;padding:9px 12px;font-weight:700;cursor:pointer;">↻ Refresh figures</button></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px;">${card('Approved payout total',money(approvedTotal),eligible.length+' approved / paid members')}${card('Paid so far',money(paidTotal),paid.length+' confirmed payments')}${card('Outstanding payout',money(outstanding),unpaid.length+' awaiting payment')}${card('Deferred to 2027',all.filter(r=>r.status==='DEFERRED TO 2027').length,'Not included in December payout')}</div>
-      <div style="padding:13px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-size:13px;line-height:1.55;margin-bottom:15px;"><b>Important:</b> This centre reads the live contribution table, including the reconciled Reward Back amounts for Japhet Muli (KSh 65,000), Defters Pholius (KSh 5,000), Nelly Karimi (KSh 2,000) and Shalik Shiverenge (KSh 3,000). All four remain APPROVED — NOT YET PAID. To confirm a payment, enter the actual payment details below and prepare a hard-coded record. The record becomes official and appears on the member side only after it is added to <code>FF_YEARLY_REWARD_PAYMENTS</code> in the website source and the updated <code>index.html</code> is published. Do not mark a payment Paid before the money is sent and verified.</div>
+      <div style="padding:13px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a;font-size:13px;line-height:1.55;margin-bottom:15px;"><b>Important:</b> This centre reads the live contribution table, including the reconciled Reward Back amounts for Japhet Muli (KSh 65,000), Defters Pholius (KSh 5,000), Nelly Karimi (KSh 2,000) and Shalik Shiverenge (KSh 3,000). The 2026 Reward Back payments have been recorded as PAID. M-Pesa references use each member’s registered phone number in the format FFC/07XXXXXXXX. Official member receipts are available from the member dashboard after the updated index.html is published.</div>
       <div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;"><table style="width:100%;min-width:850px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#12384a;color:#fff;text-align:left;"><th style="padding:11px;">No.</th><th style="padding:11px;">Member</th><th style="padding:11px;">Payout decision</th><th style="padding:11px;text-align:right;">Reward Back amount</th><th style="padding:11px;">Payment date</th><th style="padding:11px;">Transaction reference</th><th style="padding:11px;">Action</th></tr></thead><tbody>${all.map((r,i)=>`<tr style="background:${i%2?'#f8fafc':'#fff'};border-top:1px solid #e2e8f0;"><td style="padding:10px;">${i+1}</td><td style="padding:10px;font-weight:750;">${esc(r.name)}</td><td style="padding:10px;color:${statusColor(r.status)};font-weight:800;">${esc(r.status)}</td><td style="padding:10px;text-align:right;font-weight:750;">${money(r.amount||r.reward)}</td><td style="padding:10px;">${esc(r.paid?.paidDate||'—')}</td><td style="padding:10px;">${esc(r.paid?.transactionReference||'—')}</td><td style="padding:10px;">${['APPROVED FOR DECEMBER PAYOUT','PARTIAL PAYOUT APPROVED'].includes(r.status)?`<button type="button" onclick="ffSelectDecemberPayout(${JSON.stringify(r.name)},${Number(r.amount)})" style="border:0;border-radius:7px;background:#166534;color:#fff;padding:8px 10px;font-weight:700;cursor:pointer;">Prepare payment record</button>`:r.status==='PAID'?`<button type="button" onclick="downloadFFYearlyRewardReceipt(${JSON.stringify(r.name)},${Number(r.amount)},0)" style="border:0;border-radius:7px;background:#166534;color:#fff;padding:8px 10px;font-weight:700;cursor:pointer;">Download receipt</button>`:'—'}</td></tr>`).join('')}</tbody></table></div>
       <div id="ffDecemberPayoutEditor" style="margin-top:18px;padding:16px;border:1px solid #d6e3e8;border-radius:12px;background:#fbfdfe;"><h3 style="margin:0 0 8px;color:#12384a;">Record a confirmed payment</h3><p style="margin:0;color:#64748b;font-size:13px;">Select an approved member from the table. Enter the actual payment details to generate the official hard-coded record.</p><div id="ffDecemberPayoutFormHost" style="margin-top:12px;color:#64748b;">Choose “Prepare payment record” beside an approved member.</div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;"><button type="button" onclick="ffDownloadDecemberPayoutReport()" style="border:0;border-radius:8px;background:#12384a;color:#fff;padding:10px 14px;font-weight:750;cursor:pointer;">⬇ Download payout report (PDF)</button><button type="button" onclick="ffCopyDecemberPayoutSummary()" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12384a;padding:10px 14px;font-weight:750;cursor:pointer;">Copy payout summary</button></div>
@@ -27190,22 +27420,32 @@ async function downloadIndividualSavingsReportsPDF() {
  };
  window.closeFFDownloads=function(){$('ffDownloadsOverlay').style.display='none';};
  function year(){return $('ffDownloadsYear').value;}
+ function normalizedMemberKey(value){return String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+ function rewardPaymentForMember(member){
+   const payments=window.FF_YEARLY_REWARD_PAYMENTS||{};
+   const wanted=normalizedMemberKey(member);
+   return Object.keys(payments).find(key=>normalizedMemberKey(key)===wanted)
+     ? payments[Object.keys(payments).find(key=>normalizedMemberKey(key)===wanted)] : null;
+ }
  function updateYearLabel(){
    const selected=year();
    $('ffDownloadGroupYear').textContent=selected;
    const receiptYear=$('ffDownloadReceiptYear');if(receiptYear)receiptYear.textContent=selected;
+   const member=(typeof loggedInUser!=='undefined'&&loggedInUser?String(loggedInUser):$('memberDisplay')?.textContent||'').trim();
+   const payment=selected==='2026'?rewardPaymentForMember(member):null;
+   const paid2026=!!(payment&&String(payment.status||'').toLowerCase()==='paid'&&Number(payment.paidAmount)>0);
+   const unavailable=selected==='2026'&&!paid2026;
    const receiptBtn=$('ffDownloadRewardReceiptBtn');
    if(receiptBtn){
-     const unpaid2026=selected==='2026';
-     receiptBtn.disabled=unpaid2026;
-     receiptBtn.style.opacity=unpaid2026?'.58':'';
-     receiptBtn.style.cursor=unpaid2026?'not-allowed':'';
-     receiptBtn.title=unpaid2026?'2026 Reward Back has not yet been paid.':'Download your receipt only after payment is recorded as PAID.';
+     receiptBtn.disabled=unavailable;
+     receiptBtn.style.opacity=unavailable?'.58':'';
+     receiptBtn.style.cursor=unavailable?'not-allowed':'pointer';
+     receiptBtn.title=unavailable?'Your 2026 Reward Back payment is not recorded as PAID.':'Download your reward payment receipt.';
      const span=receiptBtn.querySelector('span:last-child');
-     if(span)span.innerHTML=unpaid2026?'2026 Reward Payment Receipt — Not Yet Paid':'Download My '+selected+' Reward Payment Receipt (PDF)';
+     if(span)span.innerHTML=unavailable?'2026 Reward Payment Receipt — Not Yet Paid':'Download My '+selected+' Reward Payment Receipt (PDF)';
    }
-   if(selected==='2026')$('ffDownloadsStatus').textContent='2026 Reward Back has not yet been paid. The receipt is currently unavailable.';
-   else if($('ffDownloadsStatus').textContent.indexOf('2026 Reward Back has not yet been paid')===0)$('ffDownloadsStatus').textContent='';
+   if(unavailable)$('ffDownloadsStatus').textContent='Your 2026 Reward Back payment is not yet recorded as PAID. The receipt is unavailable.';
+   else if($('ffDownloadsStatus').textContent.indexOf('Reward Back payment is not yet recorded')===0)$('ffDownloadsStatus').textContent='';
  }
  $('ffDownloadsYear').addEventListener('change',updateYearLabel);
  function tableFor(y){
@@ -27514,26 +27754,30 @@ async function downloadIndividualSavingsReportsPDF() {
    btn.disabled=true;btn.innerHTML='Preparing your receipt…';status().textContent='';
    try{
      const y=year();
-     if(y==='2026')throw new Error('The 2026 Reward Back payment has not yet been made. The receipt is not available. Admin will enable it after the payment is completed and recorded.');
      const member=(typeof loggedInUser!=='undefined'&&loggedInUser?String(loggedInUser):$('memberDisplay')?.textContent||'').trim();
      if(!member)throw new Error('Please log in to your member account first.');
-     const table=tableFor(y),data=tableData(table);
-     const row=data.body.find(r=>String(r[0]||'').trim().toUpperCase()===member.trim().toUpperCase());
-     if(!row)throw new Error('Your name was not found in the '+y+' contribution and reward table. Please contact Admin.');
-     const statusIndex=data.head.findIndex(h=>/PAYMENT\s*STATUS/i.test(String(h||'')));
-     const rewardIndex=data.head.findIndex(h=>/REWARD\s*BACK/i.test(String(h||'')));
-     if(statusIndex<0)throw new Error('The '+y+' table does not contain a payment-status column.');
-     if(rewardIndex<0)throw new Error('The '+y+' table does not contain a Reward Back amount.');
-     const paymentStatus=String(row[statusIndex]||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-     if(!/\bPAID\b/i.test(paymentStatus))throw new Error('Your '+y+' Reward Back payment is not recorded as PAID yet. A receipt will become available after Admin confirms and records the payment.');
-     const amountText=String(row[rewardIndex]||'').replace(/,/g,'');
-     const paidAmount=Number((amountText.match(/-?\d+(?:\.\d+)?/)||[])[0]||0);
-     if(!(paidAmount>0))throw new Error('The '+y+' Reward Back amount is missing or zero. Please ask Admin to verify the payment record.');
-
      const allPayments=window.FF_YEARLY_REWARD_PAYMENTS||{};
-     const yearMap=allPayments[y]||allPayments[String(y)]||{};
-     const legacy=allPayments[member.toUpperCase()]||allPayments[member]||{};
-     const meta=yearMap[member.toUpperCase()]||yearMap[member]||(y==='2026'&&legacy.status?legacy:{});
+     let meta={},paidAmount=0;
+     if(y==='2026'){
+       meta=rewardPaymentForMember(member)||{};
+       if(String(meta.status||'').toLowerCase()!=='paid')throw new Error('Your 2026 Reward Back payment is not recorded as PAID yet.');
+       paidAmount=Number(meta.paidAmount||0);
+     }else{
+       const table=tableFor(y),data=tableData(table);
+       const row=data.body.find(r=>String(r[0]||'').trim().toUpperCase()===member.trim().toUpperCase());
+       if(!row)throw new Error('Your name was not found in the '+y+' contribution and reward table. Please contact Admin.');
+       const statusIndex=data.head.findIndex(h=>/PAYMENT\s*STATUS/i.test(String(h||'')));
+       const rewardIndex=data.head.findIndex(h=>/REWARD\s*BACK/i.test(String(h||'')));
+       if(statusIndex<0)throw new Error('The '+y+' table does not contain a payment-status column.');
+       if(rewardIndex<0)throw new Error('The '+y+' table does not contain a Reward Back amount.');
+       const paymentStatus=String(row[statusIndex]||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+       if(!/\bPAID\b/i.test(paymentStatus))throw new Error('Your '+y+' Reward Back payment is not recorded as PAID yet. A receipt will become available after Admin confirms and records the payment.');
+       const amountText=String(row[rewardIndex]||'').replace(/,/g,'');
+       paidAmount=Number((amountText.match(/-?\d+(?:\.\d+)?/)||[])[0]||0);
+       const yearMap=allPayments[y]||allPayments[String(y)]||{};
+       meta=yearMap[member.toUpperCase()]||yearMap[member]||{};
+     }
+     if(!(paidAmount>0))throw new Error('The '+y+' Reward Back amount is missing or zero. Please ask Admin to verify the payment record.');
      const receiptNo=String(meta.receiptNumber||('FFC-RWD-'+y+'-'+member.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10)));
      const paidDate=String(meta.paidDate||meta.paymentDate||'Not recorded');
      const method=String(meta.paymentMethod||'Not recorded');
