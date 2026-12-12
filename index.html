@@ -12155,7 +12155,7 @@ function calculate2026() {
 
     // Samuel Oyugi has exited. His contribution history remains visible, but
     // his reconciled exit settlement replaces the normal annual reward formula.
-    // The approved KSh 2,362 is still payable and must not be shown as paid.
+    // The reconciled KSh 2,362 exit settlement is recorded as paid in the hard-coded exit register.
     const isSamuelExited = memberName === "SAMUEL OYUGI";
     if (isSamuelExited) reward = 2362;
 
@@ -13647,7 +13647,7 @@ const members = {
     savings: 0,
     rewardBack: 2362,
     monthly: [1922, 400, 450, 350],
-    note: "EXIT COMPLETED — FFC-EXIT-2026-66752312. Membership exit effective 3 December 2026. Financial reconciliation approved: verified eligible personal savings KSh 3,122 less KSh 360 cleared fines and KSh 400 cleared welfare support (total deductions KSh 760). No outstanding loans. Final approved net settlement: KSh 2,362, payable to Samuel after reconciliation. Payment is still pending; do not mark paid until actually received.",
+    note: "EXIT COMPLETED — FFC-EXIT-2026-66752312. Membership exit effective 3 December 2026. Financial reconciliation approved: verified eligible personal savings KSh 3,122 less KSh 360 cleared fines and KSh 400 cleared welfare support (total deductions KSh 760). No outstanding loans. Final net settlement of KSh 2,362 was paid by M-Pesa on 12 December 2026. Reference: FFC/0796860412.",
     contracts: [],
     loans: [],
     exits: [{
@@ -13668,12 +13668,12 @@ const members = {
       signedAtISO: "2026-11-03T00:00:00.000Z",
       status: "Exit Recorded",
       reconciliationDate: "2026-12-02",
-      settlementDate: "",
-      paymentMethod: "",
-      paymentReference: "",
+      settlementDate: "2026-12-12",
+      paymentMethod: "M-Pesa",
+      paymentReference: "FFC/0796860412",
       effectiveExitDate: "2026-12-03",
-      paymentStatus: "Pending",
-      paidAmount: 0,
+      paymentStatus: "Paid",
+      paidAmount: 2362,
       eligibleSavings: 3122,
       rewardBackAmount: 2362,
       finalRewardBackAmount: 2362,
@@ -13683,16 +13683,16 @@ const members = {
       welfareSupportClearanceStatus: "Cleared in full through deduction from final exit settlement; KSh 400",
       loanClearanceStatus: "No outstanding loans — no loan records found",
       rewardBackMonth: "December 2026",
-      rewardBackStatus: "EXIT SETTLEMENT APPROVED — KSh 2,362 net payable after reconciliation; payment pending and not yet received.",
+      rewardBackStatus: "PAID — KSh 2,362 exit settlement paid by M-Pesa on 12 December 2026. Reference: FFC/0796860412.",
       approvedDue: 0,
       obligations: 760,
       settlement: 2362,
-      adminRemarks: "EXIT COMPLETED EFFECTIVE 3 DECEMBER 2026. Financial reconciliation approved: KSh 3,122 eligible savings less KSh 360 fines and KSh 400 welfare support cleared by deduction; total deductions KSh 760. No outstanding loans. Final net settlement KSh 2,362 approved for payment to the exited member. Payment remains pending; record as paid only after actual payment is made.",
-      chairladyRemarks: "CONFIRMED: Samuel exited effective 3 December 2026. All recorded obligations are cleared through deductions: KSh 360 fines and KSh 400 welfare support. No loans are outstanding. Net settlement of KSh 2,362 is approved for payment after reconciliation; payment remains pending until actually received.",
+      adminRemarks: "EXIT COMPLETED EFFECTIVE 3 DECEMBER 2026. Financial reconciliation approved: KSh 3,122 eligible savings less KSh 360 fines and KSh 400 welfare support cleared by deduction; total deductions KSh 760. No outstanding loans. Final net settlement KSh 2,362 paid to the exited member by M-Pesa on 12 December 2026. Reference: FFC/0796860412.",
+      chairladyRemarks: "CONFIRMED: Samuel exited effective 3 December 2026. All recorded obligations are cleared through deductions: KSh 360 fines and KSh 400 welfare support. No loans are outstanding. Net settlement of KSh 2,362 was paid by M-Pesa on 12 December 2026. Reference: FFC/0796860412.",
       reconciliationDate: "2026-11-29",
       expectedSettlementDate: "2026-12-15",
-      settlementDate: "",
-      effectiveExitDate: "",
+      settlementDate: "2026-12-12",
+      effectiveExitDate: "2026-12-03",
       createdAt: "2026-11-03T00:00:00.000Z",
       article: "11"
     }]
