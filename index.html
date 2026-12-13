@@ -29656,6 +29656,8 @@ const WEEKLY_HARDCODED_PAID = {
     'Boniface':'2026-12-13T00:00:00+03:00',
     'Shalik':'2026-12-13T00:00:00+03:00',
     'Kepha':'2026-12-13T00:00:00+03:00',
+    'Japheth':'2026-12-13T00:00:00+03:00',
+    'Japhet 2':'2026-12-13T00:00:00+03:00',
     'Nancy':'2026-12-13T00:00:00+03:00',
     'Benard':'2026-12-13T00:00:00+03:00',
     'Julias 2':'2026-12-13T00:00:00+03:00',
@@ -29687,7 +29689,7 @@ function key(type){if(type==='weekly')return document.getElementById('ffMGRWeekD
 function ensure(type,k){
  const d=load();d[type]=d[type]||{};
  if(!d[type][k])d[type][k]=type==='weekly'?{contributions:{},payout:null}:{participants:[],contributions:{},payout:null};
- if(type==='weekly'&&k==='2026-12-13'&&!d.weekly[k].round5ListSyncedV2){
+ if(type==='weekly'&&k==='2026-12-13'&&!d.weekly[k].round5ListSyncedV3){
    // Sync the published Round 5 list once so earlier draft/partial entries cannot override Admin's checked list.
    d.weekly[k].contributions={};
    const seeded=WEEKLY_HARDCODED_PAID[k]||{};
@@ -29697,7 +29699,7 @@ function ensure(type,k){
        if(!isNaN(stamp.getTime()))d.weekly[k].contributions[name]={paidAt:stamp.toISOString(),amount:300,source:'hardcoded'};
      }
    });
-   d.weekly[k].round5ListSyncedV2=true;
+   d.weekly[k].round5ListSyncedV3=true;
  }
  return d;
 }
