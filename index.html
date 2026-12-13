@@ -13382,15 +13382,35 @@ const members = {
     applicationReference: "FFC-APP-49444472",
     category: "Category B (Monthly)",
     participation: "Monthly Merry-Go-Round",
-    participationPlan: "Monthly Merry-Go-Round",
-    registrationFee: "KSh 200",
-    registrationFeeAmount: 200,
+    participationPlan: "Monthly merry-go-round only",
+    registrationFee: "Outstanding — payable as per the selected participation plan",
+    registrationFeeAmount: 0,
     mpesaCode: "",
     savings: 0,
     monthly: [],
-    note: "New member account added from application FFC-APP-49444472. Application status: Pending administrator verification. Registration fee/payment remains subject to administrator verification.",
-    applicationStatus: "Pending administrator verification",
-    contracts: [],
+    note: "Membership contract FFC-2026-7064410 approved and active from 13 December 2026 through 31 December 2027. Monthly merry-go-round only. Any applicable fees and contributions remain outstanding and are payable as per the selected participation plan. No payment has been recorded.",
+    applicationStatus: "Approved / Active",
+    contracts: [
+      {
+        id: "FFC-2026-7064410",
+        member: "DEVIS MOKAYA",
+        type: "New Membership Contract",
+        participation: "Monthly merry-go-round only",
+        feeCategory: "Outstanding — payable as per the selected participation plan",
+        contractFee: 0,
+        registrationFeePaid: false,
+        signatureName: "DEVIS MOKAYA",
+        signedAt: "13 December 2026 at 13:17 (EAT)",
+        signedAtISO: "2026-12-13T13:17:00+03:00",
+        adminStatus: "Approved / Active",
+        startDate: "2026-12-13",
+        expiryDate: "2027-12-31",
+        adminNotes: "Approved by Admin on 13 December 2026. Membership contract is active from 13 December 2026 through 31 December 2027. Any applicable fees and contributions remain outstanding and are payable as per the selected participation plan. No payment or M-Pesa reference has been recorded. Participation plan: Monthly merry-go-round only.",
+        createdAt: "2026-12-13T13:17:00+03:00",
+        approvedAt: "2026-12-13",
+        version: 2
+      }
+    ],
     loans: []
   },
 
@@ -25996,7 +26016,7 @@ async function downloadIndividualSavingsReportsPDF() {
       <p><b>Fee classification:</b> ${esc(c.feeCategory||'Not recorded')}.</p>
       <p><b>Previous registration fee paid:</b> ${c.registrationFeePaid===true?'Yes':c.registrationFeePaid===false?(c.type==='New Membership Contract'?'Not applicable — new admission':'No'):'Not recorded'}.</p>
       <p><b>Applicable fee recorded at submission:</b> KSh ${Number(c.contractFee||0).toLocaleString('en-KE')}.</p>
-      <p>${Number(c.contractFee||0)===200 && c.registrationFeePaid===true ? 'For this member, Admin has verified and recorded the one-time registration fee of KSh 200 as PAID. This member-specific recorded fee is separate from weekly Merry-Go-Round contributions, savings, loan repayments, welfare contributions and other obligations.' : 'New members joining under the current fee structure shall pay a one-time registration fee of KSh 500. For the 2027 contract renewal, members who joined during 2026 and already paid the former registration fee of KSh 200 shall be exempt from an additional renewal fee. Members who joined the Chama but have never paid the registration fee shall pay KSh 200 to regularize their membership. The member’s declaration in the contract form determines the fee recorded for review. All payments shall be acknowledged and recorded by the Chama for transparency and accountability. These fees are separate from savings, Merry-Go-Round contributions, loan repayments, welfare contributions and other obligations.'}</p>
+      <p>${Number(c.contractFee||0)===200 && c.registrationFeePaid===true ? 'For this member, Admin has verified and recorded the one-time registration fee of KSh 200 as PAID. This member-specific recorded fee is separate from weekly Merry-Go-Round contributions, savings, loan repayments, welfare contributions and other obligations.' : 'Members shall pay the applicable fees and make contributions in accordance with their selected participation plan and the contribution schedule approved by the Chama. The applicable amounts, payment frequency and deadlines shall be communicated under the selected plan. Any amount that remains unpaid shall continue to be recorded as outstanding until payment is received and acknowledged by the Chama. All payments shall be acknowledged and recorded for transparency and accountability. Fees and contributions are separate from any other obligations not included in the selected participation plan.'}</p>
       <h3>8. Conduct, confidentiality and accountability</h3>
       <p>I undertake to act with honesty, integrity, respect, fairness, discipline and accountability; respect the leadership and decisions properly adopted under the Constitution; safeguard Chama funds, property, records and confidential information; provide truthful information; and cooperate in keeping accurate membership and financial records. I will raise concerns respectfully and use the group’s approved channels to resolve discrepancies.</p>
       <h3>9. Discipline, disputes, suspension and withdrawal</h3>
