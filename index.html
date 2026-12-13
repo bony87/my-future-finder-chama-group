@@ -29648,8 +29648,24 @@ const WEEKLY=['Faith','George','Julias','Boniface','Shalik','Kepha','Japheth','N
 // '2026-12-13': {'Faith Mokogi':'2026-12-07T07:45:00+03:00','George':'2026-12-08T09:15:00+03:00'}
 // The Sunday date is the cycle key; payments after Monday 8:00 a.m. attract KSh 30.
 const WEEKLY_HARDCODED_PAID = {
-  // Round 5 — 13 December 2026. Checked members recorded as paid; date only.
-  '2026-12-13': { 'George':'2026-12-13T00:00:00+03:00', 'Julias':'2026-12-13T00:00:00+03:00', 'Boniface':'2026-12-13T00:00:00+03:00', 'Shalik':'2026-12-13T00:00:00+03:00', 'Nancy':'2026-12-13T00:00:00+03:00', 'Benard':'2026-12-13T00:00:00+03:00', 'Julias 2':'2026-12-13T00:00:00+03:00', 'Carren':'2026-12-13T00:00:00+03:00', 'Damian':'2026-12-13T00:00:00+03:00', 'Tess':'2026-12-13T00:00:00+03:00', 'Kamash':'2026-12-13T00:00:00+03:00', 'Kerubo':'2026-12-13T00:00:00+03:00' }
+  // Round 5 — Sunday, 13 December 2026. Only members marked with ✅ in Admin's supplied list are recorded as paid.
+  '2026-12-13': {
+    'Faith':'2026-12-13T00:00:00+03:00',
+    'George':'2026-12-13T00:00:00+03:00',
+    'Julias':'2026-12-13T00:00:00+03:00',
+    'Boniface':'2026-12-13T00:00:00+03:00',
+    'Shalik':'2026-12-13T00:00:00+03:00',
+    'Kepha':'2026-12-13T00:00:00+03:00',
+    'Nancy':'2026-12-13T00:00:00+03:00',
+    'Benard':'2026-12-13T00:00:00+03:00',
+    'Julias 2':'2026-12-13T00:00:00+03:00',
+    'Carren':'2026-12-13T00:00:00+03:00',
+    'Damian':'2026-12-13T00:00:00+03:00',
+    'Tess':'2026-12-13T00:00:00+03:00',
+    'Vannessa':'2026-12-13T00:00:00+03:00',
+    'Kamash':'2026-12-13T00:00:00+03:00',
+    'Kerubo':'2026-12-13T00:00:00+03:00'
+  }
 };
 // PERMANENT HARDCODED LEDGER: verified receipts supplied by Admin.
 // These records repopulate the weekly register even if browser storage is cleared.
@@ -29671,7 +29687,7 @@ function key(type){if(type==='weekly')return document.getElementById('ffMGRWeekD
 function ensure(type,k){
  const d=load();d[type]=d[type]||{};
  if(!d[type][k])d[type][k]=type==='weekly'?{contributions:{},payout:null}:{participants:[],contributions:{},payout:null};
- if(type==='weekly'&&k==='2026-12-13'&&!d.weekly[k].round5ListSynced){
+ if(type==='weekly'&&k==='2026-12-13'&&!d.weekly[k].round5ListSyncedV2){
    // Sync the published Round 5 list once so earlier draft/partial entries cannot override Admin's checked list.
    d.weekly[k].contributions={};
    const seeded=WEEKLY_HARDCODED_PAID[k]||{};
@@ -29681,7 +29697,7 @@ function ensure(type,k){
        if(!isNaN(stamp.getTime()))d.weekly[k].contributions[name]={paidAt:stamp.toISOString(),amount:300,source:'hardcoded'};
      }
    });
-   d.weekly[k].round5ListSynced=true;
+   d.weekly[k].round5ListSyncedV2=true;
  }
  return d;
 }
