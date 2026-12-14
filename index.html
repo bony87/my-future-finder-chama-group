@@ -302,9 +302,9 @@ footer{background:#12304a!important;color:#eaf4f7!important;padding:20px!importa
 
 /* Tables: readable on desktop, scrollable rather than crushed on mobile */
 .table-container{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-#popup2025 table,#popup2026 table{min-width:1050px}
-#popup2025 .popup2025-content,#popup2026 .popup2026-content{max-width:96vw;box-sizing:border-box}
-#popup2025 h4,#popup2026 h4{color:var(--ff-navy);margin:10px 40px 18px}
+#popup2025 table,#popup2026 table,#popup2027 table{min-width:1050px}
+#popup2025 .popup2025-content,#popup2026 .popup2026-content,#popup2027 .popup2026-content{max-width:96vw;box-sizing:border-box}
+#popup2025 h4,#popup2026 h4,#popup2027 h4{color:var(--ff-navy);margin:10px 40px 18px}
 
 @media(max-width:1050px){#navButtons{grid-template-columns:repeat(3,minmax(0,1fr))}#admin #adminSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
@@ -10109,274 +10109,6 @@ GRAND TOTAL
 
 
 
-<!-- =========================================================
-     2027 CONTRIBUTIONS TABLE
-     Carries forward each member's 2026 "SAVED AFTER REWARD"
-     amount as the opening previous-year savings balance.
-========================================================= -->
-<div id="popup2027" class="popup2026" style="z-index:10001;">
-  <div class="popup2026-content">
-    <span class="close2026" onclick="close2027Popup()">&times;</span>
-    <h4 class="animated-header">📊 Group Contributions for 2027<br><span style="font-size:13px;">2025 retained savings + 2026 retained savings are carried forward separately.</span></h4>
-    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
-      <button type="button" onclick="download2027TablePDF()" style="background:#0b6b57;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;">📄 Download 2027 Table (PDF)</button>
-    </div>
-    <div class="table-container">
-      <table id="table2027" border="1" style="width:100%;border-collapse:collapse;text-align:center;min-width:1100px;">
-        <thead style="background:#00796b;color:white;">
-          <tr>
-            <th>NAME</th>
-            <th style="background:#7b1fa2;color:white;">2025 SAVINGS</th>
-            <th style="background:#9c27b0;color:white;">2026 RETAINED SAVINGS</th>
-            <th style="background:#0f766e;color:white;">2027 OPENING BALANCE (2025+2026)</th>
-            <th>JAN 27</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUNE</th>
-            <th>JULY</th><th>AUG</th><th>SEPT</th><th>OCT</th><th>NOV</th><th>DEC</th>
-            <th style="background:#17da48;">TOTAL (2025+2026+2027)</th>
-            <th style="background:#ff9800;">SAVED 2027 AFTER REWARD</th>
-            <th style="background:#673ab7;color:white;">REWARD BACK</th>
-            <th style="background:#2196f3;color:white;">PAYMENT STATUS</th>
-          </tr>
-        </thead>
-        <tbody id="table2027Body"></tbody>
-      </table>
-    </div>
-    <div class="contribution-totals-summary">
-      <h3>2027 Contributions — Group Totals</h3>
-      <div class="contribution-total-grid">
-        <div class="contribution-total-card"><span>2025 Retained Savings</span><strong id="summaryPrior2025_2027">Ksh 0</strong></div>
-        <div class="contribution-total-card"><span>2026 Retained Savings</span><strong id="summaryOpening2027">Ksh 0</strong></div>
-        <div class="contribution-total-card total-highlight"><span>2027 Opening Balance (2025 + 2026)</span><strong id="summaryOpeningCombined2027">Ksh 0</strong></div>
-        <div class="contribution-total-card"><span>2027 Contributions Total</span><strong id="summaryContributions2027">Ksh 0</strong></div>
-        <div class="contribution-total-card total-highlight"><span>Total Savings (2025 + 2026 + 2027)</span><strong id="summaryGrand2027">Ksh 0</strong></div>
-        <div class="contribution-total-card saved-highlight"><span>Saved 2027 After Reward</span><strong id="summarySaved2027">Ksh 0</strong></div>
-        <div class="contribution-total-card reward-highlight"><span>Total Reward Back</span><strong id="summaryReward2027">Ksh 0</strong></div>
-      </div>
-    </div>
-    <p style="font-size:12px;color:#64748b;margin-top:12px;">The 2027 monthly contribution cells start at KSh 0. The 2025 and 2026 retained balances are carried forward automatically and are not editable here.</p>
-  </div>
-</div>
-
-<script>
-(function(){
-  const ffMonths = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-  const ffMoney = n => "Ksh " + Math.round(Number(n)||0).toLocaleString("en-KE");
-
-  window.open2027Popup = function(){
-    initialize2027Table();
-    document.getElementById("popup2027").style.display = "block";
-  };
-  window.close2027Popup = function(){
-    document.getElementById("popup2027").style.display = "none";
-  };
-
-  function initialize2027Table(){
-    const body = document.getElementById("table2027Body");
-    if (!body) return;
-
-    // Include every member found in any annual register, without silently
-    // omitting members who are absent from one particular year's table.
-    const sourceTables = ["table2025", "table2026", "table2027"];
-    const memberMap = new Map();
-    sourceTables.forEach(id => {
-      document.querySelectorAll("#" + id + " tbody tr").forEach(row => {
-        const name = row.cells[0]?.textContent.trim().replace(/\s+/g, " ") || "";
-        if (!name || /grand total/i.test(name)) return;
-        const key = name.toUpperCase();
-        if (!memberMap.has(key)) memberMap.set(key, name);
-      });
-    });
-
-    const findRow = (tableId, name) => Array.from(document.querySelectorAll("#" + tableId + " tbody tr"))
-      .find(row => (row.cells[0]?.textContent || "").trim().replace(/\s+/g, " ").toUpperCase() === name.toUpperCase());
-    const readMoney = value => Math.max(0, Number(String(value || "0").replace(/[^0-9.-]/g, "")) || 0);
-
-    if (typeof window.calculate2025 === "function") window.calculate2025();
-    if (typeof window.calculate2026 === "function") window.calculate2026();
-
-    if (body.dataset.initialized !== "yes") {
-      body.innerHTML = "";
-      memberMap.forEach(name => {
-        const tr = document.createElement("tr");
-        const nameTd = document.createElement("td");
-        nameTd.textContent = name;
-        tr.appendChild(nameTd);
-
-        const priorTd = document.createElement("td");
-        priorTd.style.fontWeight = "700";
-        tr.appendChild(priorTd);
-
-        const openingTd = document.createElement("td");
-        const openingInput = document.createElement("input");
-        openingInput.type = "number";
-        openingInput.min = "0";
-        openingInput.step = "1";
-        openingInput.readOnly = true;
-        openingInput.dataset.openingBalance = "true";
-        openingInput.style.background = "#f1f5f9";
-        openingInput.style.fontWeight = "700";
-        openingTd.appendChild(openingInput);
-        tr.appendChild(openingTd);
-
-        const combinedOpeningTd = document.createElement("td");
-        combinedOpeningTd.className = "openingTotal2027";
-        combinedOpeningTd.style.fontWeight = "700";
-        combinedOpeningTd.textContent = ffMoney(0);
-        tr.appendChild(combinedOpeningTd);
-
-        ffMonths.forEach(month => {
-          const td = document.createElement("td");
-          const input = document.createElement("input");
-          input.type = "number";
-          input.min = "0";
-          input.step = "1";
-          input.value = "0";
-          input.setAttribute("aria-label", name + " " + month + " 2027");
-          td.appendChild(input);
-          tr.appendChild(td);
-        });
-        ["rowTotal", "saved2027", "reward2027", "paymentStatus"].forEach((cls, idx) => {
-          const td = document.createElement("td");
-          td.className = cls;
-          td.textContent = idx === 3 ? "PENDING" : "Ksh 0";
-          tr.appendChild(td);
-        });
-        body.appendChild(tr);
-      });
-
-      const totalRow = document.createElement("tr");
-      totalRow.style.fontWeight = "bold";
-      totalRow.style.background = "#e0f2f1";
-      totalRow.innerHTML = '<td colspan="16" style="text-align:right;">GRAND TOTAL</td><td id="grandTotal_2027">Ksh 0</td><td id="savedTotal_2027">Ksh 0</td><td id="rewardTotal_2027">Ksh 0</td><td>-</td>';
-      body.appendChild(totalRow);
-      body.dataset.initialized = "yes";
-    } else {
-      // If a new member was added to a 2025/2026 register after initialization,
-      // append that member without resetting existing 2027 monthly entries.
-      memberMap.forEach(name => {
-        if (Array.from(body.rows).some(row => (row.cells[0]?.textContent || "").trim().toUpperCase() === name.toUpperCase())) return;
-        const tr = document.createElement("tr");
-        tr.innerHTML = '<td></td><td></td><td><input type="number" min="0" step="1" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td><td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>';
-        tr.cells[0].textContent = name;
-        ffMonths.forEach(month => {
-          const td = document.createElement("td");
-          const input = document.createElement("input"); input.type="number"; input.min="0"; input.step="1"; input.value="0"; input.setAttribute("aria-label", name + " " + month + " 2027"); td.appendChild(input); tr.appendChild(td);
-        });
-        ["rowTotal", "saved2027", "reward2027", "paymentStatus"].forEach((cls, idx) => { const td=document.createElement("td"); td.className=cls; td.textContent=idx===3?"PENDING":"Ksh 0"; tr.appendChild(td); });
-        body.insertBefore(tr, body.lastElementChild);
-      });
-    }
-
-    // 2025 retained savings and 2026 retained savings are shown separately.
-    // The 2027 opening/cumulative balance is their sum, as agreed.
-    Array.from(body.rows).forEach(row => {
-      const name = row.cells[0]?.textContent.trim();
-      if (!name || /grand total/i.test(name)) return;
-      const priorRow = findRow("table2025", name);
-      const currentRow = findRow("table2026", name);
-      const prior = readMoney(priorRow?.querySelector(".saved2025")?.textContent);
-      const carried2026 = readMoney(currentRow?.querySelector(".saved2026")?.textContent);
-      if (row.cells[1]) row.cells[1].textContent = ffMoney(prior);
-      const openingInput = row.querySelector("input[data-opening-balance]");
-      if (openingInput) openingInput.value = carried2026;
-    });
-    calculate2027();
-  }
-
-  window.calculate2027 = function(){
-    const table = document.getElementById("table2027");
-    if (!table) return;
-    let prior2025Total=0, openingTotal=0, contributionTotal=0, grand=0, savedTotal=0, rewardTotal=0;
-    table.querySelectorAll("tbody tr").forEach(row => {
-      const name = row.cells[0]?.textContent.trim() || "";
-      const inputs = row.querySelectorAll("input[type='number']");
-      const totalCell = row.querySelector(".rowTotal");
-      const savedCell = row.querySelector(".saved2027");
-      const rewardCell = row.querySelector(".reward2027");
-      const statusCell = row.querySelector(".paymentStatus");
-      if (!totalCell || inputs.length !== 13 || /grand total/i.test(name)) return;
-      const prior2025 = Math.max(0, Number(String(row.cells[1]?.textContent || "0").replace(/[^0-9.-]/g,"")) || 0);
-      const retained2026 = Math.max(0, Number(inputs[0].value)||0);
-      let contributions=0, activeMonths=0;
-      for(let i=1;i<=12;i++){
-        const v=Math.max(0,Number(inputs[i].value)||0);
-        contributions+=v;
-        if(v>0) activeMonths++;
-      }
-      // Rewards apply only to the current year's monthly contributions.
-      let rate=0;
-      if(contributions>=1500 && activeMonths>=10) rate=0.75;
-      else if(contributions>=1500 && activeMonths>=6) rate=0.70;
-      else if(contributions>=1000) rate=0.30;
-      const reward=Math.round(contributions*rate);
-      const openingBalance=prior2025+retained2026;
-      const saved2027=contributions-reward;
-      const cumulativeClosingBalance=openingBalance+saved2027;
-      const openingCell=row.querySelector(".openingTotal2027");
-      if(openingCell) openingCell.textContent=ffMoney(openingBalance);
-      // TOTAL is the cumulative closing balance; SAVED 2027 AFTER REWARD
-      // contains only the net savings made during 2027.
-      totalCell.textContent=ffMoney(cumulativeClosingBalance);
-      if(savedCell) savedCell.textContent=ffMoney(saved2027);
-      if(rewardCell) rewardCell.textContent=ffMoney(reward);
-      if(statusCell){
-        if(contributions>=1500) statusCell.textContent="🟢 YOU ARE ELIGIBLE";
-        else if(contributions>=1000) statusCell.textContent="🟡 YOU ARE PARTIALLY ELIGIBLE";
-        else if(contributions>0) statusCell.textContent="🔴 YOU ARE NOT ELIGIBLE";
-        else statusCell.textContent="⚪ NO SAVINGS YET";
-      }
-      if(name.toUpperCase().replace(/\s+/g," ")!=="BONIFACE CHELLUGET"){
-        prior2025Total+=prior2025; openingTotal+=retained2026; contributionTotal+=contributions;
-        grand+=cumulativeClosingBalance;
-        savedTotal+=saved2027; rewardTotal+=reward;
-      }
-    });
-    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=ffMoney(v);};
-    set("grandTotal_2027",grand); set("savedTotal_2027",savedTotal); set("rewardTotal_2027",rewardTotal);
-    set("summaryPrior2025_2027",prior2025Total); set("summaryOpening2027",openingTotal); set("summaryOpeningCombined2027",prior2025Total+openingTotal); set("summaryContributions2027",contributionTotal);
-    set("summaryGrand2027",grand); set("summarySaved2027",savedTotal); set("summaryReward2027",rewardTotal);
-  };
-
-  // Keep the carry-forward columns and all summaries live when prior-year
-  // contribution figures are edited by an administrator.
-  document.addEventListener("input", e => {
-    if(e.target.matches("#table2025 input[type='number'], #table2026 input[type='number']")){
-      if(typeof window.calculate2025 === "function") window.calculate2025();
-      if(typeof window.calculate2026 === "function") window.calculate2026();
-      initialize2027Table();
-    }
-    if(e.target.matches("#table2027 input[type='number']:not([data-opening-balance])")) calculate2027();
-  });
-  document.addEventListener("change", e => {
-    if(e.target.matches("#table2025 input[type='number'], #table2026 input[type='number']")){
-      if(typeof window.calculate2025 === "function") window.calculate2025();
-      if(typeof window.calculate2026 === "function") window.calculate2026();
-      initialize2027Table();
-    }
-  });
-
-  window.download2027TablePDF = async function(){
-    initialize2027Table();
-    if(!window.jspdf || !window.jspdf.jsPDF){ alert("PDF library is not available. Please refresh and try again."); return; }
-    const {jsPDF}=window.jspdf;
-    const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a3",compress:true});
-    if(typeof doc.autoTable!=="function"){alert("PDF table extension is not available. Please refresh and try again.");return;}
-    const table=document.getElementById("table2027");
-    const head=[Array.from(table.querySelectorAll("thead th")).map(c=>c.innerText.trim().replace(/\s+/g," "))];
-    const body=Array.from(table.querySelectorAll("tbody tr")).map(row=>Array.from(row.cells).map(cell=>{
-      const input=cell.querySelector("input");
-      return (input?input.value:cell.innerText).trim().replace(/\s+/g," ");
-    }));
-    doc.setFont("helvetica","bold"); doc.setFontSize(18); doc.text("FUTURE FINDERS CHAMA GROUP",doc.internal.pageSize.getWidth()/2,12,{align:"center"});
-    doc.setFontSize(12); doc.text("2027 CONTRIBUTIONS & SAVINGS REPORT",doc.internal.pageSize.getWidth()/2,19,{align:"center"});
-    doc.autoTable({head,body,startY:25,theme:"grid",styles:{fontSize:7,cellPadding:1.7,overflow:"linebreak"},headStyles:{fillColor:[9,89,91]},margin:{left:8,right:8}});
-    doc.save("Future_Finders_2027_Contributions.pdf");
-  };
-
-  // Build after the existing 2026 calculator has populated its carry-forward values.
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>{ if(typeof window.calculate2026==="function") window.calculate2026(); initialize2027Table(); });
-  else { if(typeof window.calculate2026==="function") window.calculate2026(); initialize2027Table(); }
-})();
-</script>
 
 
 <!-- =========================
@@ -11269,6 +11001,727 @@ calculate2025();
 
   </div>
 </div>
+
+<!-- =========================================================
+     2027 CONTRIBUTIONS TABLE
+     Carries forward each member's 2026 "SAVED AFTER REWARD"
+     amount as the opening previous-year savings balance.
+========================================================= -->
+<div id="popup2027" class="popup2026" style="z-index:10001;">
+  <div class="popup2026-content">
+    <span class="close2026" onclick="close2027Popup()">&times;</span>
+    <h4 class="animated-header">📊 Group Contributions for 2027<br><span style="font-size:13px;">2025 retained savings + 2026 retained savings are carried forward separately.</span></h4>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
+      <button type="button" onclick="download2027TablePDF()" style="background:#0b6b57;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;">📄 Download 2027 Table (PDF)</button>
+    </div>
+    <div class="table-container">
+      <table id="table2027" border="1" style="width:100%;border-collapse:collapse;text-align:center;min-width:1100px;">
+        <thead style="background:#00796b;color:white;">
+          <tr>
+            <th>NAME</th>
+            <th style="background:#7b1fa2;color:white;">2025 SAVINGS</th>
+            <th style="background:#9c27b0;color:white;">2026 RETAINED SAVINGS</th>
+            <th style="background:#0f766e;color:white;">2027 OPENING BALANCE (2025+2026)</th>
+            <th>JAN 27</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUNE</th>
+            <th>JULY</th><th>AUG</th><th>SEPT</th><th>OCT</th><th>NOV</th><th>DEC</th>
+            <th style="background:#17da48;">TOTAL (2025+2026+2027)</th>
+            <th style="background:#ff9800;">SAVED 2027 AFTER REWARD</th>
+            <th style="background:#673ab7;color:white;">REWARD BACK</th>
+            <th style="background:#2196f3;color:white;">PAYMENT STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="table2027Body">
+          <tr>
+            <td>BONIFACE CHELLUGET</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>FAITH MOKOGI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>HILDA ODERO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>SHALIK SHIVERENGE</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JULIUS KEBASO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JACKIENYARANGI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>KEPHA MOMANYI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>CLAUDIA MORAA</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>ELIZABETH SHIUNDU</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>LILIAN KERUBO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>DEFTERS PHOLIUS</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>NELLY KARIMI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>IZOH</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>SHAMIM ISIJI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>SIMBA KAMASH</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JAPHET MULI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>CANZEDENA ANYANGO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>Benard Nyatuka</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>ANN KEMUNTO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JOEL EGESA</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>BOAZ KOKONYA</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>BENARD NYASIMI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr style="font-weight:bold;background:#e0f2f1;"><td colspan="16" style="text-align:right;">GRAND TOTAL</td><td id="grandTotal_2027">Ksh 0</td><td id="savedTotal_2027">Ksh 0</td><td id="rewardTotal_2027">Ksh 0</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="contribution-totals-summary">
+      <h3>2027 Contributions — Group Totals</h3>
+      <div class="contribution-total-grid">
+        <div class="contribution-total-card"><span>2025 Retained Savings</span><strong id="summaryPrior2025_2027">Ksh 0</strong></div>
+        <div class="contribution-total-card"><span>2026 Retained Savings</span><strong id="summaryOpening2027">Ksh 0</strong></div>
+        <div class="contribution-total-card total-highlight"><span>2027 Opening Balance (2025 + 2026)</span><strong id="summaryOpeningCombined2027">Ksh 0</strong></div>
+        <div class="contribution-total-card"><span>2027 Contributions Total</span><strong id="summaryContributions2027">Ksh 0</strong></div>
+        <div class="contribution-total-card total-highlight"><span>Total Savings (2025 + 2026 + 2027)</span><strong id="summaryGrand2027">Ksh 0</strong></div>
+        <div class="contribution-total-card saved-highlight"><span>Saved 2027 After Reward</span><strong id="summarySaved2027">Ksh 0</strong></div>
+        <div class="contribution-total-card reward-highlight"><span>Total Reward Back</span><strong id="summaryReward2027">Ksh 0</strong></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin-top:12px;">All 22 member rows are hardcoded in this HTML. The 2027 monthly contribution cells start at KSh 0. The 2025 and 2026 retained balances are carried forward automatically and are not editable here.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ffMonths = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const ffMoney = n => "Ksh " + Math.round(Number(n)||0).toLocaleString("en-KE");
+
+  window.open2027Popup = function(){
+    initialize2027Table();
+    document.getElementById("popup2027").style.display = "block";
+  };
+  window.close2027Popup = function(){
+    document.getElementById("popup2027").style.display = "none";
+  };
+
+  function initialize2027Table(){
+    const body = document.getElementById("table2027Body");
+    if (!body) return;
+
+    // Include every member found in any annual register, without silently
+    // omitting members who are absent from one particular year's table.
+    const sourceTables = ["table2025", "table2026", "table2027"];
+    const memberMap = new Map();
+
+    // Explicit 2026 register supplied for the 2027 register.
+    // Samuel Oyugi is intentionally excluded as requested.
+    const supplied2026Members = [
+      "BONIFACE CHELLUGET",
+      "FAITH MOKOGI",
+      "HILDA ODERO",
+      "SHALIK SHIVERENGE",
+      "JULIUS KEBASO",
+      "JACKIENYARANGI",
+      "KEPHA MOMANYI",
+      "CLAUDIA MORAA",
+      "ELIZABETH SHIUNDU",
+      "LILIAN KERUBO",
+      "DEFTERS PHOLIUS",
+      "NELLY KARIMI",
+      "IZOH",
+      "SHAMIM ISIJI",
+      "SIMBA KAMASH",
+      "JAPHET MULI",
+      "CANZEDENA ANYANGO",
+      "Benard Nyatuka",
+      "ANN KEMUNTO",
+      "JOEL EGESA",
+      "BOAZ KOKONYA",
+      "BENARD NYASIMI"
+    ];
+    supplied2026Members.forEach(name => memberMap.set(name.toUpperCase(), name));
+
+    sourceTables.forEach(id => {
+      document.querySelectorAll("#" + id + " tbody tr").forEach(row => {
+        const name = row.cells[0]?.textContent.trim().replace(/\s+/g, " ") || "";
+        if (!name || /grand total/i.test(name)) return;
+        const key = name.toUpperCase();
+        // Samuel Oyugi has exited and must not be added to the 2027 register.
+        if (key === "SAMUEL OYUGI") return;
+        if (!memberMap.has(key)) memberMap.set(key, name);
+      });
+    });
+
+    Array.from(body.rows).forEach(row => {
+      if ((row.cells[0]?.textContent || "").trim().replace(/\s+/g, " ").toUpperCase() === "SAMUEL OYUGI") row.remove();
+    });
+
+    const findRow = (tableId, name) => Array.from(document.querySelectorAll("#" + tableId + " tbody tr"))
+      .find(row => (row.cells[0]?.textContent || "").trim().replace(/\s+/g, " ").toUpperCase() === name.toUpperCase());
+    const readMoney = value => Math.max(0, Number(String(value || "0").replace(/[^0-9.-]/g, "")) || 0);
+
+    if (typeof window.calculate2025 === "function") window.calculate2025();
+    if (typeof window.calculate2026 === "function") window.calculate2026();
+
+    // The 2027 member rows are hardcoded directly in the HTML.
+    // This function only refreshes carry-forward balances and calculations.
+
+    // 2025 retained savings and 2026 retained savings are shown separately.
+    // The 2027 opening/cumulative balance is their sum, as agreed.
+    Array.from(body.rows).forEach(row => {
+      const name = row.cells[0]?.textContent.trim();
+      if (!name || /grand total/i.test(name)) return;
+      const priorRow = findRow("table2025", name);
+      const currentRow = findRow("table2026", name);
+      const prior = readMoney(priorRow?.querySelector(".saved2025")?.textContent);
+      const carried2026 = readMoney(currentRow?.querySelector(".saved2026")?.textContent);
+      if (row.cells[1]) row.cells[1].textContent = ffMoney(prior);
+      const openingInput = row.querySelector("input[data-opening-balance]");
+      if (openingInput) openingInput.value = carried2026;
+    });
+    calculate2027();
+  }
+
+  window.calculate2027 = function(){
+    const table = document.getElementById("table2027");
+    if (!table) return;
+    let prior2025Total=0, openingTotal=0, contributionTotal=0, grand=0, savedTotal=0, rewardTotal=0;
+    table.querySelectorAll("tbody tr").forEach(row => {
+      const name = row.cells[0]?.textContent.trim() || "";
+      const inputs = row.querySelectorAll("input[type='number']");
+      const totalCell = row.querySelector(".rowTotal");
+      const savedCell = row.querySelector(".saved2027");
+      const rewardCell = row.querySelector(".reward2027");
+      const statusCell = row.querySelector(".paymentStatus");
+      if (!totalCell || inputs.length !== 13 || /grand total/i.test(name)) return;
+      const prior2025 = Math.max(0, Number(String(row.cells[1]?.textContent || "0").replace(/[^0-9.-]/g,"")) || 0);
+      const retained2026 = Math.max(0, Number(inputs[0].value)||0);
+      let contributions=0, activeMonths=0;
+      for(let i=1;i<=12;i++){
+        const v=Math.max(0,Number(inputs[i].value)||0);
+        contributions+=v;
+        if(v>0) activeMonths++;
+      }
+      // Rewards apply only to the current year's monthly contributions.
+      let rate=0;
+      if(contributions>=1500 && activeMonths>=6) rate=0.70;
+      else if(contributions>=1000) rate=0.30;
+      const reward=Math.round(contributions*rate);
+      const openingBalance=prior2025+retained2026;
+      const saved2027=contributions-reward;
+      const cumulativeClosingBalance=openingBalance+saved2027;
+      const openingCell=row.querySelector(".openingTotal2027");
+      if(openingCell) openingCell.textContent=ffMoney(openingBalance);
+      // TOTAL is the cumulative closing balance; SAVED 2027 AFTER REWARD
+      // contains only the net savings made during 2027.
+      totalCell.textContent=ffMoney(cumulativeClosingBalance);
+      if(savedCell) savedCell.textContent=ffMoney(saved2027);
+      if(rewardCell) rewardCell.textContent=ffMoney(reward);
+      if(statusCell){
+        if(contributions>=1500) statusCell.textContent="🟢 YOU ARE ELIGIBLE";
+        else if(contributions>=1000) statusCell.textContent="🟡 YOU ARE PARTIALLY ELIGIBLE";
+        else if(contributions>0) statusCell.textContent="🔴 YOU ARE NOT ELIGIBLE";
+        else statusCell.textContent="⚪ NO SAVINGS YET";
+      }
+      if(name.toUpperCase().replace(/\s+/g," ")!=="BONIFACE CHELLUGET"){
+        prior2025Total+=prior2025; openingTotal+=retained2026; contributionTotal+=contributions;
+        grand+=cumulativeClosingBalance;
+        savedTotal+=saved2027; rewardTotal+=reward;
+      }
+    });
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=ffMoney(v);};
+    set("grandTotal_2027",grand); set("savedTotal_2027",savedTotal); set("rewardTotal_2027",rewardTotal);
+    set("summaryPrior2025_2027",prior2025Total); set("summaryOpening2027",openingTotal); set("summaryOpeningCombined2027",prior2025Total+openingTotal); set("summaryContributions2027",contributionTotal);
+    set("summaryGrand2027",grand); set("summarySaved2027",savedTotal); set("summaryReward2027",rewardTotal);
+  };
+
+  // Keep the carry-forward columns and all summaries live when prior-year
+  // contribution figures are edited by an administrator.
+  document.addEventListener("input", e => {
+    if(e.target.matches("#table2025 input[type='number'], #table2026 input[type='number']")){
+      if(typeof window.calculate2025 === "function") window.calculate2025();
+      if(typeof window.calculate2026 === "function") window.calculate2026();
+      initialize2027Table();
+    }
+    if(e.target.matches("#table2027 input[type='number']:not([data-opening-balance])")) calculate2027();
+  });
+  document.addEventListener("change", e => {
+    if(e.target.matches("#table2025 input[type='number'], #table2026 input[type='number']")){
+      if(typeof window.calculate2025 === "function") window.calculate2025();
+      if(typeof window.calculate2026 === "function") window.calculate2026();
+      initialize2027Table();
+    }
+  });
+
+  window.download2027TablePDF = async function(){
+    initialize2027Table();
+    if(!window.jspdf || !window.jspdf.jsPDF){ alert("PDF library is not available. Please refresh and try again."); return; }
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a3",compress:true});
+    if(typeof doc.autoTable!=="function"){alert("PDF table extension is not available. Please refresh and try again.");return;}
+    const table=document.getElementById("table2027");
+    const head=[Array.from(table.querySelectorAll("thead th")).map(c=>c.innerText.trim().replace(/\s+/g," "))];
+    const body=Array.from(table.querySelectorAll("tbody tr")).map(row=>Array.from(row.cells).map(cell=>{
+      const input=cell.querySelector("input");
+      return (input?input.value:cell.innerText).trim().replace(/\s+/g," ");
+    }));
+    doc.setFont("helvetica","bold"); doc.setFontSize(18); doc.text("FUTURE FINDERS CHAMA GROUP",doc.internal.pageSize.getWidth()/2,12,{align:"center"});
+    doc.setFontSize(12); doc.text("2027 CONTRIBUTIONS & SAVINGS REPORT",doc.internal.pageSize.getWidth()/2,19,{align:"center"});
+    doc.autoTable({head,body,startY:25,theme:"grid",styles:{fontSize:7,cellPadding:1.7,overflow:"linebreak"},headStyles:{fillColor:[9,89,91]},margin:{left:8,right:8}});
+    doc.save("Future_Finders_2027_Contributions.pdf");
+  };
+
+  // Build after the existing 2026 calculator has populated its carry-forward values.
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>{ if(typeof window.calculate2026==="function") window.calculate2026(); initialize2027Table(); });
+  else { if(typeof window.calculate2026==="function") window.calculate2026(); initialize2027Table(); }
+})();
+</script>
+
+
 
 
 <!-- =========================
