@@ -4005,10 +4005,22 @@ function closeSystemUpdatePopup(){
       <div><h2 style="margin:0;color:#115e59;">🔄 Merry-Go-Round Management</h2><p style="margin:5px 0 0;color:#526579;font-size:13px;">Admin-only weekly and monthly contribution registers, payout records, reports and member receipts. A KSh 50 M-Pesa fee is deducted per payout; it is not a member contribution.</p></div>
       <span style="padding:6px 10px;border-radius:20px;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:800;">ADMIN ONLY</span>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
-      <button type="button" onclick="ffMGRShowTab('weekly')" style="padding:10px 14px;border:0;border-radius:8px;background:#0f766e;color:white;font-weight:800;">Weekly Register</button>
-      <button type="button" onclick="ffMGRShowTab('monthly')" style="padding:10px 14px;border:0;border-radius:8px;background:#1d4ed8;color:white;font-weight:800;">Monthly Register (2027)</button>
+    <div role="tablist" aria-label="Merry-Go-Round admin sections" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:16px 0;">
+      <button id="ffMGRTabData" type="button" role="tab" aria-controls="ffMGRDownloadDataCentre" aria-selected="true" onclick="ffMGRShowTab('data')" style="padding:12px 13px;border:2px solid #0f766e;border-radius:9px;background:#0f766e;color:white;font-weight:900;text-align:left;">📥 Download Data Centre</button>
+      <button id="ffMGRTabWeekly" type="button" role="tab" aria-controls="ffMGRWeeklyPanel" aria-selected="false" onclick="ffMGRShowTab('weekly')" style="padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#115e59;font-weight:800;text-align:left;">🗓️ Weekly Register</button>
+      <button id="ffMGRTabMonthly" type="button" role="tab" aria-controls="ffMGRMonthlyPanel" aria-selected="false" onclick="ffMGRShowTab('monthly')" style="padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#1d4ed8;font-weight:800;text-align:left;">📅 Monthly Register (2027)</button>
+      <button id="ffMGRTabFinance" type="button" role="tab" aria-controls="ffMGRFinancePanel" aria-selected="false" onclick="ffMGRShowTab('finance')" style="padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font-weight:800;text-align:left;">📊 Finance & Payout Records</button>
     </div>
+    <section id="ffMGRDownloadDataCentre" role="tabpanel" style="margin:0 0 14px;padding:16px;border:2px solid #0f766e;border-radius:12px;background:linear-gradient(135deg,#ecfeff,#f8fafc);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div><h3 style="margin:0;color:#115e59;font-size:19px;">📥 DOWNLOAD DATA CENTRE — ARCHIVED REPORTS & RECEIPTS</h3><p style="margin:5px 0 0;color:#475569;font-size:12px;">Open one archived week at a time to download its report, payout receipt and member receipts. The full backup also exports this browser’s current weekly and monthly register records.</p></div>
+        <button type="button" onclick="ffMGRExportBackup()" style="padding:11px 15px;border:0;border-radius:8px;background:#334155;color:white;font-weight:800;">💾 Download Full Data Backup (JSON)</button>
+      </div>
+      <div id="ffMGRDataCentreRows" style="margin-top:12px;display:block;min-height:80px;"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px"><div style="flex:1 1 240px"><b style="color:#123d73">Previous records and downloads</b><div style="font-size:12px;color:#64748b;margin-top:3px">Choose one archived week below to open its report, payout receipt and member receipts.</div></div><button type="button" onclick="ffMGRDownloadPreviousReceiptsCSV()" style="padding:9px 12px;border:0;border-radius:7px;background:#0f766e;color:white;font-weight:800">⬇ All previous receipts (CSV)</button><button type="button" onclick="ffMGRExportBackup()" style="padding:9px 12px;border:0;border-radius:7px;background:#334155;color:white;font-weight:800">💾 Full data backup (JSON)</button></div>
+<details open data-cycle="2026-12-13" style="margin:9px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;overflow:hidden"><summary style="cursor:pointer;padding:13px;background:#f0fdfa;color:#123d73;font-weight:900">Round 5 — Sunday Weekly Merry-Go-Round · 13/12/2026 · 21 paid · KSh 6,330 received</summary><div style="padding:12px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px"><button type="button" onclick="ffMGRDownloadArchivedWeeklyReport('2026-12-13')">⬇ Weekly PDF report</button><button type="button" onclick="ffMGRDownloadWeeklyArchiveCSV('2026-12-13')">⬇ Weekly CSV</button><button type="button" onclick="ffMGRDownloadPayoutReceiptById('FFC-MGR-W-20261213-MXNLWYMO')">⬇ Faith payout receipt</button></div><p style="font-size:12px;color:#475569">Payout to Faith · Gross KSh 6,300 · M-Pesa fee KSh 50 · Net received KSh 6,250 · Paid 14/12/2026.</p><details data-receipts="2026-12-13"><summary style="cursor:pointer;padding:10px;color:#0f766e;font-weight:800">View / download 21 individual member receipts</summary><div style="overflow-x:auto"><table style="width:100%;min-width:700px;border-collapse:collapse;font-size:12px"><thead><tr><th align="left">Member</th><th align="left">Receipt number</th><th align="left">Amount</th><th align="left">Received</th><th>Download</th></tr></thead><tbody><tr><td style="padding:7px">Faith</td><td style="padding:7px">FFC-MGR-C-W-20261213-FAITH</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Faith')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">George</td><td style="padding:7px">FFC-MGR-C-W-20261213-GEORGE</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','George')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Julias</td><td style="padding:7px">FFC-MGR-C-W-20261213-JULIAS</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Julias')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Boniface</td><td style="padding:7px">FFC-MGR-C-W-20261213-BONIFACE</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Boniface')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Shalik</td><td style="padding:7px">FFC-MGR-C-W-20261213-SHALIK</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Shalik')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Kepha</td><td style="padding:7px">FFC-MGR-C-W-20261213-KEPHA</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Kepha')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Japheth</td><td style="padding:7px">FFC-MGR-C-W-20261213-JAPHETH</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Japheth')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Nyarangi</td><td style="padding:7px">FFC-MGR-C-W-20261213-NYARANGI</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Nyarangi')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Nancy</td><td style="padding:7px">FFC-MGR-C-W-20261213-NANCY</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Nancy')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Hannah</td><td style="padding:7px">FFC-MGR-C-W-20261213-HANNAH</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">14/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Hannah')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Benard</td><td style="padding:7px">FFC-MGR-C-W-20261213-BENARD</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Benard')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Japhet 2</td><td style="padding:7px">FFC-MGR-C-W-20261213-JAPHET2</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Japhet 2')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Esther Obegi</td><td style="padding:7px">FFC-MGR-C-W-20261213-ESTHEROBEGI</td><td style="padding:7px">KSh 330.00</td><td style="padding:7px">14/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Esther Obegi')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Julias 2</td><td style="padding:7px">FFC-MGR-C-W-20261213-JULIAS2</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Julias 2')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Carren</td><td style="padding:7px">FFC-MGR-C-W-20261213-CARREN</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Carren')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Damian</td><td style="padding:7px">FFC-MGR-C-W-20261213-DAMIAN</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Damian')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Tess</td><td style="padding:7px">FFC-MGR-C-W-20261213-TESS</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Tess')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Sarah</td><td style="padding:7px">FFC-MGR-C-W-20261213-SARAH</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">14/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Sarah')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Vannessa</td><td style="padding:7px">FFC-MGR-C-W-20261213-VANNESSA</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Vannessa')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Kamash</td><td style="padding:7px">FFC-MGR-C-W-20261213-KAMASH</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Kamash')">⬇ PDF receipt</button></td></tr><tr><td style="padding:7px">Kerubo</td><td style="padding:7px">FFC-MGR-C-W-20261213-KERUBO</td><td style="padding:7px">KSh 300.00</td><td style="padding:7px">13/12/2026</td><td style="padding:7px"><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-13','Kerubo')">⬇ PDF receipt</button></td></tr></tbody></table></div></details></div></details>
+<details data-cycle="2026-12-10" style="margin:9px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;overflow:hidden"><summary style="cursor:pointer;padding:13px;background:#f8fafc;color:#123d73;font-weight:900">Previous receipts · 10/12/2026 · 2 records · PARTIAL ARCHIVE</summary><div style="padding:12px"><p style="padding:9px;background:#fff7ed;color:#9a3412;border-radius:8px;font-size:12px">This is a partial receipt archive, not a complete weekly register. Only the two published receipts below are available.</p><table style="width:100%;border-collapse:collapse;font-size:12px"><tbody><tr><td style="padding:8px">BONIFACE</td><td>FFC-MGR-C-W-20261210-BONIFACE</td><td>KSh 300.00</td><td>10/12/2026</td><td><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-10','BONIFACE')">⬇ PDF receipt</button></td></tr><tr><td style="padding:8px">Bernard</td><td>FFC-MGR-C-W-20261210-BERNARD</td><td>KSh 300.00</td><td>08/12/2026</td><td><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','2026-12-10','Bernard')">⬇ PDF receipt</button></td></tr></tbody></table></div></details></div>
+      <p style="margin:10px 0 0;padding:10px;border-radius:8px;background:#f1f5f9;color:#475569;font-size:11px;line-height:1.5;"><b>Monthly records:</b> open Monthly Register (2027) to select an installment and generate its PDF report. The full JSON backup includes monthly records saved in this browser. Only records hardcoded and republished in the website are permanent across devices.</p>
+    </section>
     <div id="ffMGRWeeklyPanel" style="padding:14px;border:1px solid #99f6e4;border-radius:10px;background:white;">
       <h3 style="margin:0 0 5px;color:#115e59;">Weekly Merry-Go-Round</h3>
       <p style="margin:0 0 12px;font-size:12px;color:#64748b;">KSh 300 per member each week. A separate KSh 50 M-Pesa transaction fee is deducted from each payout sent to the owner. Sunday is payout day. Payments received after Monday 8:00 a.m. attract a KSh 30 fine.</p>
@@ -4024,6 +4036,11 @@ function closeSystemUpdatePopup(){
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button type="button" onclick="ffMGRRecordPayout('weekly')" style="padding:10px 13px;border:0;border-radius:8px;background:#0f766e;color:white;font-weight:800;">✓ Record payout & issue receipt</button><button type="button" onclick="ffMGRDownloadReport('weekly')" style="padding:10px 13px;border:0;border-radius:8px;background:#123d73;color:white;font-weight:800;">⬇ Generate weekly report (PDF)</button></div>
       <div id="ffMGRWeeklyStatus" aria-live="polite" style="margin-top:9px;font-size:12px;color:#475569;"></div>
+      <section id="ffMGRWeeklyReportArchive" hidden style="margin-top:15px;padding:14px;border:1px solid #cbd5e1;border-radius:11px;background:#f8fafc;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><h3 style="margin:0;color:#123d73;">🗂️ Weekly Reports & Document Store</h3><p style="margin:4px 0 0;font-size:12px;color:#64748b;">Permanent weekly report snapshots, member contribution receipts and payout receipts published with the website. Download each archived document whenever needed.</p></div><button type="button" onclick="ffMGRDownloadArchivedWeeklyReport('2026-12-13')" style="padding:9px 12px;border:0;border-radius:8px;background:#123d73;color:white;font-weight:800;">⬇ Round 5 PDF report</button></div>
+        <div id="ffMGRWeeklyArchiveRows" style="margin-top:10px;"></div>
+        <p style="margin:9px 0 0;font-size:11px;color:#64748b;">The published weekly ledgers, reports, contribution receipts and payout receipts are embedded in this website version and can be viewed on any device after the updated HTML is published to GitHub. New payments entered in the live register are local drafts until Admin verifies them, adds them to the permanent hardcoded archive, and republishes the updated HTML. Browser storage is not the official cross-device ledger.</p>
+      </section>
     </div>
     <div id="ffMGRMonthlyPanel" hidden style="padding:14px;border:1px solid #bfdbfe;border-radius:10px;background:white;">
       <h3 style="margin:0 0 5px;color:#1e40af;">Monthly Merry-Go-Round</h3>
@@ -4044,16 +4061,23 @@ function closeSystemUpdatePopup(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button type="button" onclick="ffMGRRecordPayout('monthly')" style="padding:10px 13px;border:0;border-radius:8px;background:#1d4ed8;color:white;font-weight:800;">✓ Record payout & issue receipt</button><button type="button" onclick="ffMGRDownloadReport('monthly')" style="padding:10px 13px;border:0;border-radius:8px;background:#123d73;color:white;font-weight:800;">⬇ Generate monthly report (PDF)</button></div>
       <div id="ffMGRMonthlyStatus" aria-live="polite" style="margin-top:9px;font-size:12px;color:#475569;"></div>
     </div>
+    <div id="ffMGRFinancePanel" role="tabpanel" hidden style="padding:14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+      <h3 style="margin:0 0 5px;color:#123d73;">📊 Finance & Payout Records</h3>
+      <p style="margin:0 0 12px;color:#64748b;font-size:12px;">Review the combined financial position and browse recorded weekly and monthly payouts. This panel is separate from contribution entry.</p>
+      <div style="display:flex;justify-content:flex-end;margin:0 0 10px;"><button type="button" onclick="ffMGRShowTab('finance');document.getElementById('ffMGRFinanceSummarySlot')?.querySelector('p')?.remove();document.getElementById('ffMGRPayoutRecordsSlot')?.querySelector('p')?.remove()" style="padding:8px 12px;border:0;border-radius:7px;background:#334155;color:#fff;font-weight:800;">↻ Refresh finance records</button></div>
+      <div id="ffMGRFinanceSummarySlot"><p style="padding:12px;color:#64748b;background:#f8fafc;border-radius:8px;">Loading combined weekly and monthly financial position…</p></div>
+      <div id="ffMGRPayoutRecordsSlot" style="margin-top:14px;"><p style="padding:12px;color:#64748b;background:#f8fafc;border-radius:8px;">Loading recorded payout history…</p></div>
+    </div>
     <section id="ffMGRFinancialSummary" style="margin-top:16px;padding:14px;border:1px solid #99a8b5;border-top:5px solid #0f766e;border-radius:12px;background:#f8fafc;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><h3 style="margin:0;color:#123d73;">📊 Merry-Go-Round Financial Control</h3><p style="margin:5px 0 0;color:#64748b;font-size:12px;">Separate weekly and monthly totals, plus the combined group position. Payout history is retained when a round closes.</p></div><button type="button" onclick="ffMGRRefreshFinancials()" style="padding:9px 12px;border:0;border-radius:8px;background:#123d73;color:#fff;font-weight:800;">↻ Refresh financials</button></div>
       <div id="ffMGRFinancialCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:12px;"></div>
     </section>
     <section style="margin-top:14px;padding:13px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
       <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;"><div><h3 style="margin:0;color:#123d73;">🧾 All Merry-Go-Round Payouts</h3><p style="margin:5px 0 0;color:#64748b;font-size:12px;">One central register for every weekly and monthly payout, with audited edit and delete/restore controls.</p></div><button type="button" onclick="ffMGRTogglePayoutLedger()" style="padding:11px 14px;border:0;border-radius:8px;background:#0f766e;color:white;font-weight:900;">📚 View All Payout Records</button></div>
-      <div id="ffMGRPayoutLedger" hidden style="margin-top:12px;overflow-x:auto;"><div id="ffMGRPayoutLedgerRows"></div></div>
+      <div id="ffMGRPayoutLedger" style="margin-top:12px;overflow-x:auto;"><div id="ffMGRPayoutLedgerRows"></div></div>
     </section>
     <div id="ffMGRPublishedReceiptAdmin" style="margin-top:14px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;"><h3 style="margin:0 0 8px;color:#123d73;">📑 Recorded contribution receipts</h3><p style="font-size:12px;color:#475569;">Manage issued receipts below. Deleting a receipt moves it to the recoverable Deleted Receipts list; it does not erase the payment ledger.</p><div id="ffMGRPublishedReceiptAdminRows"></div><div id="ffMGRDeletedReceiptAdminRows" style="margin-top:16px;padding-top:12px;border-top:1px solid #cbd5e1;"></div></div>
-    <p style="margin:12px 0 0;font-size:11px;color:#64748b;line-height:1.5;">Records are stored in this browser on this device. Because this website is currently a static GitHub site, entries made here do not automatically synchronize to other leaders’ phones or computers.</p>
+    <p style="margin:12px 0 0;font-size:11px;color:#64748b;line-height:1.5;">PERMANENT RECORD POLICY: Published weekly payment ledgers, archived weekly reports and issued receipts are hardcoded into the website source and remain available after browser data is cleared or the site is opened on another device. New entries made through the on-screen form are browser drafts until they are added to the hardcoded ledger and the updated index.html is published. Do not treat a browser draft as a permanent group record.</p>
   </section>
   <!-- PDF DOWNLOADS: ADMIN LOAN REGISTER AND INDIVIDUAL MEMBER HISTORY -->
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
@@ -10221,47 +10245,7 @@ GRAND TOTAL
      Carries forward each member's 2026 "SAVED AFTER REWARD"
      amount as the opening previous-year savings balance.
 ========================================================= -->
-<div id="popup2027" class="popup2026" style="z-index:10001;">
-  <div class="popup2026-content">
-    <span class="close2026" onclick="close2027Popup()">&times;</span>
-    <h4 class="animated-header">📊 Group Contributions for 2027<br><span style="font-size:13px;">2025 retained savings + 2026 retained savings are carried forward separately.</span></h4>
-    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
-      <button type="button" onclick="download2027TablePDF()" style="background:#0b6b57;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;">📄 Download 2027 Table (PDF)</button>
-    </div>
-    <div class="table-container">
-      <table id="table2027" border="1" style="width:100%;border-collapse:collapse;text-align:center;min-width:1100px;">
-        <thead style="background:#00796b;color:white;">
-          <tr>
-            <th>NAME</th>
-            <th style="background:#7b1fa2;color:white;">2025 SAVINGS</th>
-            <th style="background:#9c27b0;color:white;">2026 RETAINED SAVINGS</th>
-            <th style="background:#0f766e;color:white;">2027 OPENING BALANCE (2025+2026)</th>
-            <th>JAN 27</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUNE</th>
-            <th>JULY</th><th>AUG</th><th>SEPT</th><th>OCT</th><th>NOV</th><th>DEC</th>
-            <th style="background:#17da48;">TOTAL (2025+2026+2027)</th>
-            <th style="background:#ff9800;">SAVED 2027 AFTER REWARD</th>
-            <th style="background:#673ab7;color:white;">REWARD BACK</th>
-            <th style="background:#2196f3;color:white;">PAYMENT STATUS</th>
-          </tr>
-        </thead>
-        <tbody id="table2027Body"></tbody>
-      </table>
-    </div>
-    <div class="contribution-totals-summary">
-      <h3>2027 Contributions — Group Totals</h3>
-      <div class="contribution-total-grid">
-        <div class="contribution-total-card"><span>2025 Retained Savings</span><strong id="summaryPrior2025_2027">Ksh 0</strong></div>
-        <div class="contribution-total-card"><span>2026 Retained Savings</span><strong id="summaryOpening2027">Ksh 0</strong></div>
-        <div class="contribution-total-card total-highlight"><span>2027 Opening Balance (2025 + 2026)</span><strong id="summaryOpeningCombined2027">Ksh 0</strong></div>
-        <div class="contribution-total-card"><span>2027 Contributions Total</span><strong id="summaryContributions2027">Ksh 0</strong></div>
-        <div class="contribution-total-card total-highlight"><span>Total Savings (2025 + 2026 + 2027)</span><strong id="summaryGrand2027">Ksh 0</strong></div>
-        <div class="contribution-total-card saved-highlight"><span>Saved 2027 After Reward</span><strong id="summarySaved2027">Ksh 0</strong></div>
-        <div class="contribution-total-card reward-highlight"><span>Total Reward Back</span><strong id="summaryReward2027">Ksh 0</strong></div>
-      </div>
-    </div>
-    <p style="font-size:12px;color:#64748b;margin-top:12px;">The 2027 monthly contribution cells start at KSh 0. The 2025 and 2026 retained balances are carried forward automatically and are not editable here.</p>
-  </div>
-</div>
+
 
 <script>
 (function(){
@@ -10280,19 +10264,8 @@ GRAND TOTAL
     const body = document.getElementById("table2027Body");
     if (!body) return;
 
-    // Include every member found in any annual register, without silently
-    // omitting members who are absent from one particular year's table.
-    const sourceTables = ["table2025", "table2026", "table2027"];
-    const memberMap = new Map();
-    sourceTables.forEach(id => {
-      document.querySelectorAll("#" + id + " tbody tr").forEach(row => {
-        const name = row.cells[0]?.textContent.trim().replace(/\s+/g, " ") || "";
-        if (!name || /grand total/i.test(name)) return;
-        const key = name.toUpperCase();
-        if (!memberMap.has(key)) memberMap.set(key, name);
-      });
-    });
-
+    // Keep member rows and monthly figures hardcoded in the HTML.
+    // Never clear, rebuild, or reset administrator-entered monthly values.
     const findRow = (tableId, name) => Array.from(document.querySelectorAll("#" + tableId + " tbody tr"))
       .find(row => (row.cells[0]?.textContent || "").trim().replace(/\s+/g, " ").toUpperCase() === name.toUpperCase());
     const readMoney = value => Math.max(0, Number(String(value || "0").replace(/[^0-9.-]/g, "")) || 0);
@@ -10300,81 +10273,6 @@ GRAND TOTAL
     if (typeof window.calculate2025 === "function") window.calculate2025();
     if (typeof window.calculate2026 === "function") window.calculate2026();
 
-    if (body.dataset.initialized !== "yes") {
-      body.innerHTML = "";
-      memberMap.forEach(name => {
-        const tr = document.createElement("tr");
-        const nameTd = document.createElement("td");
-        nameTd.textContent = name;
-        tr.appendChild(nameTd);
-
-        const priorTd = document.createElement("td");
-        priorTd.style.fontWeight = "700";
-        tr.appendChild(priorTd);
-
-        const openingTd = document.createElement("td");
-        const openingInput = document.createElement("input");
-        openingInput.type = "number";
-        openingInput.min = "0";
-        openingInput.step = "1";
-        openingInput.readOnly = true;
-        openingInput.dataset.openingBalance = "true";
-        openingInput.style.background = "#f1f5f9";
-        openingInput.style.fontWeight = "700";
-        openingTd.appendChild(openingInput);
-        tr.appendChild(openingTd);
-
-        const combinedOpeningTd = document.createElement("td");
-        combinedOpeningTd.className = "openingTotal2027";
-        combinedOpeningTd.style.fontWeight = "700";
-        combinedOpeningTd.textContent = ffMoney(0);
-        tr.appendChild(combinedOpeningTd);
-
-        ffMonths.forEach(month => {
-          const td = document.createElement("td");
-          const input = document.createElement("input");
-          input.type = "number";
-          input.min = "0";
-          input.step = "1";
-          input.value = "0";
-          input.setAttribute("aria-label", name + " " + month + " 2027");
-          td.appendChild(input);
-          tr.appendChild(td);
-        });
-        ["rowTotal", "saved2027", "reward2027", "paymentStatus"].forEach((cls, idx) => {
-          const td = document.createElement("td");
-          td.className = cls;
-          td.textContent = idx === 3 ? "PENDING" : "Ksh 0";
-          tr.appendChild(td);
-        });
-        body.appendChild(tr);
-      });
-
-      const totalRow = document.createElement("tr");
-      totalRow.style.fontWeight = "bold";
-      totalRow.style.background = "#e0f2f1";
-      totalRow.innerHTML = '<td colspan="16" style="text-align:right;">GRAND TOTAL</td><td id="grandTotal_2027">Ksh 0</td><td id="savedTotal_2027">Ksh 0</td><td id="rewardTotal_2027">Ksh 0</td><td>-</td>';
-      body.appendChild(totalRow);
-      body.dataset.initialized = "yes";
-    } else {
-      // If a new member was added to a 2025/2026 register after initialization,
-      // append that member without resetting existing 2027 monthly entries.
-      memberMap.forEach(name => {
-        if (Array.from(body.rows).some(row => (row.cells[0]?.textContent || "").trim().toUpperCase() === name.toUpperCase())) return;
-        const tr = document.createElement("tr");
-        tr.innerHTML = '<td></td><td></td><td><input type="number" min="0" step="1" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td><td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>';
-        tr.cells[0].textContent = name;
-        ffMonths.forEach(month => {
-          const td = document.createElement("td");
-          const input = document.createElement("input"); input.type="number"; input.min="0"; input.step="1"; input.value="0"; input.setAttribute("aria-label", name + " " + month + " 2027"); td.appendChild(input); tr.appendChild(td);
-        });
-        ["rowTotal", "saved2027", "reward2027", "paymentStatus"].forEach((cls, idx) => { const td=document.createElement("td"); td.className=cls; td.textContent=idx===3?"PENDING":"Ksh 0"; tr.appendChild(td); });
-        body.insertBefore(tr, body.lastElementChild);
-      });
-    }
-
-    // 2025 retained savings and 2026 retained savings are shown separately.
-    // The 2027 opening/cumulative balance is their sum, as agreed.
     Array.from(body.rows).forEach(row => {
       const name = row.cells[0]?.textContent.trim();
       if (!name || /grand total/i.test(name)) return;
@@ -10386,6 +10284,7 @@ GRAND TOTAL
       const openingInput = row.querySelector("input[data-opening-balance]");
       if (openingInput) openingInput.value = carried2026;
     });
+
     calculate2027();
   }
 
@@ -11378,6 +11277,7 @@ calculate2025();
 </div>
 
 
+
 <!-- =========================
    STYLE
 ========================= -->
@@ -12344,6 +12244,770 @@ document.addEventListener("input", function(event) {
 
 calculate2026();
 </script>
+<!-- =========================================================
+     2027 CONTRIBUTIONS TABLE
+     Carries forward each member's 2026 "SAVED AFTER REWARD"
+     amount as the opening previous-year savings balance.
+========================================================= -->
+<div id="popup2027" class="popup2026" style="z-index:10001;">
+  <div class="popup2026-content">
+    <span class="close2026" onclick="close2027Popup()">&times;</span>
+    <h4 class="animated-header">📊 Group Contributions for 2027 updated on 15th/12/26<br><span style="font-size:13px;">2025 retained savings + 2026 retained savings are carried forward separately.</span></h4>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
+      <button type="button" onclick="download2027TablePDF()" style="background:#0b6b57;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;">📄 Download 2027 Table (PDF)</button>
+    </div>
+    <div class="table-container">
+      <table id="table2027" border="1" style="width:100%;border-collapse:collapse;text-align:center;min-width:1100px;">
+        <thead style="background:#00796b;color:white;">
+          <tr>
+            <th>NAME</th>
+            <th style="background:#7b1fa2;color:white;">2025 SAVINGS</th>
+            <th style="background:#9c27b0;color:white;">2026 RETAINED SAVINGS</th>
+            <th style="background:#0f766e;color:white;">2027 OPENING BALANCE (2025+2026)</th>
+            <th>JAN 27</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUNE</th>
+            <th>JULY</th><th>AUG</th><th>SEPT</th><th>OCT</th><th>NOV</th><th>DEC</th>
+            <th style="background:#17da48;">TOTAL (2025+2026+2027)</th>
+            <th style="background:#ff9800;">SAVED 2027 AFTER REWARD</th>
+            <th style="background:#673ab7;color:white;">REWARD BACK</th>
+            <th style="background:#2196f3;color:white;">PAYMENT STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="table2027Body">
+          <tr>
+            <td>BONIFACE CHELLUGET</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="1000" aria-label="BONIFACE CHELLUGET JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BONIFACE CHELLUGET DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>FAITH MOKOGI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="FAITH MOKOGI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>HILDA ODERO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="HILDA ODERO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>SHALIK SHIVERENGE</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHALIK SHIVERENGE DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JULIUS KEBASO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JACKIENYARANGI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="50" aria-label="JACKIENYARANGI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JACKIENYARANGI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>KEPHA MOMANYI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>CLAUDIA MORAA</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="200" aria-label="CLAUDIA MORAA JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CLAUDIA MORAA DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>ELIZABETH SHIUNDU</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ELIZABETH SHIUNDU DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>LILIAN KERUBO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="100" aria-label="LILIAN KERUBO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="LILIAN KERUBO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>DEFTERS PHOLIUS</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="DEFTERS PHOLIUS DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>NELLY KARIMI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>IZOH</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="IZOH DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>SHAMIM ISIJI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="100" aria-label="SHAMIM ISIJI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SHAMIM ISIJI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>SIMBA KAMASH</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="100" aria-label="SIMBA KAMASH JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="SIMBA KAMASH DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JAPHET MULI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JAPHET MULI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>CANZEDENA ANYANGO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="100" aria-label="CANZEDENA ANYANGO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>Benard Nyatuka</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="150" aria-label="Benard Nyatuka JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>ANN KEMUNTO</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="ANN KEMUNTO DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>JOEL EGESA</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="JOEL EGESA DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>BOAZ KOKONYA</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BOAZ KOKONYA DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <td>BENARD NYASIMI</td>
+            <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+            <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI FEB 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI MAR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI APR 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI MAY 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI JUN 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI JUL 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI AUG 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI SEP 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI OCT 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI NOV 2027"></td>
+            <td><input type="number" min="0" step="1" value="0" aria-label="BENARD NYASIMI DEC 2027"></td>
+            <td class="rowTotal">Ksh 0</td>
+            <td class="saved2027">Ksh 0</td>
+            <td class="reward2027">Ksh 0</td>
+            <td class="paymentStatus">PENDING</td>
+          </tr>
+          <tr>
+            <tr>
+    <td>Teleza Ayilo</td>
+    <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+    <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+    <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+    <td><input type="number" min="0" step="1" value="100" aria-label="TELEZA AYILO JAN 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO FEB 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO MAR 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO APR 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO MAY 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO JUN 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO JUL 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO AUG 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO SEP 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO OCT 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO NOV 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="TELEZA AYILO DEC 2027"></td>
+    <td class="rowTotal">Ksh 0</td>
+    <td class="saved2027">Ksh 0</td>
+    <td class="reward2027">Ksh 0</td>
+    <td class="paymentStatus">PENDING</td>
+</tr>
+            <tr>
+    <td>Karen Ayuma</td>
+    <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+    <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+    <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+    <td><input type="number" min="0" step="1" value="100" aria-label="KAREN AYUMA JAN 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA FEB 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA MAR 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA APR 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA MAY 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA JUN 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA JUL 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA AUG 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA SEP 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA OCT 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA NOV 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA DEC 2027"></td>
+    <td class="rowTotal">Ksh 0</td>
+    <td class="saved2027">Ksh 0</td>
+    <td class="reward2027">Ksh 0</td>
+    <td class="paymentStatus">PENDING</td>
+</tr>  
+          <tr style="font-weight:bold;background:#e0f2f1;"><td colspan="16" style="text-align:right;">GRAND TOTAL</td><td id="grandTotal_2027">Ksh 0</td><td id="savedTotal_2027">Ksh 0</td><td id="rewardTotal_2027">Ksh 0</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="contribution-totals-summary">
+      <h3>2027 Contributions — Group Totals</h3>
+      <div class="contribution-total-grid">
+        <div class="contribution-total-card"><span>2025 Retained Savings</span><strong id="summaryPrior2025_2027">Ksh 0</strong></div>
+        <div class="contribution-total-card"><span>2026 Retained Savings</span><strong id="summaryOpening2027">Ksh 0</strong></div>
+        <div class="contribution-total-card total-highlight"><span>2027 Opening Balance (2025 + 2026)</span><strong id="summaryOpeningCombined2027">Ksh 0</strong></div>
+        <div class="contribution-total-card"><span>2027 Contributions Total</span><strong id="summaryContributions2027">Ksh 0</strong></div>
+        <div class="contribution-total-card total-highlight"><span>Total Savings (2025 + 2026 + 2027)</span><strong id="summaryGrand2027">Ksh 0</strong></div>
+        <div class="contribution-total-card saved-highlight"><span>Saved 2027 After Reward</span><strong id="summarySaved2027">Ksh 0</strong></div>
+        <div class="contribution-total-card reward-highlight"><span>Total Reward Back</span><strong id="summaryReward2027">Ksh 0</strong></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin-top:12px;">All 22 member rows and 2027 monthly contribution amounts are hardcoded directly in this HTML. Edit each monthly input's value attribute (for example, value="100"). The 2025 and 2026 retained balances are carried forward automatically.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ffMonths = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const ffMoney = n => "Ksh " + Math.round(Number(n)||0).toLocaleString("en-KE");
+
+  window.open2027Popup = function(){
+    initialize2027Table();
+    document.getElementById("popup2027").style.display = "block";
+  };
+  window.close2027Popup = function(){
+    document.getElementById("popup2027").style.display = "none";
+  };
+
+  function initialize2027Table(){
+    const body = document.getElementById("table2027Body");
+    if (!body) return;
+
+    // Include every member found in any annual register, without silently
+    // omitting members who are absent from one particular year's table.
+    const sourceTables = ["table2025", "table2026", "table2027"];
+    const memberMap = new Map();
+
+    // Explicit 2026 register supplied for the 2027 register.
+    // Samuel Oyugi is intentionally excluded as requested.
+    const supplied2026Members = [
+      "BONIFACE CHELLUGET",
+      "FAITH MOKOGI",
+      "HILDA ODERO",
+      "SHALIK SHIVERENGE",
+      "JULIUS KEBASO",
+      "JACKIENYARANGI",
+      "KEPHA MOMANYI",
+      "CLAUDIA MORAA",
+      "ELIZABETH SHIUNDU",
+      "LILIAN KERUBO",
+      "DEFTERS PHOLIUS",
+      "NELLY KARIMI",
+      "IZOH",
+      "SHAMIM ISIJI",
+      "SIMBA KAMASH",
+      "JAPHET MULI",
+      "CANZEDENA ANYANGO",
+      "Benard Nyatuka",
+      "ANN KEMUNTO",
+      "JOEL EGESA",
+      "BOAZ KOKONYA",
+      "BENARD NYASIMI"
+    ];
+    supplied2026Members.forEach(name => memberMap.set(name.toUpperCase(), name));
+
+    sourceTables.forEach(id => {
+      document.querySelectorAll("#" + id + " tbody tr").forEach(row => {
+        const name = row.cells[0]?.textContent.trim().replace(/\s+/g, " ") || "";
+        if (!name || /grand total/i.test(name)) return;
+        const key = name.toUpperCase();
+        // Samuel Oyugi has exited and must not be added to the 2027 register.
+        if (key === "SAMUEL OYUGI") return;
+        if (!memberMap.has(key)) memberMap.set(key, name);
+      });
+    });
+
+    Array.from(body.rows).forEach(row => {
+      if ((row.cells[0]?.textContent || "").trim().replace(/\s+/g, " ").toUpperCase() === "SAMUEL OYUGI") row.remove();
+    });
+
+    const findRow = (tableId, name) => Array.from(document.querySelectorAll("#" + tableId + " tbody tr"))
+      .find(row => (row.cells[0]?.textContent || "").trim().replace(/\s+/g, " ").toUpperCase() === name.toUpperCase());
+    const readMoney = value => Math.max(0, Number(String(value || "0").replace(/[^0-9.-]/g, "")) || 0);
+
+    if (typeof window.calculate2025 === "function") window.calculate2025();
+    if (typeof window.calculate2026 === "function") window.calculate2026();
+
+    // The 2027 member rows are hardcoded directly in the HTML.
+    // This function only refreshes carry-forward balances and calculations.
+
+    // 2025 retained savings and 2026 retained savings are shown separately.
+    // The 2027 opening/cumulative balance is their sum, as agreed.
+    Array.from(body.rows).forEach(row => {
+      const name = row.cells[0]?.textContent.trim();
+      if (!name || /grand total/i.test(name)) return;
+      const priorRow = findRow("table2025", name);
+      const currentRow = findRow("table2026", name);
+      const prior = readMoney(priorRow?.querySelector(".saved2025")?.textContent);
+      const carried2026 = readMoney(currentRow?.querySelector(".saved2026")?.textContent);
+      if (row.cells[1]) row.cells[1].textContent = ffMoney(prior);
+      const openingInput = row.querySelector("input[data-opening-balance]");
+      if (openingInput) openingInput.value = carried2026;
+    });
+    calculate2027();
+  }
+
+  window.calculate2027 = function(){
+    const table = document.getElementById("table2027");
+    if (!table) return;
+    let prior2025Total=0, openingTotal=0, contributionTotal=0, grand=0, savedTotal=0, rewardTotal=0;
+    table.querySelectorAll("tbody tr").forEach(row => {
+      const name = row.cells[0]?.textContent.trim() || "";
+      const inputs = row.querySelectorAll("input[type='number']");
+      const totalCell = row.querySelector(".rowTotal");
+      const savedCell = row.querySelector(".saved2027");
+      const rewardCell = row.querySelector(".reward2027");
+      const statusCell = row.querySelector(".paymentStatus");
+      if (!totalCell || inputs.length !== 13 || /grand total/i.test(name)) return;
+      const prior2025 = Math.max(0, Number(String(row.cells[1]?.textContent || "0").replace(/[^0-9.-]/g,"")) || 0);
+      const retained2026 = Math.max(0, Number(inputs[0].value)||0);
+      let contributions=0, activeMonths=0;
+      for(let i=1;i<=12;i++){
+        const v=Math.max(0,Number(inputs[i].value)||0);
+        contributions+=v;
+        if(v>0) activeMonths++;
+      }
+      // Rewards apply only to the current year's monthly contributions.
+      let rate=0;
+      if(contributions>=1500 && activeMonths>=6) rate=0.70;
+      else if(contributions>=1000) rate=0.30;
+      const reward=Math.round(contributions*rate);
+      const openingBalance=prior2025+retained2026;
+      const saved2027=contributions-reward;
+      const cumulativeClosingBalance=openingBalance+saved2027;
+      const openingCell=row.querySelector(".openingTotal2027");
+      if(openingCell) openingCell.textContent=ffMoney(openingBalance);
+      // TOTAL is the cumulative closing balance; SAVED 2027 AFTER REWARD
+      // contains only the net savings made during 2027.
+      totalCell.textContent=ffMoney(cumulativeClosingBalance);
+      if(savedCell) savedCell.textContent=ffMoney(saved2027);
+      if(rewardCell) rewardCell.textContent=ffMoney(reward);
+      if(statusCell){
+        if(contributions>=1500) statusCell.textContent="🟢 YOU ARE ELIGIBLE";
+        else if(contributions>=1000) statusCell.textContent="🟡 YOU ARE PARTIALLY ELIGIBLE";
+        else if(contributions>0) statusCell.textContent="🔴 YOU ARE NOT ELIGIBLE";
+        else statusCell.textContent="⚪ NO SAVINGS YET";
+      }
+      if(name.toUpperCase().replace(/\s+/g," ")!=="BONIFACE CHELLUGET"){
+        prior2025Total+=prior2025; openingTotal+=retained2026; contributionTotal+=contributions;
+        grand+=cumulativeClosingBalance;
+        savedTotal+=saved2027; rewardTotal+=reward;
+      }
+    });
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=ffMoney(v);};
+    set("grandTotal_2027",grand); set("savedTotal_2027",savedTotal); set("rewardTotal_2027",rewardTotal);
+    set("summaryPrior2025_2027",prior2025Total); set("summaryOpening2027",openingTotal); set("summaryOpeningCombined2027",prior2025Total+openingTotal); set("summaryContributions2027",contributionTotal);
+    set("summaryGrand2027",grand); set("summarySaved2027",savedTotal); set("summaryReward2027",rewardTotal);
+  };
+
+  // Keep the carry-forward columns and all summaries live when prior-year
+  // contribution figures are edited by an administrator.
+  document.addEventListener("input", e => {
+    if(e.target.matches("#table2025 input[type='number'], #table2026 input[type='number']")){
+      if(typeof window.calculate2025 === "function") window.calculate2025();
+      if(typeof window.calculate2026 === "function") window.calculate2026();
+      initialize2027Table();
+    }
+    if(e.target.matches("#table2027 input[type='number']:not([data-opening-balance])")) calculate2027();
+  });
+  document.addEventListener("change", e => {
+    if(e.target.matches("#table2025 input[type='number'], #table2026 input[type='number']")){
+      if(typeof window.calculate2025 === "function") window.calculate2025();
+      if(typeof window.calculate2026 === "function") window.calculate2026();
+      initialize2027Table();
+    }
+  });
+
+  window.download2027TablePDF = async function(){
+    initialize2027Table();
+    if(!window.jspdf || !window.jspdf.jsPDF){ alert("PDF library is not available. Please refresh and try again."); return; }
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a3",compress:true});
+    if(typeof doc.autoTable!=="function"){alert("PDF table extension is not available. Please refresh and try again.");return;}
+    const table=document.getElementById("table2027");
+    const head=[Array.from(table.querySelectorAll("thead th")).map(c=>c.innerText.trim().replace(/\s+/g," "))];
+    const body=Array.from(table.querySelectorAll("tbody tr")).map(row=>Array.from(row.cells).map(cell=>{
+      const input=cell.querySelector("input");
+      return (input?input.value:cell.innerText).trim().replace(/\s+/g," ");
+    }));
+    doc.setFont("helvetica","bold"); doc.setFontSize(18); doc.text("FUTURE FINDERS CHAMA GROUP",doc.internal.pageSize.getWidth()/2,12,{align:"center"});
+    doc.setFontSize(12); doc.text("2027 CONTRIBUTIONS & SAVINGS REPORT",doc.internal.pageSize.getWidth()/2,19,{align:"center"});
+    doc.autoTable({head,body,startY:25,theme:"grid",styles:{fontSize:7,cellPadding:1.7,overflow:"linebreak"},headStyles:{fillColor:[9,89,91]},margin:{left:8,right:8}});
+    doc.save("Future_Finders_2027_Contributions.pdf");
+  };
+
+  // Build after the existing 2026 calculator has populated its carry-forward values.
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>{ if(typeof window.calculate2026==="function") window.calculate2026(); initialize2027Table(); });
+  else { if(typeof window.calculate2026==="function") window.calculate2026(); initialize2027Table(); }
+})();
+</script>
+
 
 <style>
 
@@ -26036,7 +26700,7 @@ async function downloadIndividualSavingsReportsPDF() {
       merryGoRoundTracker.style.setProperty('visibility','visible','important');
       merryGoRoundTracker.style.setProperty('width','100%','important');
       panes['merry-go-round'].appendChild(merryGoRoundTracker);
-      if(typeof window.ffMGRShowTab==='function')window.ffMGRShowTab('weekly');
+      if(typeof window.ffMGRShowTab==='function')window.ffMGRShowTab('data');
     }
     if(registrationFees){registrationFees.hidden=false;registrationFees.style.setProperty('display','block','important');panes['registration-fees'].appendChild(registrationFees);}
     if(interestDistribution){
@@ -29734,29 +30398,29 @@ const WEEKLY=['Faith','George','Julias','Boniface','Shalik','Kepha','Japheth','N
 // '2026-12-13': {'Faith Mokogi':'2026-12-07T07:45:00+03:00','George':'2026-12-08T09:15:00+03:00'}
 // The Sunday date is the cycle key; payments after Monday 8:00 a.m. attract KSh 30.
 const WEEKLY_HARDCODED_PAID = {
-  // Round 5 — Sunday, 13 December 2026. Only members marked with ✅ in Admin's supplied list are recorded as paid.
+  // Round 5 — 13 December 2026. These are the 21 payments supplied and confirmed by Admin.
   '2026-12-13': {
-    'Faith':'2026-12-13T00:00:00+03:00',
-    'George':'2026-12-13T00:00:00+03:00',
-    'Julias':'2026-12-13T00:00:00+03:00',
-    'Boniface':'2026-12-13T00:00:00+03:00',
-    'Shalik':'2026-12-13T00:00:00+03:00',
-    'Kepha':'2026-12-13T00:00:00+03:00',
-    'Japheth':'2026-12-13T00:00:00+03:00',
-    'Japhet 2':'2026-12-13T00:00:00+03:00',
-    'Nancy':'2026-12-13T00:00:00+03:00',
-    'Benard':'2026-12-13T00:00:00+03:00',
-    'Julias 2':'2026-12-13T00:00:00+03:00',
-    'Carren':'2026-12-13T00:00:00+03:00',
-    'Damian':'2026-12-13T00:00:00+03:00',
-    'Tess':'2026-12-13T00:00:00+03:00',
-    'Vannessa':'2026-12-13T00:00:00+03:00',
-    'Kamash':'2026-12-13T00:00:00+03:00',
-    'Kerubo':'2026-12-13T00:00:00+03:00',
-    'Nyarangi':'2026-12-13T00:00:00+03:00',
-    'Sarah':'2026-12-14T07:59:59+03:00',
-    'Esther Obegi':'2026-12-14T08:00:01+03:00',
-    'Hannah':'2026-12-14T00:00:00+03:00'
+    'Faith':'2026-12-13T12:00:00+03:00',
+    'George':'2026-12-13T12:00:00+03:00',
+    'Julias':'2026-12-13T12:00:00+03:00',
+    'Boniface':'2026-12-13T12:00:00+03:00',
+    'Shalik':'2026-12-13T12:00:00+03:00',
+    'Kepha':'2026-12-13T12:00:00+03:00',
+    'Japheth':'2026-12-13T12:00:00+03:00',
+    'Nyarangi':'2026-12-13T12:00:00+03:00',
+    'Nancy':'2026-12-13T12:00:00+03:00',
+    'Hannah':'2026-12-14T12:00:00+03:00',
+    'Benard':'2026-12-13T12:00:00+03:00',
+    'Japhet 2':'2026-12-13T12:00:00+03:00',
+    'Esther Obegi':'2026-12-14T12:00:00+03:00',
+    'Julias 2':'2026-12-13T12:00:00+03:00',
+    'Carren':'2026-12-13T12:00:00+03:00',
+    'Damian':'2026-12-13T12:00:00+03:00',
+    'Tess':'2026-12-13T12:00:00+03:00',
+    'Sarah':'2026-12-14T12:00:00+03:00',
+    'Vannessa':'2026-12-13T12:00:00+03:00',
+    'Kamash':'2026-12-13T12:00:00+03:00',
+    'Kerubo':'2026-12-13T12:00:00+03:00'
   }
 };
 // PERMANENT HARDCODED LEDGER: verified receipts supplied by Admin.
@@ -29766,11 +30430,27 @@ const WEEKLY_HARDCODED_PAID = {
 const FF_MGR_PUBLISHED_RECEIPTS = [
  {id:'FFC-MGR-C-W-20261210-BONIFACE',member:'BONIFACE',cycle:'2026-12-10',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-10T14:29:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
  {id:'FFC-MGR-C-W-20261210-BERNARD',member:'Bernard',cycle:'2026-12-10',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-08T16:30:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
- {id:'FFC-MGR-C-W-20261213-KERUBO',member:'Kerubo',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-10T14:43:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
- {id:'FFC-MGR-C-W-20261213-NYARANGI',member:'Nyarangi',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T00:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
- {id:'FFC-MGR-C-W-20261213-SARAH',member:'Sarah',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-14T07:59:59+03:00',receivedTimeNote:'14/12/2026 — before 8:00 a.m. (exact time not supplied)',status:'PAID — PAYMENT ACKNOWLEDGED'},
- {id:'FFC-MGR-C-W-20261213-ESTHEROBEGI',member:'Esther Obegi',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:30,total:330,receivedAt:'2026-12-14T08:00:01+03:00',receivedTimeNote:'14/12/2026 — after 8:00 a.m. (exact time not supplied)',status:'PAID — PAYMENT ACKNOWLEDGED'},
- {id:'FFC-MGR-C-W-20261213-HANNAH',member:'Hannah',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:30,total:330,receivedAt:'2026-12-14T00:00:00+03:00',receivedTimeNote:'14/12/2026 — payment recorded by Admin; exact time not supplied',status:'KSh 300 CONTRIBUTION PAID — KSh 30 FINE UNPAID'}
+ {id:'FFC-MGR-C-W-20261213-FAITH',member:'Faith',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-GEORGE',member:'George',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-JULIAS',member:'Julias',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-BONIFACE',member:'Boniface',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-SHALIK',member:'Shalik',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-KEPHA',member:'Kepha',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-JAPHETH',member:'Japheth',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-NYARANGI',member:'Nyarangi',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-NANCY',member:'Nancy',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-HANNAH',member:'Hannah',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-14T12:00:00+03:00',receivedTimeNote:"14/12/2026 — exact time not supplied",status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-BENARD',member:'Benard',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-JAPHET2',member:'Japhet 2',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-ESTHEROBEGI',member:'Esther Obegi',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:30,total:330,receivedAt:'2026-12-14T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-JULIAS2',member:'Julias 2',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-CARREN',member:'Carren',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-DAMIAN',member:'Damian',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-TESS',member:'Tess',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-SARAH',member:'Sarah',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-14T12:00:00+03:00',receivedTimeNote:"14/12/2026 — exact time not supplied",status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-VANNESSA',member:'Vannessa',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-KAMASH',member:'Kamash',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'},
+ {id:'FFC-MGR-C-W-20261213-KERUBO',member:'Kerubo',cycle:'2026-12-13',category:'Weekly Merry-Go-Round',amount:300,fine:0,total:300,receivedAt:'2026-12-13T12:00:00+03:00',status:'PAID — PAYMENT ACKNOWLEDGED'}
 ];
 // Permanent Admin payout record carried forward from the hardcoded-rows index.
 // Faith Mokogi received KSh 6,250 on 14 December 2026 for the 13 December weekly round.
@@ -29780,7 +30460,7 @@ const FF_MGR_PUBLISHED_PAYOUTS = [
 // Permanent published weekly report snapshot: generated from the hardcoded Round 5 paid register above.
 // The report remains reproducible after browser storage is cleared or the site is opened on another device.
 const FF_MGR_PUBLISHED_WEEKLY_REPORTS = [
- {cycle:'2026-12-13',title:'Round 5 — Sunday Weekly Merry-Go-Round',payoutReceipt:'FFC-MGR-W-20261213-MXNLWYMO',payoutRecipient:'Faith',grossPayout:6300,transactionFee:50,netPayout:6250,payoutDate:'2026-12-14',status:'PAID'}
+ {cycle:'2026-12-13',title:'Round 5 — Sunday Weekly Merry-Go-Round',paidMembers:21,unpaidMembers:0,baseContributions:6300,lateFines:30,totalReceived:6330,payoutReceipt:'FFC-MGR-W-20261213-MXNLWYMO',payoutRecipient:'Faith',grossPayout:6300,transactionFee:50,netPayout:6250,payoutDate:'2026-12-14',status:'CLOSED — PERMANENT ARCHIVE'}
 ];
 const LOGO='https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/FUTURE%20FINDERS%20LOGO.jpeg';
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29851,15 +30531,33 @@ function ffMGRRenderPayoutLedger(){
  const rows=(d.payoutHistory||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.recordedAt||'').localeCompare(String(a.recordedAt||'')));
  const active=rows.filter(x=>!x.deleted),deleted=rows.filter(x=>x.deleted);
  const head='<table style="width:100%;min-width:900px;border-collapse:collapse;font-size:12px"><thead style="background:#123d73;color:#fff"><tr><th style="padding:9px">Date</th><th>Category</th><th>Round / Cycle</th><th>Recipient</th><th>Gross payout</th><th>Fee</th><th>Net received</th><th>Reference</th><th>Actions</th></tr></thead><tbody>';
- const row=x=>'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:8px">'+esc(x.date||'—')+'</td><td>'+((x.type||'weekly')==='weekly'?'Weekly':'Monthly')+'</td><td>'+esc(x.cycle||'—')+'</td><td><b>'+esc(x.member||'—')+'</b></td><td>'+money(x.amount)+'</td><td>'+money(x.transactionFee??50)+'</td><td>'+money(x.netAmount??Math.max(0,(Number(x.amount)||0)-50))+'</td><td>'+esc(x.reference||'—')+'</td><td>'+(x.deleted?'<button type="button" onclick="ffMGRRestorePayout(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#166534;color:#fff;border:0;border-radius:6px">↩ Restore</button> <button type="button" onclick="ffMGRDeletePayoutPermanently(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#991b1b;color:#fff;border:0;border-radius:6px">Delete completely</button>':'<button type="button" onclick="ffMGREditPayout(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#1d4ed8;color:#fff;border:0;border-radius:6px">✏ Edit</button> <button type="button" onclick="ffMGRDeletePayoutRecord(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#b91c1c;color:#fff;border:0;border-radius:6px">🗑 Delete</button>')+'</td></tr>';
+ const row=x=>{const permanent=x.source==='published-admin-ledger';const receipt='<button type="button" onclick="ffMGRDownloadPayoutReceiptById(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 9px;background:#123d73;color:#fff;border:0;border-radius:6px;font-weight:700">⬇ PDF receipt</button>';const actions=permanent?receipt+' <span style="display:inline-block;padding:5px 7px;border-radius:6px;background:#dcfce7;color:#166534;font-weight:800">PERMANENT</span>':(x.deleted?'<button type="button" onclick="ffMGRRestorePayout(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#166534;color:#fff;border:0;border-radius:6px">↩ Restore</button> <button type="button" onclick="ffMGRDeletePayoutPermanently(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#991b1b;color:#fff;border:0;border-radius:6px">Delete completely</button>':receipt+' <button type="button" onclick="ffMGREditPayout(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#1d4ed8;color:#fff;border:0;border-radius:6px">✏ Edit</button> <button type="button" onclick="ffMGRDeletePayoutRecord(&quot;'+esc(x.id)+'&quot;)" style="padding:6px 8px;background:#b91c1c;color:#fff;border:0;border-radius:6px">🗑 Delete</button>');return '<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:8px">'+esc(x.date||'—')+'</td><td>'+((x.type||'weekly')==='weekly'?'Weekly':'Monthly')+'</td><td>'+esc(x.cycle||'—')+'</td><td><b>'+esc(x.member||'—')+'</b></td><td>'+money(x.amount)+'</td><td>'+money(x.transactionFee??50)+'</td><td>'+money(x.netAmount??Math.max(0,(Number(x.amount)||0)-50))+'</td><td>'+esc(x.reference||'—')+'</td><td>'+actions+'</td></tr>';};
  host.innerHTML='<h4 style="margin:0 0 7px;color:#166534">Active payout records ('+active.length+')</h4>'+head+(active.map(row).join('')||'<tr><td colspan="9" style="padding:12px">No payout records yet.</td></tr>')+'</tbody></table>'+(deleted.length?'<h4 style="margin:16px 0 7px;color:#9a3412">Deleted payout records — recoverable ('+deleted.length+')</h4>'+head+deleted.map(row).join('')+'</tbody></table>':'');
 }
+window.ffMGRDownloadPayoutReceiptById=async function(id){
+ const permanent=FF_MGR_PUBLISHED_PAYOUTS.find(x=>x.receiptNo===id);
+ const d=load(),record=(d.payoutHistory||[]).find(x=>x.id===id);
+ const p=permanent||record;
+ if(!p)return alert('The payout receipt record could not be found.');
+ const type=p.type||'weekly',cycle=p.cycle;
+ if(!cycle)return alert('This payout record has no cycle date.');
+ const round=load()[type]?.[cycle];
+ if(!round?.payout||round.payout.deleted){
+   if(permanent){
+     const restored=load();restored[type][cycle]=restored[type][cycle]||{contributions:{},payout:null};
+     restored[type][cycle].payout={...permanent,type,cycle,deleted:false};
+     restored[type][cycle]._payoutAdminOverride=true;
+     save(restored);
+   }else return alert('This payout is currently deleted. Restore it before downloading.');
+ }
+ await window.ffMGRDownloadReceipt(type,cycle);
+};
 window.ffMGRRenderPayoutLedger=ffMGRRenderPayoutLedger;
 window.ffMGRTogglePayoutLedger=function(){const box=document.getElementById('ffMGRPayoutLedger');if(!box)return;box.hidden=!box.hidden;if(!box.hidden)ffMGRRenderPayoutLedger();};
-window.ffMGREditPayout=function(id){const d=load(),p=d.payoutHistory.find(x=>x.id===id);if(!p||p.deleted)return;const member=prompt('Edit payout recipient:',p.member||'');if(member===null)return;if(!member.trim())return alert('Recipient name cannot be blank.');const amountText=prompt('Edit gross payout amount (KSh):',String(p.amount));if(amountText===null)return;const amount=Number(amountText);if(!(amount>50))return alert('Enter an amount greater than KSh 50.');const date=prompt('Edit payment date (YYYY-MM-DD):',p.date||'');if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date.trim()))return alert('Enter the date in YYYY-MM-DD format.');const reference=prompt('Edit payment reference / notes:',p.reference||'');if(reference===null)return;p.member=member.trim();p.amount=amount;p.transactionFee=50;p.netAmount=amount-50;p.date=date.trim();p.reference=reference.trim();p.editedAt=new Date().toISOString();const round=d[p.type||'weekly']?.[p.cycle];if(round?.payout?.receiptNo===p.receiptNo||round?.payout?.receiptNo===p.id){round.payout={...round.payout,...p};round._payoutAdminOverride=true;}save(d);ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();alert('Payout record updated.');};
-window.ffMGRDeletePayoutRecord=function(id){const d=load(),p=d.payoutHistory.find(x=>x.id===id);if(!p||p.deleted)return;if(!confirm('Move this payout record to Deleted Payouts? The record can be restored later.'))return;p.deleted=true;p.deletedAt=new Date().toISOString();const round=d[p.type||'weekly']?.[p.cycle];if(round?.payout&&(round.payout.receiptNo===p.receiptNo||round.payout.receiptNo===p.id)){round.payout.deleted=true;round._payoutAdminOverride=true;}save(d);ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();};
+window.ffMGREditPayout=function(id){const d=load(),p=d.payoutHistory.find(x=>x.id===id);if(!p||p.deleted)return;if(p.source==='published-admin-ledger')return alert('This is a permanent published receipt. It cannot be edited; corrections must be added as a new audited record.');const member=prompt('Edit payout recipient:',p.member||'');if(member===null)return;if(!member.trim())return alert('Recipient name cannot be blank.');const amountText=prompt('Edit gross payout amount (KSh):',String(p.amount));if(amountText===null)return;const amount=Number(amountText);if(!(amount>50))return alert('Enter an amount greater than KSh 50.');const date=prompt('Edit payment date (YYYY-MM-DD):',p.date||'');if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date.trim()))return alert('Enter the date in YYYY-MM-DD format.');const reference=prompt('Edit payment reference / notes:',p.reference||'');if(reference===null)return;p.member=member.trim();p.amount=amount;p.transactionFee=50;p.netAmount=amount-50;p.date=date.trim();p.reference=reference.trim();p.editedAt=new Date().toISOString();const round=d[p.type||'weekly']?.[p.cycle];if(round?.payout?.receiptNo===p.receiptNo||round?.payout?.receiptNo===p.id){round.payout={...round.payout,...p};round._payoutAdminOverride=true;}save(d);ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();alert('Payout record updated.');};
+window.ffMGRDeletePayoutRecord=function(id){const d=load(),p=d.payoutHistory.find(x=>x.id===id);if(!p||p.deleted)return;if(p.source==='published-admin-ledger')return alert('This is a permanent published receipt and cannot be deleted.');if(!confirm('Move this payout record to Deleted Payouts? The record can be restored later.'))return;p.deleted=true;p.deletedAt=new Date().toISOString();const round=d[p.type||'weekly']?.[p.cycle];if(round?.payout&&(round.payout.receiptNo===p.receiptNo||round.payout.receiptNo===p.id)){round.payout.deleted=true;round._payoutAdminOverride=true;}save(d);ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();};
 window.ffMGRDeletePayoutPermanently=function(id){
- const d=load(),p=d.payoutHistory.find(x=>x.id===id);if(!p||!p.deleted)return alert('Move the payout to Deleted Payouts before permanently deleting it.');
+ const d=load(),p=d.payoutHistory.find(x=>x.id===id);if(p?.source==='published-admin-ledger')return alert('This is a permanent published receipt and cannot be deleted.');if(!p||!p.deleted)return alert('Move the payout to Deleted Payouts before permanently deleting it.');
  if(!confirm('Permanently delete this payout and its recoverable history? This cannot be undone.'))return;
  d.permanentlyDeletedPayoutIds=d.permanentlyDeletedPayoutIds||[];if(!d.permanentlyDeletedPayoutIds.includes(id))d.permanentlyDeletedPayoutIds.push(id);
  d.payoutHistory=d.payoutHistory.filter(x=>x.id!==id);
@@ -29876,8 +30574,14 @@ window.ffMGRRefreshFinancials=function(){
 };
 function setStatus(type,msg){const el=document.getElementById(type==='weekly'?'ffMGRWeeklyStatus':'ffMGRMonthlyStatus');if(el)el.textContent=msg}
 function fillSelect(id,names){const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Select member</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');if(names.includes(old))el.value=old}
-window.ffMGRShowTab=function(which){const w=document.getElementById('ffMGRWeeklyPanel'),m=document.getElementById('ffMGRMonthlyPanel');if(w)w.hidden=which!=='weekly';if(m)m.hidden=which!=='monthly';};
-window.ffMGRRenderWeekly=function(){const k=key('weekly'),d=ensure('weekly',k),rec=d.weekly[k],host=document.getElementById('ffMGRWeeklyTable');if(!host)return;const cutoff=weeklyCutoff(k);const rows=WEEKLY.map((name,i)=>{const r=rec.contributions[name]||{};const late=!!r.paidAt&&new Date(r.paidAt)>cutoff;return '<tr><td>'+(i+1)+'</td><td><b>'+esc(name)+'</b></td><td>'+ (r.paidAt?'<span style="color:#166534;font-weight:800">PAID</span>':'<span style="color:#b45309">Pending</span>')+'</td><td>'+ (r.paidAt?esc(new Date(r.paidAt).toLocaleDateString('en-GB')):'—')+'</td><td style="color:'+(late?'#b91c1c':'#166534')+';font-weight:800">'+(late?'KSh 30':'KSh 0')+'</td><td>'+(r.paidAt?'<button type="button" onclick="ffMGRDownloadContributionReceipt(\'weekly\',\''+esc(k)+'\',\''+esc(name).replace(/'/g,"\\'")+'\')" style="padding:6px 9px;background:#123d73;color:white;border:0;border-radius:6px">⬇ Receipt</button> <button type="button" onclick="ffMGRUndoContribution(\'weekly\',\''+esc(name).replace(/'/g,"\\'")+'\')">Undo</button>':'<label style="font-size:11px">Date and time paid<input type="datetime-local" id="ffMGRWTime'+i+'" value="'+esc(k)+'T08:00" style="display:block;max-width:210px;padding:5px"></label><button type="button" onclick="ffMGRMarkContribution(\'weekly\',\''+esc(name).replace(/'/g,"\\'")+'\','+i+')" style="margin-top:4px;padding:6px 9px;background:#0f766e;color:white;border:0;border-radius:6px">Record KSh 300</button>')+'</td></tr>'}).join('');const paidCount=WEEKLY.filter(n=>!!rec.contributions[n]?.paidAt).length,basePaidTotal=paidCount*300,lateFineTotal=WEEKLY.reduce((sum,n)=>sum+weeklyLateFine(k,rec.contributions[n]?.paidAt),0),paidTotal=basePaidTotal+lateFineTotal,payout=rec.payout;const dash=document.getElementById('ffMGRWeeklyDashboard');if(dash)dash.innerHTML=[['Members',WEEKLY.length],['Paid',paidCount],['Unpaid',WEEKLY.length-paidCount],['Base contributions',money(basePaidTotal)],['Late penalties',money(lateFineTotal)],['Contributions + penalties',money(paidTotal)],['Gross payout',money(payout?.amount||0)],['M-Pesa fee',money(payout?50:0)],['Owner receives',money(payout?Math.max(0,(Number(payout.amount)||0)-50):0)],['Balance after payout & fee',money(paidTotal-(payout?.amount||0))]].map(([a,b])=>'<div style="padding:11px;border:1px solid #dbe5e7;border-radius:9px;background:#f8fafc"><small style="color:#64748b">'+a+'</small><strong style="display:block;font-size:19px;color:#0f766e">'+b+'</strong></div>').join('');host.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:720px"><thead style="background:#115e59;color:white"><tr><th style="padding:9px">No.</th><th>Member</th><th>Contribution</th><th>Date paid</th><th>Late fine</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:#475569">Contributions received after '+esc(new Date(cutoff).toLocaleString())+' attract KSh 30. Total expected contributions: '+money(WEEKLY.length*300)+'.</p>';
+window.ffMGRShowTab=function(which){
+ const ids={data:'ffMGRDownloadDataCentre',weekly:'ffMGRWeeklyPanel',monthly:'ffMGRMonthlyPanel',finance:'ffMGRFinancePanel'};
+ Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el){el.hidden=key!==which;el.style.display=key===which?'block':'none';}});
+ const tabs={data:'ffMGRTabData',weekly:'ffMGRTabWeekly',monthly:'ffMGRTabMonthly',finance:'ffMGRTabFinance'};
+ Object.entries(tabs).forEach(([key,id])=>{const b=document.getElementById(id);if(!b)return;const active=key===which;b.setAttribute('aria-selected',active?'true':'false');b.style.background=active?(key==='data'?'#0f766e':key==='weekly'?'#0f766e':key==='monthly'?'#1d4ed8':'#334155'):'#fff';b.style.color=active?'#fff':(key==='monthly'?'#1d4ed8':key==='finance'?'#334155':'#115e59');b.style.border=active?'2px solid '+(key==='monthly'?'#1d4ed8':key==='finance'?'#334155':'#0f766e'):'1px solid #cbd5e1';});
+ if(which==='data'){try{ffMGRRenderDataCentre();}catch(err){console.error('Download Data Centre render error:',err);const host=document.getElementById('ffMGRDataCentreRows');if(host&&!host.innerHTML.trim())host.innerHTML='<p style="padding:12px;background:#fff7ed;color:#9a3412;border-radius:8px">Archived records could not be refreshed. The published archive links remain available below; please reload the page or contact the administrator.</p>';}}if(which==='finance'){try{ffMGRArrangeWorkspace();const summary=document.getElementById('ffMGRFinancialSummary');const ledgerSection=document.getElementById('ffMGRPayoutLedger')?.parentElement;const sumSlot=document.getElementById('ffMGRFinanceSummarySlot');const paySlot=document.getElementById('ffMGRPayoutRecordsSlot');if(sumSlot){const loading=sumSlot.querySelector('p');if(loading&&/Loading combined weekly and monthly financial position/i.test(loading.textContent||''))loading.remove();}if(paySlot){const loading=paySlot.querySelector('p');if(loading&&/Loading recorded payout history/i.test(loading.textContent||''))loading.remove();}if(summary&&sumSlot&&summary.parentElement!==sumSlot)sumSlot.appendChild(summary);if(ledgerSection&&paySlot&&ledgerSection.parentElement!==paySlot)paySlot.appendChild(ledgerSection);const ledger=document.getElementById('ffMGRPayoutLedger');if(ledger)ledger.hidden=false;ffMGRRefreshFinancials();ffMGRRenderPayoutLedger();}catch(err){console.error('Finance & Payout Records render error:',err);const slot=document.getElementById('ffMGRFinanceSummarySlot');if(slot)slot.innerHTML='<div style="padding:14px;border:1px solid #fecaca;border-radius:9px;background:#fef2f2;color:#991b1b"><b>Finance records could not load.</b><br>Please refresh the page. If this continues, contact the administrator.</div>';}}
+};
+window.ffMGRRenderWeekly=function(){const k=key('weekly'),d=ensure('weekly',k),rec=d.weekly[k],host=document.getElementById('ffMGRWeeklyTable');if(!host)return;const cutoff=weeklyCutoff(k);const rows=WEEKLY.map((name,i)=>{const r=rec.contributions[name]||{};const published=FF_MGR_PUBLISHED_RECEIPTS.find(x=>x.cycle===k&&x.member===name);const fine=published?Number(published.fine||0):Number(r.lateFine??(r.paidAt&&new Date(r.paidAt)>cutoff?30:0));const late=fine>0;return '<tr><td>'+(i+1)+'</td><td><b>'+esc(name)+'</b></td><td>'+ (r.paidAt?'<span style="color:#166534;font-weight:800">PAID</span>':'<span style="color:#b45309">Pending</span>')+'</td><td>'+ (r.paidAt?esc(new Date(r.paidAt).toLocaleDateString('en-GB')):'—')+'</td><td style="color:'+(late?'#b91c1c':'#166534')+';font-weight:800">'+(late?'KSh '+fine:'KSh 0')+'</td><td>'+(r.paidAt?'<button type="button" onclick="ffMGRDownloadContributionReceipt(\'weekly\',\''+esc(k)+'\',\''+esc(name).replace(/'/g,"\\'")+'\')" style="padding:6px 9px;background:#123d73;color:white;border:0;border-radius:6px">⬇ Receipt</button> <button type="button" onclick="ffMGRUndoContribution(\'weekly\',\''+esc(name).replace(/'/g,"\\'")+'\')">Undo</button>':'<label style="font-size:11px">Date and time paid<input type="datetime-local" id="ffMGRWTime'+i+'" value="'+esc(k)+'T08:00" style="display:block;max-width:210px;padding:5px"></label><button type="button" onclick="ffMGRMarkContribution(\'weekly\',\''+esc(name).replace(/'/g,"\\'")+'\','+i+')" style="margin-top:4px;padding:6px 9px;background:#0f766e;color:white;border:0;border-radius:6px">Record KSh 300</button>')+'</td></tr>'}).join('');const paidCount=WEEKLY.filter(n=>!!rec.contributions[n]?.paidAt).length,basePaidTotal=paidCount*300,lateFineTotal=WEEKLY.reduce((sum,n)=>{const pub=FF_MGR_PUBLISHED_RECEIPTS.find(x=>x.cycle===k&&x.member===n);return sum+(pub?Number(pub.fine||0):Number(rec.contributions[n]?.lateFine??weeklyLateFine(k,rec.contributions[n]?.paidAt)))},0),paidTotal=basePaidTotal+lateFineTotal,payout=rec.payout;const dash=document.getElementById('ffMGRWeeklyDashboard');if(dash)dash.innerHTML=[['Members',WEEKLY.length],['Paid',paidCount],['Unpaid',WEEKLY.length-paidCount],['Base contributions',money(basePaidTotal)],['Late penalties',money(lateFineTotal)],['Contributions + penalties',money(paidTotal)],['Gross payout',money(payout?.amount||0)],['M-Pesa fee',money(payout?50:0)],['Owner receives',money(payout?Math.max(0,(Number(payout.amount)||0)-50):0)],['Balance after payout & fee',money(paidTotal-(payout?.amount||0))]].map(([a,b])=>'<div style="padding:11px;border:1px solid #dbe5e7;border-radius:9px;background:#f8fafc"><small style="color:#64748b">'+a+'</small><strong style="display:block;font-size:19px;color:#0f766e">'+b+'</strong></div>').join('');host.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:720px"><thead style="background:#115e59;color:white"><tr><th style="padding:9px">No.</th><th>Member</th><th>Contribution</th><th>Date paid</th><th>Late fine</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:#475569">Contributions received after '+esc(new Date(cutoff).toLocaleString())+' attract KSh 30. Total expected contributions: '+money(WEEKLY.length*300)+'.</p>';
 fillSelect('ffMGRWeekRecipient',WEEKLY);if(!document.getElementById('ffMGRWeekPayoutDate').value)document.getElementById('ffMGRWeekPayoutDate').value=k;if(rec.payout&&!rec.payout.deleted)host.innerHTML+='<p style="margin-top:10px"><b>Recorded payout:</b> '+esc(rec.payout.member)+' — '+money(rec.payout.amount)+' (fee KSh '+(rec.payout.transactionFee??50)+', owner receives '+money(rec.payout.netAmount??Math.max(0,(Number(rec.payout.amount)||0)-50))+') <button type="button" onclick="ffMGRDownloadReceipt(\'weekly\',\''+esc(k)+'\')">Download member receipt again</button></p>';save(d);ffMGRRefreshFinancials();ffMGRRenderPayoutLedger()};
 window.ffMGRMonthChanged=function(){const m=document.getElementById('ffMGRMonthDate').value||'2027-01';const day=document.getElementById('ffMGRMonthInstallment').value||'6';document.getElementById('ffMGRMonthPayoutDate').value=m+'-'+String(day).padStart(2,'0');ffMGRRenderMonthly()};
 window.ffMGRRenderMonthly=function(){const k=key('monthly'),d=ensure('monthly',k),rec=d.monthly[k],host=document.getElementById('ffMGRMonthlyTable');if(!host)return;const names=rec.participants||[];host.innerHTML=names.length?'<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px"><thead style="background:#1e40af;color:white"><tr><th style="padding:9px">No.</th><th>Member</th><th>Contribution</th><th>Received date</th><th>Action</th></tr></thead><tbody>'+names.map((name,i)=>{const r=rec.contributions[name]||{};return '<tr><td>'+(i+1)+'</td><td><b>'+esc(name)+'</b></td><td>'+(r.paidAt?'<b style="color:#166534">PAID — KSh 750</b>':'Pending — KSh 750')+'</td><td>'+(r.paidAt?esc(new Date(r.paidAt).toLocaleDateString()):'—')+'</td><td>'+(r.paidAt?'<button onclick="ffMGRUndoContribution(\'monthly\',\''+esc(name).replace(/'/g,"\\'")+'\')">Undo</button>':'<button onclick="ffMGRMarkContribution(\'monthly\',\''+esc(name).replace(/'/g,"\\'")+'\')" style="padding:6px 9px;background:#1d4ed8;color:white;border:0;border-radius:6px">Record KSh 750</button>')+'</td></tr>'}).join('')+'</tbody></table>':'<p style="padding:12px;background:#eff6ff;border-radius:8px;color:#1e40af">No monthly participants added yet. Add only members who have joined the monthly arrangement.</p>';fillSelect('ffMGRMonthRecipient',names.length?names:membersList());fillSelect('ffMGRMonthlyAddMember',membersList().filter(n=>!names.includes(n)));if(!document.getElementById('ffMGRMonthPayoutDate').value)document.getElementById('ffMGRMonthPayoutDate').value=k.slice(0,10);if(rec.payout&&!rec.payout.deleted)host.innerHTML+='<p style="margin-top:10px"><b>Recorded payout:</b> '+esc(rec.payout.member)+' — '+money(rec.payout.amount)+' (fee KSh '+(rec.payout.transactionFee??50)+', owner receives '+money(rec.payout.netAmount??Math.max(0,(Number(rec.payout.amount)||0)-50))+') <button type="button" onclick="ffMGRDownloadReceipt(\'monthly\',\''+esc(k)+'\')">Download member receipt again</button></p>';save(d);ffMGRRefreshFinancials();ffMGRRenderPayoutLedger()};
@@ -29944,12 +30648,47 @@ window.ffMGRDownloadContributionReceipt=async function(type,k,name){
  doc.save('Future_Finders_MGR_Contribution_Receipt_'+name.replace(/[^a-z0-9]+/gi,'_')+'_'+k+'.pdf');
 };
 window.ffMGRDownloadReceipt=async function(type,k){const d=load(),r=d[type]?.[k];if(!r?.payout||r.payout.deleted)return alert('No active paid payout is recorded for this period.');const p=r.payout,doc=await pdfBase('MERRY-GO-ROUND PAYMENT RECEIPT',type==='weekly'?'Weekly cycle: '+k:'Monthly installment: '+k);let y=62;doc.setTextColor(9,43,75);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('OFFICIAL PAYMENT RECEIPT',14,y);y+=13;const fields=[['Receipt number',p.receiptNo],['Member receiving payment',p.member],['Payment category',type==='weekly'?'Weekly Merry-Go-Round':'Monthly Merry-Go-Round'],['Cycle / installment',k],['Gross payout amount',money(p.amount)],['M-Pesa transaction fee',money(p.transactionFee??50)],['Net amount received by owner',money(p.netAmount??Math.max(0,(Number(p.amount)||0)-50))],['Date paid',p.date],['Payment reference',p.reference||'Not provided'],['Payment status','PAID — PAYMENT ACKNOWLEDGED']];fields.forEach(([a,b])=>{doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(70,85,100);doc.text(a.toUpperCase(),16,y);doc.setFont('helvetica','normal');doc.setTextColor(25,40,55);doc.text(String(b),85,y);y+=10;doc.setDrawColor(225,231,237);doc.line(15,y-4,195,y-4)});y+=12;doc.setFillColor(239,247,242);doc.roundedRect(14,y,182,22,2,2,'F');doc.setTextColor(22,101,52);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('THANK YOU FOR SUPPORTING FUTURE FINDERS CHAMA.',105,y+9,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('This receipt confirms that the payment above has been recorded as paid.',105,y+16,{align:'center'});y+=42;doc.setTextColor(9,43,75);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('AUTHORISED SIGNATORIES',14,y);sign(doc,y+20);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(100,110,120);doc.text('Future Finders Chama Group • Official member copy',105,278,{align:'center'});doc.save('Future_Finders_MGR_Receipt_'+p.member.replace(/[^a-z0-9]+/gi,'_')+'_'+k+'.pdf')};
-window.ffMGRDownloadReport=async function(type){try{const k=key(type),d=load(),r=d[type]?.[k];if(!r)return alert('No records found for this period yet.');const weekly=type==='weekly',title=weekly?'WEEKLY MERRY-GO-ROUND REPORT':'MONTHLY MERRY-GO-ROUND REPORT',doc=await pdfBase(title,weekly?'Sunday cycle: '+k+' | Contribution: KSh 300 | M-Pesa transaction fee: KSh 50 per payout | Late fine: KSh 30 after Monday 8:00 a.m.':'Installment: '+k+' | Contribution: KSh 750 | Monthly total: KSh 1,500');let y=58;doc.setTextColor(9,43,75);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('CONTRIBUTION REGISTER',14,y);y+=8;const rows=(weekly?WEEKLY:(r.participants||[])).map((name,i)=>{const c=r.contributions?.[name]||{};let late=false;if(weekly&&c.paidAt){const cutoff=weeklyCutoff(k);late=new Date(c.paidAt)>cutoff}return [String(i+1),name,c.paidAt?'PAID':'PENDING',c.paidAt?new Date(c.paidAt).toLocaleDateString('en-GB'):'—',weekly?(late?'KSh 30':'KSh 0'):'KSh 0']});if(doc.autoTable){doc.autoTable({startY:y,head:[['No.','Member','Status','Date paid','Fine']],body:rows,theme:'grid',styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:weekly?[17,94,89]:[30,64,175]}});y=doc.lastAutoTable.finalY+12}else{rows.forEach(a=>{doc.setFontSize(7);doc.text(a.join(' | '),14,y);y+=5})}if(weekly){const totalFines=WEEKLY.reduce((sum,name)=>sum+weeklyLateFine(k,r.contributions?.[name]?.paidAt),0);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Total late penalties: '+money(totalFines),14,y);y+=8;doc.text('Contributions including penalties: '+money(rows.filter(a=>a[2]==='PAID').length*300+totalFines),14,y);y+=10;}if(y>235){doc.addPage();y=25}doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(9,43,75);doc.text('PAYOUT DETAILS',14,y);y+=8;const p=r.payout&&!r.payout.deleted?r.payout:null;if(p){doc.setFont('helvetica','normal');doc.setFontSize(9);[['Recipient',p.member],['Gross payout amount',money(p.amount)],['M-Pesa transaction fee',money(p.transactionFee??50)],['Net amount received by owner',money(p.netAmount??Math.max(0,(Number(p.amount)||0)-50))],['Payment date',p.date],['Reference',p.reference||'Not provided'],['Receipt number',p.receiptNo]].forEach(([a,b])=>{doc.setFont('helvetica','bold');doc.text(a+':',16,y);doc.setFont('helvetica','normal');doc.text(String(b),58,y);y+=7})}else{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('No payout has been recorded for this period.',16,y);y+=9}if(y>245){doc.addPage();y=30}y+=12;sign(doc,y);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(100,110,120);doc.text('Generated by Future Finders Chama Group Administration.',105,278,{align:'center'});doc.save('Future_Finders_'+(weekly?'Weekly':'Monthly')+'_MGR_Report_'+k+'.pdf')}catch(e){alert('Could not generate report: '+(e.message||e))}};
+window.ffMGRDownloadReport=async function(type){try{const k=key(type),d=load(),r=d[type]?.[k];if(!r)return alert('No records found for this period yet.');const weekly=type==='weekly',title=weekly?'WEEKLY MERRY-GO-ROUND REPORT':'MONTHLY MERRY-GO-ROUND REPORT',doc=await pdfBase(title,weekly?'Sunday cycle: '+k+' | Contribution: KSh 300 | M-Pesa transaction fee: KSh 50 per payout | Late fine: KSh 30 after Monday 8:00 a.m.':'Installment: '+k+' | Contribution: KSh 750 | Monthly total: KSh 1,500');let y=58;doc.setTextColor(9,43,75);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('CONTRIBUTION REGISTER',14,y);y+=8;const rows=(weekly?WEEKLY:(r.participants||[])).map((name,i)=>{const c=r.contributions?.[name]||{};let fine=0;if(weekly&&c.paidAt){const pub=FF_MGR_PUBLISHED_RECEIPTS.find(x=>x.cycle===k&&x.member===name);fine=pub?Number(pub.fine||0):Number(c.lateFine??(new Date(c.paidAt)>weeklyCutoff(k)?30:0))}return [String(i+1),name,c.paidAt?'PAID':'PENDING',c.paidAt?new Date(c.paidAt).toLocaleDateString('en-GB'):'—',weekly?money(fine):'KSh 0']});if(doc.autoTable){doc.autoTable({startY:y,head:[['No.','Member','Status','Date paid','Fine']],body:rows,theme:'grid',styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:weekly?[17,94,89]:[30,64,175]}});y=doc.lastAutoTable.finalY+12}else{rows.forEach(a=>{doc.setFontSize(7);doc.text(a.join(' | '),14,y);y+=5})}if(weekly){const totalFines=WEEKLY.reduce((sum,name)=>{const pub=FF_MGR_PUBLISHED_RECEIPTS.find(x=>x.cycle===k&&x.member===name);return sum+(pub?Number(pub.fine||0):Number(r.contributions?.[name]?.lateFine??weeklyLateFine(k,r.contributions?.[name]?.paidAt)))},0);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Total late penalties: '+money(totalFines),14,y);y+=8;doc.text('Contributions including penalties: '+money(rows.filter(a=>a[2]==='PAID').length*300+totalFines),14,y);y+=10;}if(y>235){doc.addPage();y=25}doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(9,43,75);doc.text('PAYOUT DETAILS',14,y);y+=8;const p=r.payout&&!r.payout.deleted?r.payout:null;if(p){doc.setFont('helvetica','normal');doc.setFontSize(9);[['Recipient',p.member],['Gross payout amount',money(p.amount)],['M-Pesa transaction fee',money(p.transactionFee??50)],['Net amount received by owner',money(p.netAmount??Math.max(0,(Number(p.amount)||0)-50))],['Payment date',p.date],['Reference',p.reference||'Not provided'],['Receipt number',p.receiptNo]].forEach(([a,b])=>{doc.setFont('helvetica','bold');doc.text(a+':',16,y);doc.setFont('helvetica','normal');doc.text(String(b),58,y);y+=7})}else{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('No payout has been recorded for this period.',16,y);y+=9}if(y>245){doc.addPage();y=30}y+=12;sign(doc,y);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(100,110,120);doc.text('Generated by Future Finders Chama Group Administration.',105,278,{align:'center'});doc.save('Future_Finders_'+(weekly?'Weekly':'Monthly')+'_MGR_Report_'+k+'.pdf')}catch(e){alert('Could not generate report: '+(e.message||e))}};
 window.ffMGRDeletePayout=function(type){const k=key(type),d=ensure(type,k),r=d[type][k];if(!r?.payout)return alert('There is no payout recorded for this period.');const p=(d.payoutHistory||[]).find(x=>x.id===(r.payout.receiptNo||r.payout.id));if(p)return window.ffMGRDeletePayoutRecord(p.id);r.payout.deleted=true;r._payoutAdminOverride=true;save(d);type==='weekly'?ffMGRRenderWeekly():ffMGRRenderMonthly();ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();setStatus(type,'Payout moved to deleted records.');};
-window.ffMGRDownloadWeeklyCSV=function(){const k=key('weekly'),d=ensure('weekly',k),r=d.weekly[k];const lines=[['Round 5 Weekly Chama','Cycle',k],['No.','Member','Status','Contribution KSh','Received date','Late fine KSh']];WEEKLY.forEach((n,i)=>{const c=r.contributions[n]||{};const late=!!c.paidAt&&new Date(c.paidAt)>new Date(k+'T00:00:00').setDate(new Date(k+'T00:00:00').getDate()+1);lines.push([i+1,n,c.paidAt?'PAID':'UNPAID',c.paidAt?300:0,c.paidAt?new Date(c.paidAt).toLocaleDateString('en-GB'):'',late?30:0]);});lines.push([],['Paid out to',r.payout?.member||'Not yet paid'],['Gross payout amount KSh',r.payout?.amount||0],['M-Pesa transaction fee KSh',r.payout?50:0],['Net amount received by owner KSh',r.payout?Math.max(0,(Number(r.payout.amount)||0)-50):0],['Payout date',r.payout?.date||'']);const csv=lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_Round5_Weekly_'+k+'.csv';a.click();URL.revokeObjectURL(url);};
+window.ffMGRDownloadWeeklyCSV=function(){const k=key('weekly'),d=ensure('weekly',k),r=d.weekly[k];const lines=[['Round 5 Weekly Chama','Cycle',k],['No.','Member','Status','Contribution KSh','Received date','Late fine KSh']];WEEKLY.forEach((n,i)=>{const c=r.contributions[n]||{};const pub=FF_MGR_PUBLISHED_RECEIPTS.find(x=>x.cycle===k&&x.member===n);const fine=pub?Number(pub.fine||0):Number(c.lateFine??(c.paidAt&&new Date(c.paidAt)>weeklyCutoff(k)?30:0));lines.push([i+1,n,c.paidAt?'PAID':'UNPAID',c.paidAt?300:0,c.paidAt?new Date(c.paidAt).toLocaleDateString('en-GB'):'',fine]);});lines.push([],['Paid out to',r.payout?.member||'Not yet paid'],['Gross payout amount KSh',r.payout?.amount||0],['M-Pesa transaction fee KSh',r.payout?50:0],['Net amount received by owner KSh',r.payout?Math.max(0,(Number(r.payout.amount)||0)-50):0],['Payout date',r.payout?.date||'']);const csv=lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_Round5_Weekly_'+k+'.csv';a.click();URL.revokeObjectURL(url);};
 window.ffMGRExportBackup=function(){const d=load(),blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),weekly:d.weekly,monthly:d.monthly,hardcodedWeeklyPayments:WEEKLY_HARDCODED_PAID,publishedReceipts:FF_MGR_PUBLISHED_RECEIPTS,publishedPayouts:FF_MGR_PUBLISHED_PAYOUTS,publishedWeeklyReports:FF_MGR_PUBLISHED_WEEKLY_REPORTS},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_MGR_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(url);};
+window.ffMGRDownloadArchivedWeeklyReport=async function(cycle){const input=document.getElementById('ffMGRWeekDate');if(!input)return;const previous=input.value;input.value=cycle;try{await window.ffMGRDownloadReport('weekly');}finally{input.value=previous||'2026-12-20';ffMGRRenderWeekly();}};
+function ffMGRRenderWeeklyArchive(){const host=document.getElementById('ffMGRWeeklyArchiveRows');if(!host)return;const reports=FF_MGR_PUBLISHED_WEEKLY_REPORTS.slice().sort((a,b)=>b.cycle.localeCompare(a.cycle));host.innerHTML=reports.length?'<div style="overflow-x:auto"><table style="width:100%;min-width:790px;border-collapse:collapse;font-size:12px;background:white"><thead style="background:#e2e8f0;color:#123d73"><tr><th style="padding:9px;text-align:left">Weekly cycle</th><th>Paid members</th><th>Unpaid</th><th>Total received</th><th>Report status</th><th>Archived documents</th></tr></thead><tbody>'+reports.map(r=>'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:9px"><b>'+esc(r.title)+'</b><br>'+esc(r.cycle)+'</td><td align="center">'+Number(r.paidMembers||0)+'</td><td align="center">'+Number(r.unpaidMembers||0)+'</td><td align="center"><b>'+money(r.totalReceived||0)+'</b></td><td align="center"><span style="color:#166534;font-weight:800">'+esc(r.status||'ARCHIVED')+'</span></td><td><button type="button" onclick="ffMGRDownloadArchivedWeeklyReport(&quot;'+esc(r.cycle)+'&quot;)" style="padding:6px 9px;border:0;border-radius:6px;background:#123d73;color:white">⬇ PDF report</button> <button type="button" onclick="ffMGRDownloadWeeklyArchiveCSV(&quot;'+esc(r.cycle)+'&quot;)" style="padding:6px 9px;border:0;border-radius:6px;background:#0f766e;color:white">⬇ CSV</button> '+(r.payoutReceipt?'<button type="button" onclick="ffMGRDownloadPayoutReceiptById(&quot;'+esc(r.payoutReceipt)+'&quot;)" style="padding:6px 9px;border:0;border-radius:6px;background:#7c3aed;color:white">⬇ Payout receipt</button>':'<span style="color:#64748b">No payout receipt</span>')+'</td></tr>').join('')+'</tbody></table></div>':'<p>No weekly reports have been archived yet.</p>';}
+window.ffMGRDownloadWeeklyArchiveCSV=function(cycle){const lines=[['Future Finders Chama Group — Weekly Report','Cycle',cycle],['No.','Member','Status','Contribution KSh','Date paid','Late fine KSh']];WEEKLY.forEach((name,i)=>{const x=FF_MGR_PUBLISHED_RECEIPTS.find(r=>r.cycle===cycle&&r.member===name);lines.push([i+1,name,x?'PAID':'UNPAID',x?x.amount:0,x?new Date(x.receivedAt).toLocaleDateString('en-GB'):'',x?x.fine:0]);});const csv=lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_Weekly_Report_'+cycle+'.csv';a.click();URL.revokeObjectURL(url);};
+window.ffMGRDownloadPreviousReceiptsCSV=function(){const rows=FF_MGR_PUBLISHED_RECEIPTS.slice().sort((a,b)=>a.cycle.localeCompare(b.cycle)||a.member.localeCompare(b.member));const lines=[['Future Finders Chama Group — Published Previous Receipt Register'],['Cycle','Member','Receipt number','Contribution KSh','Late fine KSh','Total received KSh','Date received','Status']];rows.forEach(x=>lines.push([x.cycle,x.member,x.id,x.amount,x.fine,x.total,new Date(x.receivedAt).toLocaleDateString('en-GB'),x.status]));const csv=lines.map(row=>row.map(v=>'\"'+String(v??'').replace(/\"/g,'\"\"')+'\"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_All_Previous_Contribution_Receipts.csv';a.click();URL.revokeObjectURL(url);};
+
+ document.addEventListener('toggle',function(e){if(!e.target||!e.target.matches('#ffMGRDataCentreRows details')||!e.target.open)return;const selector=e.target.hasAttribute('data-cycle')?'details[data-cycle]':'details[data-receipts]';document.querySelectorAll('#ffMGRDataCentreRows '+selector).forEach(d=>{if(d!==e.target)d.open=false;});},true);
+function ffMGRRenderDataCentre(){
+ const host=document.getElementById('ffMGRDataCentreRows');if(!host)return;
+ const cycles=[...new Set(FF_MGR_PUBLISHED_RECEIPTS.map(x=>x.cycle))].sort((a,b)=>b.localeCompare(a));
+ const reports=FF_MGR_PUBLISHED_WEEKLY_REPORTS;
+ let html=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px"><div style="flex:1 1 240px"><b style="color:#123d73">Previous records and downloads</b><div style="font-size:12px;color:#64748b;margin-top:3px">Choose one archived week below to open its report, payout receipt and member receipts.</div></div><button type="button" onclick="ffMGRDownloadPreviousReceiptsCSV()" style="padding:9px 12px;border:0;border-radius:7px;background:#0f766e;color:white;font-weight:800">⬇ All previous receipts (CSV)</button><button type="button" onclick="ffMGRExportBackup()" style="padding:9px 12px;border:0;border-radius:7px;background:#334155;color:white;font-weight:800">💾 Full data backup (JSON)</button></div>`;
+ if(!cycles.length)html+='<p style="padding:14px;background:#fff;border:1px solid #e2e8f0;border-radius:9px;color:#64748b">No previous published weekly records are available.</p>';
+ cycles.forEach(cycle=>{
+  const rs=FF_MGR_PUBLISHED_RECEIPTS.filter(x=>x.cycle===cycle),report=reports.find(x=>x.cycle===cycle);
+  html+=`<details data-cycle="${esc(cycle)}" style="margin:9px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fff;overflow:hidden"><summary style="cursor:pointer;list-style-position:inside;padding:13px;background:#f8fafc;color:#123d73;font-weight:900"><span style="display:inline-block;min-width:125px">${report?esc(report.title):'Previous receipt records'}</span><span style="font-size:12px;color:#64748b;font-weight:600"> · ${esc(cycle)} · ${rs.length} receipts${report?' · '+Number(report.paidMembers||0)+' paid · '+money(report.totalReceived||0)+' received':' · PARTIAL ARCHIVE'}</span></summary><div style="padding:12px">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px">${report?`<button type="button" onclick="ffMGRDownloadArchivedWeeklyReport('${cycle}')" style="padding:8px 10px;border:0;border-radius:7px;background:#123d73;color:white;font-weight:800">⬇ Weekly PDF report</button><button type="button" onclick="ffMGRDownloadWeeklyArchiveCSV('${cycle}')" style="padding:8px 10px;border:0;border-radius:7px;background:#0f766e;color:white;font-weight:800">⬇ Weekly CSV</button>`:'<span style="padding:8px 10px;border-radius:7px;background:#fff7ed;color:#9a3412;font-size:12px;font-weight:800">Partial receipt archive — no complete weekly report is published for this date.</span>'}</div>`;
+  if(report&&report.payoutReceipt)html+=`<div style="margin:8px 0;padding:10px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-size:12px"><b>Sunday payout:</b> ${esc(report.payoutRecipient||'')} · Gross ${money(report.grossPayout)} · Fee ${money(report.transactionFee)} · Net ${money(report.netPayout)}</span><button type="button" onclick="ffMGRDownloadPayoutReceiptById('${esc(report.payoutReceipt)}')" style="padding:8px 10px;border:0;border-radius:6px;background:#7c3aed;color:white;font-weight:800">⬇ Payout receipt</button></div>`;
+  html+=`<details data-receipts="${esc(cycle)}" style="margin-top:9px;border:1px solid #e2e8f0;border-radius:8px"><summary style="cursor:pointer;padding:10px;color:#0f766e;font-weight:800">View / download ${rs.length} individual member receipts</summary><div style="overflow-x:auto;padding:0 8px 8px"><table style="width:100%;min-width:620px;border-collapse:collapse;font-size:12px"><thead style="background:#e2e8f0"><tr><th style="padding:8px;text-align:left">Member</th><th>Receipt number</th><th>Total</th><th>Date received</th><th>Download</th></tr></thead><tbody>`;
+  rs.forEach(x=>{html+=`<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:8px">${esc(x.member)}</td><td>${esc(x.id)}</td><td>${money(x.total)}</td><td>${esc(new Date(x.receivedAt).toLocaleDateString('en-GB'))}</td><td><button type="button" onclick="ffMGRDownloadContributionReceipt('weekly','${esc(x.cycle)}','${esc(x.member)}')" style="padding:6px 9px;border:0;border-radius:6px;background:#123d73;color:white">⬇ PDF receipt</button></td></tr>`;});
+  html+='</tbody></table></div></details></div></details>';
+ });
+ host.innerHTML=html;
+}
+
 function nextSunday(){const d=new Date();d.setHours(12,0,0,0);const days=(7-d.getDay())%7||7;d.setDate(d.getDate()+days);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
-function init(){const wd=document.getElementById('ffMGRWeekDate'),wp=document.getElementById('ffMGRWeekPayoutDate'),mp=document.getElementById('ffMGRMonthPayoutDate');if(!wd)return;if(!wd.value)wd.value='2026-12-13';if(!wp.value)wp.value=wd.value;if(!mp.value)mp.value='2027-01-06';ffMGRRenderWeekly();ffMGRRenderMonthly();renderFFMGRPublishedAdminReceipts();ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();}
+function ffMGRArrangeWorkspace(){
+ const finance=document.getElementById('ffMGRFinancePanel'),summary=document.getElementById('ffMGRFinancialSummary'),payoutSection=document.getElementById('ffMGRPayoutLedger')?.parentElement,dc=document.getElementById('ffMGRDownloadDataCentre'),receipts=document.getElementById('ffMGRPublishedReceiptAdmin');
+ const sumSlot=document.getElementById('ffMGRFinanceSummarySlot'),paySlot=document.getElementById('ffMGRPayoutRecordsSlot');
+ // Remove the static loading placeholders once the real panels are mounted.
+ if(sumSlot){const loading=sumSlot.querySelector('p');if(loading&&/Loading combined weekly and monthly financial position/i.test(loading.textContent||''))loading.remove();}
+ if(paySlot){const loading=paySlot.querySelector('p');if(loading&&/Loading recorded payout history/i.test(loading.textContent||''))loading.remove();}
+ if(summary&&sumSlot&&summary.parentElement!==sumSlot)sumSlot.appendChild(summary);
+ if(payoutSection&&paySlot&&payoutSection.parentElement!==paySlot)paySlot.appendChild(payoutSection);
+ if(receipts&&dc&&receipts.parentElement!==dc)dc.appendChild(receipts);
+ const archive=document.getElementById('ffMGRWeeklyReportArchive');if(archive)archive.hidden=true;
+}
+function init(){const wd=document.getElementById('ffMGRWeekDate'),wp=document.getElementById('ffMGRWeekPayoutDate'),mp=document.getElementById('ffMGRMonthPayoutDate');if(!wd)return;if(!wd.value)wd.value='2026-12-20';if(!wp.value)wp.value=wd.value;if(!mp.value)mp.value='2027-01-06';ffMGRArrangeWorkspace();ffMGRRenderWeekly();ffMGRRenderMonthly();ffMGRRenderWeeklyArchive();ffMGRRenderDataCentre();renderFFMGRPublishedAdminReceipts();ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();ffMGRShowTab('data');}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 document.addEventListener('DOMContentLoaded',function(){ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();}); ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();
@@ -29960,10 +30699,11 @@ document.addEventListener('DOMContentLoaded',function(){ffMGRRenderPayoutLedger(
 'use strict';
 const KEY='ff_birthday_register_awards_v1';
 const seed=[
+{name:'Damian Onyango',date:'1995-01-22',phone:'0757167195',notes:'Date of birth added by Admin: 22 January 1995.'},
 {name:'Purity Momanyi',date:'2003-01-09',phone:'0103155480',notes:''},
 {name:'Jacky Nyarangi',date:'2007-02-12',phone:'0790206224',notes:''},{name:'Joel Egesa',date:'2002-02-24',phone:'0768039551',notes:''},
 {name:'Shamim Isiji',date:'2004-03-02',phone:'0725979420',notes:''},{name:'Bernard Nyatuka',date:'2008-04-20',phone:'0788927292',notes:''},
-{name:'Japheth Muli',date:'2002-05-17',phone:'0746989737',notes:''},{name:'Faith Kwamboka',date:'',month:4,phone:'0706918919',notes:'22 May — year to be confirmed. Phone number matched to the member record for Faith Mokogi, confirmed by Admin.'},
+{name:'Japheth Muli',date:'2002-05-17',phone:'0746989737',notes:''},{name:'Faith Kwamboka',date:'1997-05-22',month:4,phone:'0706918919',notes:'Date of birth confirmed by Admin: 22 May 1997. Phone number matched to the member record for Faith Mokogi, confirmed by Admin.'},
 {name:'Edinah Nancy',date:'2003-07-25',phone:'0717684177',notes:'Matched to member record listed as Ednah Nancy.'},
 {name:'Kepha Momanyi',date:'2002-09-08',phone:'0759237482',notes:'Phone number matched to the confirmed member record.'},{name:'Lilian Kerubo',date:'2007-09-15',phone:'0796476808',notes:''},{name:'Canzedena Onyango',date:'2005-09-20',phone:'0716031999',notes:'Member record spells surname Anyango; phone matched by unique first name.'},{name:'Claudia Moraa',date:'2007-09-20',phone:'0741520782',notes:''},
 {name:'Teleza Ayiro',date:'',month:9,phone:'0113456032',notes:'7 October — year to be confirmed. Member record spells surname Ayilo.'},{name:'Hilda Odero',date:'2003-10-12',phone:'0795341320',notes:''},{name:'Simba Kamash 🦁',date:'2003-10-27',phone:'0798577851',notes:''},{name:'Devis Mokaya',date:'2005-10-07',phone:'0717708098',notes:''},
@@ -29975,7 +30715,11 @@ function read(){
  try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.members)&&Array.isArray(x.awards)){
    x.members.forEach(m=>{const old=String(m.name||'').trim().toLowerCase();if(aliases[old])m.name=aliases[old];const phoneByName={'Purity Momanyi':'0103155480','Jacky Nyarangi':'0790206224','Joel Egesa':'0768039551','Shamim Isiji':'0725979420','Bernard Nyatuka':'0788927292','Japheth Muli':'0746989737','Faith Kwamboka':'0706918919','Edinah Nancy':'0717684177','Kepha Momanyi':'0759237482','Lilian Kerubo':'0796476808','Canzedena Onyango':'0716031999','Teleza Ayiro':'0113456032','Hilda Odero':'0795341320','Simba Kamash 🦁':'0798577851','Devis Mokaya':'0717708098','Nelly Karimi':'0757905172','Boniface Chelluget':'0713953004'};if(phoneByName[m.name])m.phone=phoneByName[m.name];});
    const known=new Set(x.members.map(m=>String(m.name||'').trim().toLowerCase()));
-   seed.forEach((m,i)=>{const k=m.name.toLowerCase();if(!known.has(k)){x.members.push({...m,id:'seed-'+i});known.add(k);}else{const found=x.members.find(v=>String(v.name||'').trim().toLowerCase()===k);if(found){if(!found.date&&m.date)found.date=m.date;if(!found.month&&Number.isInteger(m.month))found.month=m.month;if(m.phone)found.phone=m.phone;if(m.notes&&(!found.notes||/year to be confirmed/i.test(found.notes)===false&&/Phone not matched|surname|record listed/i.test(m.notes)))found.notes=m.notes;}}});return x;
+   seed.forEach((m,i)=>{const k=m.name.toLowerCase();if(!known.has(k)){x.members.push({...m,id:'seed-'+i});known.add(k);}else{const found=x.members.find(v=>String(v.name||'').trim().toLowerCase()===k);if(found){if(!found.date&&m.date)found.date=m.date;if(!found.month&&Number.isInteger(m.month))found.month=m.month;if(m.phone)found.phone=m.phone;if(m.notes&&(!found.notes||/year to be confirmed/i.test(found.notes)===false&&/Phone not matched|surname|record listed/i.test(m.notes)))found.notes=m.notes;}}});
+   // Admin-confirmed correction: ensure the saved browser record also receives Faith's verified birth year.
+   const faith=x.members.find(m=>String(m.name||'').trim().toLowerCase()==='faith kwamboka');
+   if(faith){faith.date='1997-05-22';faith.month=4;faith.phone='0706918919';faith.notes='Date of birth confirmed by Admin: 22 May 1997. Phone number matched to the member record for Faith Mokogi, confirmed by Admin.';}
+   return x;
  }}catch(e){}return {members:seed.map((m,i)=>({...m,id:'seed-'+i})),awards:[]};
 }
 let data=read();if(!Number.isFinite(Number(data.targetPerAward)))data.targetPerAward=5000;
@@ -31463,7 +32207,7 @@ window.addEventListener('load',()=>{createShell();renderAdmin();});
     // Rebuild both views after the tracker has been placed in its visible pane.
     if (typeof window.ffMGRRenderWeekly === 'function') window.ffMGRRenderWeekly();
     if (typeof window.ffMGRRenderMonthly === 'function') window.ffMGRRenderMonthly();
-    if (typeof window.ffMGRShowTab === 'function') window.ffMGRShowTab('weekly');
+    if (typeof window.ffMGRShowTab === 'function') window.ffMGRShowTab('data');
     return true;
   }
 
