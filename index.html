@@ -30414,7 +30414,7 @@ img{max-width:100%;height:auto}
 const STORE='ffMerryGoRoundTracker_v1';
 const WEEKLY=['Faith','George','Julias','Boniface','Shalik','Kepha','Japheth','Nyarangi','Nancy','Hannah','Benard','Japhet 2','Esther Obegi','Julias 2','Carren','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
 // Confirmed Monthly Chama roster. The numbered entries distinguish members holding two slots; serial numbers are NOT payout-order assignments.
-const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy'];
+const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Cornelius Akolo'];
 // HARD-CODE WEEKLY CONTRIBUTIONS HERE BEFORE PUBLISHING.
 // Example (replace with verified payments only):
 // '2026-12-13': {'Faith Mokogi':'2026-12-07T07:45:00+03:00','George':'2026-12-08T09:15:00+03:00'}
@@ -30519,8 +30519,15 @@ function ensure(type,k){
  const d=load();d[type]=d[type]||{};
  if(!d[type][k])d[type][k]=type==='weekly'?{contributions:{},payout:null}:{participants:[],contributions:{},payout:null};
  if(type==='monthly'&&!d[type][k].monthlyRosterSeededV1){if(!Array.isArray(d[type][k].participants)||d[type][k].participants.length===0)d[type][k].participants=MONTHLY_PARTICIPANTS.slice();d[type][k].monthlyRosterSeededV1=true;}
- // Add Edinah Nancy to the current and future monthly rounds without changing earlier historical rounds or existing payment records.
- if(type==='monthly'&&String(k)>=today().slice(0,7)+'-01'){d[type][k].participants=Array.isArray(d[type][k].participants)?d[type][k].participants:[];if(!d[type][k].participants.includes('Edinah Nancy'))d[type][k].participants.push('Edinah Nancy');d[type][k].contributions=d[type][k].contributions||{};d[type][k].contributions['Edinah Nancy']=d[type][k].contributions['Edinah Nancy']||{};}
+ // Keep the confirmed monthly roster in current and future rounds. Add new members without changing earlier historical rounds or existing payment records.
+ if(type==='monthly'&&String(k)>=today().slice(0,7)+'-01'){
+   d[type][k].participants=Array.isArray(d[type][k].participants)?d[type][k].participants:[];
+   ['Edinah Nancy','Brigit Kadunyi','Cornelius Akolo'].forEach(name=>{
+     if(!d[type][k].participants.includes(name))d[type][k].participants.push(name);
+     d[type][k].contributions=d[type][k].contributions||{};
+     d[type][k].contributions[name]=d[type][k].contributions[name]||{};
+   });
+ }
  if(type==='weekly'&&k==='2026-12-13'&&!d.weekly[k].round5ListSyncedV3){
    // Sync the published Round 5 list once so earlier draft/partial entries cannot override Admin's checked list.
    d.weekly[k].contributions={};
