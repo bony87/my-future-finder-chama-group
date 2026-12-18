@@ -3608,7 +3608,7 @@ function closeSystemUpdatePopup(){
     <div id="ffBirthdaySectionContributions" style="display:none;">
     <div style="margin-top:12px;padding:14px;border:1px solid #fcd34d;border-radius:12px;background:#fffbeb;">
       <h3 style="margin:0 0 8px;color:#92400e;">🤝 Birthday Fund Contributions</h3>
-      <p style="font-size:12px;color:#78350f;margin:0 0 10px;">Each birthday recipient receives KSh 5,000. Add KSh 100 transaction cost for every KSh 5,000 payout. The fund target is therefore KSh 5,100 per birthday. The standard contribution is KSh 205 per member for each birthday. The KSh 5,100 payout target covers the KSh 5,000 award plus KSh 100 transaction cost; any amount collected above the target remains as a small fund balance.</p>
+      <p style="font-size:12px;color:#78350f;margin:0 0 10px;">Each birthday recipient receives KSh 5,000. Add one general transaction fee of KSh 50. The total collection target is KSh 5,050. The system automatically divides this target by the current number of registered birthday members and rounds each member's share up to the next whole shilling. Expected collection and any surplus update automatically whenever members are added or removed.</p>
       <div id="ffBirthdayContributionSummary" style="font-size:13px;line-height:1.8;color:#78350f;"></div>
       <div id="ffBirthdayContributionTable" style="overflow-x:auto;margin-top:10px;"></div>
     </div>
@@ -3836,10 +3836,14 @@ function closeSystemUpdatePopup(){
     <div id="ffRegistrationFeeMetrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;"></div>
     <h4 style="margin:18px 0 8px;color:#166534;text-align:left;">✅ Registration Fees Paid</h4>
     <div id="ffRegistrationFeesPaidTable" style="overflow-x:auto;"></div>
+    <h4 style="margin:20px 0 8px;color:#b45309;text-align:left;">🟠 Registration Fees Partially Paid — Balance Only</h4>
+    <div id="ffRegistrationFeesPartialTable" style="overflow-x:auto;"></div>
     <h4 style="margin:20px 0 8px;color:#b91c1c;text-align:left;">⏳ Registration Fees Not Paid / Outstanding</h4>
     <div id="ffRegistrationFeesUnpaidTable" style="overflow-x:auto;"></div>
     <h4 style="margin:20px 0 8px;color:#64748b;text-align:left;">❔ Payment Status Not Specified</h4>
     <div id="ffRegistrationFeesUnknownTable" style="overflow-x:auto;"></div>
+    <h4 style="margin:20px 0 8px;color:#7c2d12;text-align:left;">👥 Member Accounts Missing from Contract Register</h4>
+    <div id="ffRegistrationFeesMissingContracts" style="overflow-x:auto;"></div>
     <p style="margin:12px 0 0;color:#64748b;font-size:12px;">A record appears as paid or unpaid only when its contract record contains an explicit payment flag or a clear fee-category declaration. Records without either are listed separately for verification.</p>
   </div>
   <div id="ffAdminPenaltyWelfareReports" style="margin-top:20px;padding:16px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;">
@@ -12272,7 +12276,58 @@ calculate2026();
 <div id="popup2027" class="popup2026" style="z-index:10001;">
   <div class="popup2026-content">
     <span class="close2026" onclick="close2027Popup()">&times;</span>
-    <h4 class="animated-header">📊 Group Contributions for 2027 updated on 15th/12/26<br><span style="font-size:13px;">2025 retained savings + 2026 retained savings are carried forward separately.</span></h4>
+   <<div class="contributions-heading">
+    <h4 class="animated-header">
+        📊 GROUP CONTRIBUTIONS – 2027
+    </h4>
+
+    <div class="contributions-updated">
+        <span>Last Updated:</span>
+        <strong>18 December 2026 | 10:36 AM</strong>
+    </div>
+
+    <p class="contributions-note">
+        2025 retained savings and 2026 retained savings are
+        carried forward separately into the 2027 records.
+    </p>
+</div>
+
+<style>
+    .contributions-heading {
+        text-align: center;
+        padding: 16px;
+        margin-bottom: 18px;
+        background: linear-gradient(135deg, #eff6ff, #f8fafc);
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+    }
+
+    .contributions-heading .animated-header {
+        margin: 0 0 10px;
+        color: #1e3a8a;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .contributions-updated {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 12px;
+        background: #dbeafe;
+        border-radius: 20px;
+        color: #1e40af;
+        font-size: 12px;
+    }
+
+    .contributions-note {
+        margin: 12px 0 0;
+        color: #475569;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+</style>
     <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0 16px;">
       <button type="button" onclick="download2027TablePDF()" style="background:#0b6b57;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;">📄 Download 2027 Table (PDF)</button>
     </div>
@@ -12386,7 +12441,7 @@ calculate2026();
             <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
             <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
             <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
-            <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="100" aria-label="JULIUS KEBASO JAN 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO FEB 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO MAR 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="JULIUS KEBASO APR 2027"></td>
@@ -12430,7 +12485,7 @@ calculate2026();
             <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
             <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
             <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
-            <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="100" aria-label="KEPHA MOMANYI JAN 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI FEB 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI MAR 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="KEPHA MOMANYI APR 2027"></td>
@@ -12540,7 +12595,7 @@ calculate2026();
             <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
             <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
             <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
-            <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="50" aria-label="NELLY KARIMI JAN 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI FEB 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI MAR 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="NELLY KARIMI APR 2027"></td>
@@ -12650,7 +12705,7 @@ calculate2026();
             <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
             <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
             <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
-            <td><input type="number" min="0" step="1" value="100" aria-label="CANZEDENA ANYANGO JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="200" aria-label="CANZEDENA ANYANGO JAN 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO FEB 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO MAR 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="CANZEDENA ANYANGO APR 2027"></td>
@@ -12672,7 +12727,7 @@ calculate2026();
             <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
             <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
             <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
-            <td><input type="number" min="0" step="1" value="150" aria-label="Benard Nyatuka JAN 2027"></td>
+            <td><input type="number" min="0" step="1" value="510" aria-label="Benard Nyatuka JAN 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka FEB 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka MAR 2027"></td>
             <td><input type="number" min="0" step="1" value="0" aria-label="Benard Nyatuka APR 2027"></td>
@@ -12805,7 +12860,29 @@ calculate2026();
     <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
     <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
     <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
-    <td><input type="number" min="0" step="1" value="100" aria-label="KAREN AYUMA JAN 2027"></td>
+    <td><input type="number" min="0" step="1" value="50" aria-label="KAREN AYUMA JAN 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA FEB 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA MAR 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA APR 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA MAY 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA JUN 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA JUL 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA AUG 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA SEP 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA OCT 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA NOV 2027"></td>
+    <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA DEC 2027"></td>
+    <td class="rowTotal">Ksh 0</td>
+    <td class="saved2027">Ksh 0</td>
+    <td class="reward2027">Ksh 0</td>
+    <td class="paymentStatus">PENDING</td>
+</tr>  
+<tr>
+    <td>Fanuna Muhavi</td>
+    <td class="prior2025_2027" style="font-weight:700;">Ksh 0</td>
+    <td><input type="number" min="0" step="1" value="0" readonly data-opening-balance="true" style="background:#f1f5f9;font-weight:700;"></td>
+    <td class="openingTotal2027" style="font-weight:700;">Ksh 0</td>
+    <td><input type="number" min="0" step="1" value="50" aria-label="KAREN AYUMA JAN 2027"></td>
     <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA FEB 2027"></td>
     <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA MAR 2027"></td>
     <td><input type="number" min="0" step="1" value="0" aria-label="KAREN AYUMA APR 2027"></td>
@@ -14143,12 +14220,12 @@ const members = {
     category: "Category B (Monthly)",
     participation: "Monthly Merry-Go-Round",
     participationPlan: "Monthly merry-go-round only",
-    registrationFee: "Outstanding — payable as per the selected participation plan",
-    registrationFeeAmount: 0,
+    registrationFee: "Unpaid — KSh 200 registration fee outstanding",
+    registrationFeeAmount: 200,
     mpesaCode: "",
     savings: 0,
     monthly: [],
-    note: "Membership contract FFC-2026-7064410 approved and active from 13 December 2026 through 31 December 2027. Monthly merry-go-round only. Any applicable fees and contributions remain outstanding and are payable as per the selected participation plan. No payment has been recorded.",
+    note: "Membership contract FFC-2026-7064410 approved and active from 13 December 2026 through 31 December 2027. Monthly merry-go-round only. Registration fee of KSh 200 is unpaid and outstanding. No payment has been recorded.",
     applicationStatus: "Approved / Active",
     contracts: [
       {
@@ -14156,8 +14233,8 @@ const members = {
         member: "DEVIS MOKAYA",
         type: "New Membership Contract",
         participation: "Monthly merry-go-round only",
-        feeCategory: "Outstanding — payable as per the selected participation plan",
-        contractFee: 0,
+        feeCategory: "Registration fee unpaid — KSh 200 outstanding",
+        contractFee: 200,
         registrationFeePaid: false,
         signatureName: "DEVIS MOKAYA",
         signedAt: "13 December 2026 at 13:17 (EAT)",
@@ -14165,7 +14242,7 @@ const members = {
         adminStatus: "Approved / Active",
         startDate: "2026-12-13",
         expiryDate: "2027-12-31",
-        adminNotes: "Approved by Admin on 13 December 2026. Membership contract is active from 13 December 2026 through 31 December 2027. Any applicable fees and contributions remain outstanding and are payable as per the selected participation plan. No payment or M-Pesa reference has been recorded. Participation plan: Monthly merry-go-round only.",
+        adminNotes: "Approved by Admin on 13 December 2026. Membership contract is active from 13 December 2026 through 31 December 2027. Registration fee of KSh 200 is unpaid and outstanding. No payment or M-Pesa reference has been recorded. Participation plan: Monthly merry-go-round only.",
         createdAt: "2026-12-13T13:17:00+03:00",
         approvedAt: "2026-12-13",
         version: 2
@@ -14226,7 +14303,7 @@ const members = {
         "adminStatus": "Approved / Active",
         "startDate": "2027-01-01",
         "expiryDate": "2027-12-31",
-        "adminNotes": "Approved by Admin for the 2027 membership year, effective 1 January 2027. Registration fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
+        "adminNotes": "Approved by Admin for the 2027 membership year, effective 1 January 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
         "createdAt": "2026-11-11T14:40:00+03:00",
         "version": 2
       }
@@ -14254,7 +14331,7 @@ const members = {
       adminStatus: "Approved / Active",
       startDate: "2027-01-01",
       expiryDate: "2027-12-31",
-      adminNotes: "Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Registration fee of KSh 200 remains outstanding and is payable on 2027 renewal. Participation plan: Monthly merry-go-round plus savings.",
+      adminNotes: "Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal. Participation plan: Monthly merry-go-round plus savings.",
       createdAt: "2026-11-12T16:50:00+03:00",
       approvedAt: "2026-11-12T16:58:00+03:00",
       version: 2
@@ -14408,7 +14485,7 @@ const members = {
         "adminStatus": "Approved / Active",
         "startDate": "2027-01-01",
         "expiryDate": "2027-12-31",
-        "adminNotes": "Approved by Admin for the 2027 membership year, effective 1 January 2027. Registration fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
+        "adminNotes": "Approved by Admin for the 2027 membership year, effective 1 January 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
         "createdAt": "2026-11-11T11:54:00+03:00",
         "version": 2
       }
@@ -14438,7 +14515,7 @@ const members = {
         "adminStatus": "Approved / Active",
         "startDate": "2027-01-01",
         "expiryDate": "2027-12-31",
-        "adminNotes": "Approved by Admin for the 2027 membership year, effective 1 January 2027. Registration fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
+        "adminNotes": "Approved by Admin for the 2027 membership year, effective 1 January 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
         "createdAt": "2026-11-11T09:47:00+03:00",
         "version": 2
       }
@@ -15123,7 +15200,7 @@ const members = {
       adminStatus: "Approved / Active",
       startDate: "2027-01-01",
       expiryDate: "2027-12-31",
-      adminNotes: "Approved by Admin on 10 November 2026. Contract is approved for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Registration fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
+      adminNotes: "Approved by Admin on 10 November 2026. Contract is approved for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal.",
       createdAt: "2026-11-10T12:07:00+03:00",
       approvedAt: "2026-11-10T12:15:00+03:00",
       version: 3
@@ -15646,9 +15723,9 @@ const members = {
     registrationFee: "Outstanding — KSh 200; payment confirmation not provided",
     registrationFeeAmount: 200,
     mpesaCode: "",
-    savings: 200,
+    savings: 0,
     monthly: [],
-    note: "Membership contract FFC-2026-60653075 approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding; no M-Pesa payment confirmation has been recorded. Initial savings of KSh 200 are recorded separately.",
+    note: "Membership contract FFC-2026-60653075 approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding; no M-Pesa payment confirmation has been recorded. KSh 200 was stated as initial savings, but no savings deposit has been made; current savings balance is KSh 0.",
     applicationStatus: "Approved / Active",
     contracts: [{
       id: "FFC-2026-60653075",
@@ -15664,7 +15741,7 @@ const members = {
       adminStatus: "Approved / Active",
       startDate: "2026-12-13",
       expiryDate: "2027-12-31",
-      adminNotes: "Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding and unpaid; no M-Pesa confirmation has been provided. Initial savings of KSh 200 are recorded separately and are not treated as payment of the registration fee.",
+      adminNotes: "Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding and unpaid; no M-Pesa confirmation has been provided. KSh 200 was stated as initial savings, but no savings deposit has been recorded; the current savings balance is KSh 0. This is separate from the outstanding registration fee.",
       createdAt: "2026-12-13T14:17:33+03:00",
       approvedAt: "2026-12-18T08:00:00+03:00",
       version: 1
@@ -26830,6 +26907,7 @@ async function downloadIndividualSavingsReportsPDF() {
 (function(){
   const STORE='ffMemberContracts_v2';
   const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=v=>'KSh '+Number(v||0).toLocaleString('en-KE',{maximumFractionDigits:2});
   // Contract records are hardcoded in each member's `contracts` array, just like `loans`.
   // A newly submitted signature is saved locally long enough to generate the signed PDF.
   // After the member sends that PDF to Admin, copy its record into the matching
@@ -26851,7 +26929,8 @@ async function downloadIndividualSavingsReportsPDF() {
     // This keeps them visible in the Admin register even if a browser has an older cached member list.
     const latestApprovedFallback=[
       {id:'FFC-2026-1035816',member:'DEFTERS PHOLIUS',type:'Membership Contract Renewal',participation:'Weekly merry-go-round plus savings',feeCategory:'Previously paid registration fee — 2027 renewal exempt',contractFee:0,registrationFeePaid:true,signatureName:'DEFTERS PHOLIUS',signedAt:'12 November 2026 at 16:43 (EAT)',signedAtISO:'2026-11-12T16:43:00+03:00',adminStatus:'Approved / Active',startDate:'2027-01-01',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Previously paid registration fee recorded; 2027 renewal exempt. Participation plan: Weekly merry-go-round plus savings.',createdAt:'2026-11-12T16:43:00+03:00',approvedAt:'2026-11-12T16:58:00+03:00',version:2},
-      {id:'FFC-2026-1453619',member:'JOEL EGESA',type:'Membership Contract Renewal',participation:'Monthly merry-go-round plus savings',feeCategory:'Registration fee outstanding — payable on 2027 renewal',contractFee:200,registrationFeePaid:false,signatureName:'JOEL EGESA',signedAt:'12 November 2026 at 16:50 (EAT)',signedAtISO:'2026-11-12T16:50:00+03:00',adminStatus:'Approved / Active',startDate:'2027-01-01',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Registration fee of KSh 200 remains outstanding and is payable on 2027 renewal. Participation plan: Monthly merry-go-round plus savings.',createdAt:'2026-11-12T16:50:00+03:00',approvedAt:'2026-11-12T16:58:00+03:00',version:2}
+      {id:'FFC-2026-1453619',member:'JOEL EGESA',type:'Membership Contract Renewal',participation:'Monthly merry-go-round plus savings',feeCategory:'Contract renewal fee outstanding — payable on 2027 renewal',contractFee:200,registrationFeePaid:false,signatureName:'JOEL EGESA',signedAt:'12 November 2026 at 16:50 (EAT)',signedAtISO:'2026-11-12T16:50:00+03:00',adminStatus:'Approved / Active',startDate:'2027-01-01',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal. Participation plan: Monthly merry-go-round plus savings.',createdAt:'2026-11-12T16:50:00+03:00',approvedAt:'2026-11-12T16:58:00+03:00',version:2},
+      {id:'FFC-2026-60653075',member:'FANUNA MUHAVI',type:'New Membership Contract',participation:'Savings only',feeCategory:'Registration fee KSh 200 outstanding — payment confirmation not provided',contractFee:200,registrationFeePaid:false,signatureName:'FANUNA MUHAVI — electronic registration record',signedAt:'13 December 2026 at 14:17 (EAT)',signedAtISO:'2026-12-13T14:17:33+03:00',adminStatus:'Approved / Active',startDate:'2026-12-13',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding and unpaid; no M-Pesa confirmation has been provided. KSh 200 was stated as initial savings, but no savings deposit has been recorded; the current savings balance is KSh 0. This is separate from the outstanding registration fee.',createdAt:'2026-12-13T14:17:33+03:00',approvedAt:'2026-12-18T08:00:00+03:00',version:1}
     ];
     latestApprovedFallback.forEach(c=>{if(!seeded.some(x=>String(x.id)===c.id))seeded.push(c)});
     const byId=new Map();
@@ -26860,6 +26939,11 @@ async function downloadIndividualSavingsReportsPDF() {
     [...saved,...seeded].forEach(c=>{if(c && c.id)byId.set(String(c.id),c)});
     return [...byId.values()];
   }
+  // Expose the authoritative merged contract register to the compliance checker.
+  window.ffGetPublishedMemberContracts=function(memberName){
+    const key=String(memberName||'').trim().toLowerCase();
+    return getContracts().filter(c=>String(c.member||'').trim().toLowerCase()===key);
+  };
   function putContracts(v){
     localStorage.setItem(STORE,JSON.stringify(v));
     try{
@@ -26876,6 +26960,18 @@ async function downloadIndividualSavingsReportsPDF() {
   function byId(id){return document.getElementById(id)}
   function fmtDate(v){if(!v)return 'Not entered';const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?v:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
   function status(c){return c.adminStatus||'Submitted — Awaiting Admin Review'}
+  function feePaymentInfo(c){
+    const total=Math.max(0,Number(c.contractFee||0)||0),cat=String(c.feeCategory||'');
+    const matches=[...cat.matchAll(/KSh\s*([\d,]+(?:\.\d{1,2})?)/gi)].map(m=>Number(m[1].replace(/,/g,''))||0);
+    let paid=Math.max(0,Number(c.registrationFeeAmountPaid??c.feeAmountPaid??c.amountPaid??0)||0);
+    if(paid<=0.009&&c.registrationFeePaid===true&&total>0)paid=total;
+    if(paid<=0.009&&/partially paid/i.test(cat)&&matches.length>=2)paid=matches[0];
+    let balanceRaw=Number(c.registrationFeeBalance??c.feeBalance);
+    let balance=Number.isFinite(balanceRaw)?Math.max(0,balanceRaw):Math.max(0,total-paid);
+    if(/partially paid/i.test(cat)&&matches.length>=2&&!Number.isFinite(balanceRaw))balance=matches[1];
+    if(total===0&&c.registrationFeePaid===true)balance=0;
+    return {total,paid,balance,partial:paid>0.009&&balance>0.009,renewal:/renewal/i.test(String(c.type||'')),exempt:c.registrationFeePaid===true&&total===0||/exempt|no registration fee payable/i.test(cat)};
+  }
   // Only contracts awaiting a decision/correction may be edited. Approved and rejected
   // records are preserved as final history entries; a rejected contract can be resubmitted
   // only as a new record with a new reference.
@@ -26940,9 +27036,9 @@ async function downloadIndividualSavingsReportsPDF() {
     const latest=rows[0];
     const latestApproved=String(status(latest)).toLowerCase().includes('approved')||String(status(latest)).toLowerCase().includes('active');
     const approvalWelcome=latestApproved?'<div role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;padding:12px 14px;margin:10px 0 14px;border:1px solid #86efac;border-left:4px solid #16a34a;border-radius:10px;background:linear-gradient(90deg,#f0fdf4,#ffffff);color:#166534;box-shadow:0 2px 8px rgba(22,101,52,.08);"><span style="font-size:22px;">🎉</span><div><strong style="display:block;font-size:14px;">Congratulations! Your contract has been approved.</strong><span style="font-size:12px;color:#3f6212;">Your membership contract is approved and active. You can view or download your contract history below.</span></div></div>':'';
-    const hasOutstandingFee=rows.some(c=>c.registrationFeePaid===false||/outstanding|pending/i.test(String(c.feeCategory||'')));
+    const hasOutstandingFee=rows.some(c=>feePaymentInfo(c).balance>0.009);
     const feeDeadlineNotice=hasOutstandingFee?'<div role="note" style="margin:10px 0 14px;padding:12px 14px;border:1px solid #fdba74;border-left:5px solid #ea580c;border-radius:10px;background:#fff7ed;color:#9a3412;line-height:1.55;"><strong>⚠ Registration Fee Payment Deadline:</strong> If your contract shows a KSh 200 registration fee as outstanding, please ensure it is paid <strong>no later than 31 December 2026</strong>. Members whose fee is already recorded as paid do not need to pay it again.</div>':'';
-    host.innerHTML=approvalWelcome+feeDeadlineNotice+rows.map(c=>{const pending=isPending(c);const approved=String(status(c)).toLowerCase().includes('approved')||String(status(c)).toLowerCase().includes('active');const feeOutstanding=c.registrationFeePaid===false||/outstanding|pending/i.test(String(c.feeCategory||''));return `<div style="border:1px solid ${approved?'#86efac':'#cbd5e1'};border-radius:10px;padding:14px;margin:10px 0;background:${approved?'#f0fdf4':'#fff'};box-shadow:0 2px 7px rgba(15,23,42,.04);"><b>Reference:</b> ${esc(c.id)}<br><b>Type:</b> ${esc(c.type)}<br><b>Participation:</b> ${esc(c.participation)}<br><b>Fee:</b> KSh ${Number(c.contractFee||0).toLocaleString('en-KE')} — ${esc(c.feeCategory||'Not recorded')}${feeOutstanding?'<br><span style="display:inline-block;margin:5px 0;padding:4px 8px;border-radius:999px;background:#ffedd5;color:#9a3412;font-size:12px;font-weight:800;">⚠ Fee outstanding — pay by 31 December 2026</span>':''}<br><b>Submitted/signed:</b> ${esc(c.signedAt)}<br><b>Status:</b> <span style="font-weight:700;color:${approved?'#15803d':pending?'#92400e':'#b91c1c'}">${esc(status(c))}</span><br><b>Start date:</b> ${esc(fmtDate(c.startDate))}<br><b>Expiry/renewal:</b> ${esc(fmtDate(c.expiryDate))}${c.adminNotes?`<br><b>Admin notes:</b> ${esc(c.adminNotes)}`:''}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" aria-label="Download contract PDF" title="Download contract PDF" onclick="downloadContractById('${esc(c.id)}')" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:8px;background:#e0f2fe;color:#075985;font-size:19px;font-weight:800;cursor:pointer;">⬇</button>${pending&&c.id===latest.id?`<button type="button" onclick="editMyContract('${esc(c.id)}')" style="padding:7px 12px;background:#075985;color:white;border:0;border-radius:7px;cursor:pointer;font-weight:700;">✏️ Edit Contract</button>`:''}</div></div>`;}).join('');
+    host.innerHTML=approvalWelcome+feeDeadlineNotice+rows.map(c=>{const pending=isPending(c);const approved=String(status(c)).toLowerCase().includes('approved')||String(status(c)).toLowerCase().includes('active');const feeInfo=feePaymentInfo(c);const feeOutstanding=feeInfo.balance>0.009;const feeLabel=feeInfo.renewal?'Contract Renewal Fee':'Registration Fee';const feeStatus=feeInfo.partial?`Partially paid: ${money(feeInfo.paid)} received; balance ${money(feeInfo.balance)} due`:feeOutstanding?`Outstanding balance: ${money(feeInfo.balance)}`:feeInfo.exempt?'No fee due / exempt':feeInfo.total===0?'Fee amount not specified — Admin verification required':'Paid in full';return `<div style="border:1px solid ${approved?'#86efac':'#cbd5e1'};border-radius:10px;padding:14px;margin:10px 0;background:${approved?'#f0fdf4':'#fff'};box-shadow:0 2px 7px rgba(15,23,42,.04);"><b>Reference:</b> ${esc(c.id)}<br><b>Type:</b> ${esc(c.type)}<br><b>Participation:</b> ${esc(c.participation)}<br><b>${feeLabel}:</b> ${money(feeInfo.total)}; paid ${money(feeInfo.paid)}; balance ${money(feeInfo.balance)} — ${esc(c.feeCategory||'Not recorded')}<br><span style="display:inline-block;margin:5px 0;padding:4px 8px;border-radius:999px;background:${feeInfo.partial?'#fef3c7':feeOutstanding?'#ffedd5':'#dcfce7'};color:${feeInfo.partial?'#92400e':feeOutstanding?'#9a3412':'#166534'};font-size:12px;font-weight:800;">${esc(feeStatus)}</span><br><b>Submitted/signed:</b> ${esc(c.signedAt)}<br><b>Status:</b> <span style="font-weight:700;color:${approved?'#15803d':pending?'#92400e':'#b91c1c'}">${esc(status(c))}</span><br><b>Start date:</b> ${esc(fmtDate(c.startDate))}<br><b>Expiry/renewal:</b> ${esc(fmtDate(c.expiryDate))}${c.adminNotes?`<br><b>Admin notes:</b> ${esc(c.adminNotes)}`:''}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" aria-label="Download contract PDF" title="Download contract PDF" onclick="downloadContractById('${esc(c.id)}')" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:8px;background:#e0f2fe;color:#075985;font-size:19px;font-weight:800;cursor:pointer;">⬇</button>${pending&&c.id===latest.id?`<button type="button" onclick="editMyContract('${esc(c.id)}')" style="padding:7px 12px;background:#075985;color:white;border:0;border-radius:7px;cursor:pointer;font-weight:700;">✏️ Edit Contract</button>`:''}</div></div>`;}).join('');
     if(actions){if(isPending(latest)){actions.innerHTML='<span style="color:#92400e;font-weight:700;">Your contract is awaiting review. You may edit it until Admin approves it.</span>';}else if(String(status(latest)).toLowerCase().includes('rejected')){actions.innerHTML='<button type="button" onclick="startNewMemberContract()" style="padding:11px 16px;border:0;border-radius:9px;background:#087f5b;color:white;font-weight:700;cursor:pointer;">＋ Submit a New Contract</button>';}else{actions.innerHTML='<span style="color:#15803d;font-weight:700;">🔒 Approved contract — locked. You can view or download your history, but editing is disabled.</span>';}}
   }
 
@@ -26957,8 +27053,9 @@ async function downloadIndividualSavingsReportsPDF() {
     const cell='padding:12px;border-bottom:1px solid #e2e8f0;vertical-align:top;white-space:normal;overflow-wrap:anywhere;';
     tbody.innerHTML=rows.map((c,index)=>{
       const editable=isPending(c);const dis=editable?'':'disabled';
-      const feeOutstanding=c.registrationFeePaid===false||/outstanding/i.test(String(c.feeCategory||''));
-      const feeText=`KSh ${Number(c.contractFee||0).toLocaleString('en-KE')} — ${esc(c.feeCategory||'Payment status not recorded')}${feeOutstanding?'<br><span style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#fff7ed;color:#9a3412;font-size:11px;font-weight:800;">⚠ Fee outstanding</span>':''}`;
+      const feeInfo=feePaymentInfo(c);const feeLabel=feeInfo.renewal?'Contract Renewal Fee':'Registration Fee';
+      const feeStatus=feeInfo.partial?`Part-paid: ${money(feeInfo.paid)} received; ${money(feeInfo.balance)} balance`:feeInfo.balance>0.009?`Balance due: ${money(feeInfo.balance)}`:feeInfo.exempt?'No fee due / exempt':feeInfo.total===0?'Fee amount not specified — verify':'Paid in full';
+      const feeText=`<b>${feeLabel}:</b> ${money(feeInfo.total)}<br>Paid: ${money(feeInfo.paid)}<br>Balance: ${money(feeInfo.balance)}<br>${esc(c.feeCategory||'Payment status not recorded')}<br><strong style="color:${feeInfo.partial?'#92400e':feeInfo.balance>0.009?'#9a3412':'#166534'}">${feeStatus}</strong>`;
       let expiryFlag='';if(c.expiryDate){const today=new Date();today.setHours(0,0,0,0);const expiry=new Date(c.expiryDate+'T00:00:00');if(!isNaN(expiry)){const days=Math.ceil((expiry-today)/86400000);if(days<0)expiryFlag='<br><span style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:11px;font-weight:800;">Expired</span>';else if(days<=60)expiryFlag=`<br><span style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;">Renewal due in ${days} day(s)</span>`;}}
       return `<tr style="background:${index%2?'#f8fafc':'#ffffff'};"><td style="${cell}font-weight:800;text-align:center;">${index+1}</td><td style="${cell}min-width:190px;"><strong>${esc(c.member)}</strong><br><span style="font-size:12px;color:#475569;">${esc(c.id)}</span></td><td style="${cell}min-width:180px;">${esc(c.type||'Not recorded')}</td><td style="${cell}min-width:230px;">${esc(c.participation||'Not recorded')}</td><td style="${cell}min-width:190px;">${feeText}</td><td style="${cell}min-width:190px;">${esc(c.signedAt||c.createdAt||'Not recorded')}</td><td style="${cell}min-width:190px;"><select id="ff-status-${esc(c.id)}" ${dis} style="width:100%;min-width:170px;box-sizing:border-box;padding:9px;border:1px solid #94a3b8;border-radius:6px;background:#fff;">${['Submitted — Awaiting Admin Review','Under Review','Approved / Active','Pending Correction','Rejected','Renewal Due','Expired'].map(v=>`<option ${status(c)===v?'selected':''}>${v}</option>`).join('')}</select></td><td style="${cell}min-width:130px;"><input id="ff-start-${esc(c.id)}" type="date" value="${esc(c.startDate||'')}" ${dis} style="width:100%;min-width:125px;box-sizing:border-box;padding:8px;"></td><td style="${cell}min-width:140px;"><input id="ff-expiry-${esc(c.id)}" type="date" value="${esc(c.expiryDate||'')}" ${dis} style="width:100%;min-width:130px;box-sizing:border-box;padding:8px;">${expiryFlag}</td><td style="${cell}min-width:220px;"><textarea id="ff-notes-${esc(c.id)}" rows="3" ${dis} style="width:100%;min-width:200px;box-sizing:border-box;padding:8px;white-space:pre-wrap;">${esc(c.adminNotes||'')}</textarea></td><td style="${cell}min-width:130px;white-space:nowrap;">${editable?`<button type="button" onclick="saveAdminContractStatus('${esc(c.id)}')" style="display:block;margin-bottom:7px;padding:9px 11px;cursor:pointer;">Save update</button>`:'<span style="display:block;color:#64748b;font-size:12px;margin-bottom:7px;">Locked</span>'}<button type="button" aria-label="Download contract PDF for ${esc(c.member)}" title="Download contract PDF" onclick="downloadContractById('${esc(c.id)}')" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:8px;background:#e0f2fe;color:#075985;font-size:19px;font-weight:800;cursor:pointer;" onmouseover="this.style.background='#bae6fd'" onmouseout="this.style.background='#e0f2fe'">⬇</button></td></tr>`;
     }).join('');
@@ -27646,7 +27743,10 @@ async function downloadIndividualSavingsReportsPDF() {
     const list=rows(),contracts=allContracts(list),loans=allLoans(list);
     const active=list.filter(x=>contracts.some(c=>String(c.member).toLowerCase()===x.name.toLowerCase()&&/approved|active/i.test(String(c.adminStatus||c.status||''))&&!/not approved|unapproved|rejected/i.test(String(c.adminStatus||c.status||''))));
     const pending=contracts.filter(c=>/pending|awaiting|under review|submitted/i.test(String(c.adminStatus||c.status||''))&&!/approved|active|rejected/i.test(String(c.adminStatus||c.status||'')));
-    const unpaid=contracts.filter(c=>c.registrationFeePaid===false||/outstanding/i.test(String(c.feeCategory||'')));
+    const feeAmountPaid=c=>Math.max(0,Number(c.registrationFeeAmountPaid??c.feeAmountPaid??c.amountPaid??0)||0);
+    const feeBalance=c=>{const total=Math.max(0,Number(c.contractFee||0)||0);const explicit=Number(c.registrationFeeBalance??c.feeBalance);return Number.isFinite(explicit)?Math.max(0,explicit):Math.max(0,total-feeAmountPaid(c));};
+    const unpaid=contracts.filter(c=>feeBalance(c)>0.009 && feeAmountPaid(c)<=0.009 && (c.registrationFeePaid===false||/outstanding|unpaid|not paid|pending|payable/i.test(String(c.feeCategory||''))));
+    const partial=contracts.filter(c=>feeAmountPaid(c)>0.009 && feeBalance(c)>0.009);
     const savings=list.reduce((sum,x)=>sum+Number(x.member.savings||0),0);
     const loanPending=loans.filter(l=>/pending|awaiting|under review/i.test(String(l.status||''))&&!/rejected/i.test(String(l.status||''))).length;
     let welfareApps=[];try{welfareApps=typeof getWelfareApplications==='function'?getWelfareApplications():[];if(!Array.isArray(welfareApps))welfareApps=[];}catch(e){welfareApps=[];}
@@ -27660,7 +27760,8 @@ async function downloadIndividualSavingsReportsPDF() {
       card('Members with active contracts',active.length,'At least one approved / active contract'),
       card('Combined savings snapshot',money(savings),'Sum of member savings fields'),
       card('Contract records',contracts.length,'All hardcoded contract entries'),
-      card('Registration fees outstanding',unpaid.length,'Contract records flagged unpaid/outstanding'),
+      card('Registration fees fully unpaid',unpaid.length,'No payment recorded; balance remains due'),
+      card('Registration fees partially paid',partial.length,'Part-payment recorded; only remaining balance is due'),
       card('Loan records',loans.length,'Loan entries in member records'),
       card('Welfare applications',welfareApps.length,'Records in the published hard-coded register'),
       card('Welfare pending review',welfarePending,'Awaiting a final decision'),
@@ -27668,7 +27769,8 @@ async function downloadIndividualSavingsReportsPDF() {
     ].join('');
     const alerts=[];
     if(pending.length)alerts.push(`<li><b>${pending.length}</b> contract(s) marked pending / awaiting review.</li>`);
-    if(unpaid.length)alerts.push(`<li><b>${unpaid.length}</b> contract(s) have registration fees flagged outstanding. Check the individual records before collecting or changing payment status.</li>`);
+    if(unpaid.length)alerts.push(`<li><b>${unpaid.length}</b> contract(s) have fees with no payment recorded and a balance outstanding.</li>`);
+    if(partial.length)alerts.push(`<li><b>${partial.length}</b> contract(s) have partial fee payments recorded. Collect only the remaining balance, not the full fee again.</li>`);
     if(loanPending)alerts.push(`<li><b>${loanPending}</b> loan application(s) appear pending in the hardcoded loan records.</li>`);
     if(welfarePending)alerts.push(`<li><b>${welfarePending}</b> welfare application(s) are awaiting Admin review.</li>`);
     if(expiry.length)alerts.push(`<li><b>${expiry.length}</b> contract(s) expire within 60 days: ${expiry.map(c=>esc(c.member)+' ('+esc(c.expiryDate)+')').join('; ')}.</li>`);
@@ -27679,28 +27781,50 @@ async function downloadIndividualSavingsReportsPDF() {
   function registrationFeeRows(){
     return allContracts(rows()).map((c,index)=>{
       const category=String(c.feeCategory||'').toLowerCase();
-      let status='unknown';
-      if(c.registrationFeePaid===true || /registration fee paid|fee already paid|previously paid|paid in full/.test(category)) status='paid';
-      else if(c.registrationFeePaid===false || /outstanding|unpaid|not paid|payable/.test(category)) status='unpaid';
-      const amount=Number(c.contractFee||0);
+      const feeAmount=Math.max(0,Number(c.contractFee||0)||0);
       const declaredText=String(c.feeCategory||'')+' '+String(c.adminNotes||'');
-      const declaredAmount=declaredText.match(/KSh\s*([\d,]+(?:\.\d{1,2})?)/i);
-      const resolvedAmount=Number.isFinite(amount)&&amount>0?amount:(declaredAmount?Number(declaredAmount[1].replace(/,/g,'')):0);
-      return {...c,_feeStatus:status,_feeAmount:Number.isFinite(resolvedAmount)?resolvedAmount:0,_feeRecordIndex:index};
+      const amountMatches=[...declaredText.matchAll(/KSh\s*([\d,]+(?:\.\d{1,2})?)/gi)].map(m=>Number(m[1].replace(/,/g,''))||0);
+      const explicitPaid=Number(c.registrationFeeAmountPaid??c.feeAmountPaid??c.amountPaid);
+      let amountPaid=Number.isFinite(explicitPaid)&&explicitPaid>=0?explicitPaid:0;
+      // An explicit PAID flag means the full contract fee was received when no part-payment amount is stated.
+      if(amountPaid<=0.009 && c.registrationFeePaid===true && feeAmount>0) amountPaid=feeAmount;
+      // The signed contract register explicitly records part-payments in its fee declaration.
+      if(amountPaid<=0.009 && /partially paid/.test(category) && amountMatches.length>=2) amountPaid=amountMatches[0];
+      let balanceValue=Number(c.registrationFeeBalance??c.feeBalance);
+      let balance=Number.isFinite(balanceValue)&&balanceValue>=0?balanceValue:Math.max(0,feeAmount-amountPaid);
+      if(/partially paid/.test(category) && amountMatches.length>=2 && !Number.isFinite(balanceValue)) balance=amountMatches[1];
+      if(feeAmount===0 && (c.registrationFeePaid===true||/previously paid|renewal exempt|no registration fee payable/.test(category))) balance=0;
+      const isRenewal=/renewal/i.test(String(c.type||''));
+      let status='unknown';
+      if(amountPaid>0.009 && balance>0.009)status='partial';
+      else if(balance<=0.009 && (c.registrationFeePaid===true||amountPaid>0.009||/paid|exempt|no registration fee payable/.test(category)))status='paid';
+      else if(feeAmount>0 && (c.registrationFeePaid===false || /outstanding|unpaid|not paid|payable|pending/.test(category)))status='unpaid';
+      const resolvedAmount=feeAmount>0?feeAmount:(amountMatches.length?amountMatches[0]:0);
+      return {...c,_feeStatus:status,_feeType:isRenewal?'Contract Renewal Fee':'Registration Fee',_feeAmount:resolvedAmount,_feePaid:amountPaid,_feeBalance:balance,_feeRecordIndex:index};
     });
+  }
+  function membersMissingContract(){
+    const list=rows(),names=new Set(allContracts(list).map(c=>String(c.member||'').trim().toLowerCase()));
+    // Do not count exited members or accounts whose contracts have not yet been submitted
+    // as missing/overdue contract records in the registration-fee reconciliation.
+    const excluded=new Set(['samuel oyugi','sharon orina','esther obegi','bridget kadunyi']);
+    return list.filter(x=>!names.has(String(x.name||'').trim().toLowerCase()) && !excluded.has(String(x.name||'').trim().toLowerCase())).map(x=>x.name).sort((a,b)=>a.localeCompare(b));
   }
   function feeTable(records,emptyText){
     if(!records.length)return '<p style="padding:14px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">'+esc(emptyText)+'</p>';
     const body=records.map((c,i)=>{
       const recordIndex=Number(c._feeRecordIndex);
       const action=c._feeStatus==='paid'
-        ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'paid')" style="padding:8px 10px;border:0;border-radius:7px;background:#166534;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Payment Receipt</button>`
-        : c._feeStatus==='unpaid'
-          ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'unpaid')" style="padding:8px 10px;border:0;border-radius:7px;background:#9a3412;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Outstanding Notice</button>`
-          : `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'unknown')" style="padding:8px 10px;border:1px solid #94a3b8;border-radius:7px;background:#f1f5f9;color:#334155;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Verification Slip</button>`;
-      return '<tr><td>'+ (i+1) +'</td><td>'+esc(c.member)+'</td><td>'+esc(c.id||'—')+'</td><td>'+esc(c.type||'—')+'</td><td>'+esc(c.feeCategory||'—')+'</td><td style="text-align:right;white-space:nowrap;">'+(c._feeAmount>0?money(c._feeAmount):'Not recorded')+'</td><td>'+esc(c.signedAt||'—')+'</td><td>'+esc(c.adminStatus||c.status||'—')+'</td><td>'+action+'</td></tr>';
+        ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'paid')" style="padding:8px 10px;border:0;border-radius:7px;background:#166534;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Payment Record</button>`
+        : c._feeStatus==='partial'
+          ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'partial')" style="padding:8px 10px;border:0;border-radius:7px;background:#b45309;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Part-payment Record</button>`
+          : c._feeStatus==='unpaid'
+            ? `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'unpaid')" style="padding:8px 10px;border:0;border-radius:7px;background:#9a3412;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Balance Notice</button>`
+            : `<button type="button" onclick="ffDownloadRegistrationFeeDocument(${recordIndex},'unknown')" style="padding:8px 10px;border:1px solid #94a3b8;border-radius:7px;background:#f1f5f9;color:#334155;font-weight:800;cursor:pointer;white-space:nowrap;">⬇ Verification Slip</button>`;
+      const statusLabel=c._feeStatus==='partial'?'PARTIALLY PAID':c._feeStatus==='paid'?'PAID / EXEMPT':c._feeStatus==='unpaid'?'NOT PAID':'NOT SPECIFIED';
+      return '<tr><td>'+ (i+1) +'</td><td>'+esc(c.member)+'</td><td>'+esc(c.id||'—')+'</td><td>'+esc(c._feeType)+'</td><td>'+esc(c.feeCategory||'—')+'</td><td style="text-align:right;white-space:nowrap;">'+(c._feeAmount>0?money(c._feeAmount):'KSh 0 / Exempt')+'</td><td style="text-align:right;white-space:nowrap;">'+money(c._feePaid)+'</td><td style="text-align:right;white-space:nowrap;">'+money(c._feeBalance)+'</td><td>'+statusLabel+'</td><td>'+esc(c.signedAt||'—')+'</td><td>'+esc(c.adminStatus||c.status||'—')+'</td><td>'+action+'</td></tr>';
     }).join('');
-    return '<table style="width:100%;min-width:1220px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f1f5f9;"><th style="padding:9px;">No.</th><th style="padding:9px;text-align:left;">Member</th><th style="padding:9px;text-align:left;">Contract reference</th><th style="padding:9px;text-align:left;">Contract type</th><th style="padding:9px;text-align:left;">Fee declaration</th><th style="padding:9px;text-align:right;">Fee amount</th><th style="padding:9px;text-align:left;">Signed at</th><th style="padding:9px;text-align:left;">Contract status</th><th style="padding:9px;text-align:left;">Download</th></tr></thead><tbody>'+body+'</tbody></table>';
+    return '<table style="width:100%;min-width:1450px;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f1f5f9;"><th style="padding:9px;">No.</th><th style="padding:9px;text-align:left;">Member</th><th style="padding:9px;text-align:left;">Contract reference</th><th style="padding:9px;text-align:left;">Fee type</th><th style="padding:9px;text-align:left;">Contract register declaration</th><th style="padding:9px;text-align:right;">Total fee</th><th style="padding:9px;text-align:right;">Amount paid</th><th style="padding:9px;text-align:right;">Balance due</th><th style="padding:9px;text-align:left;">Payment status</th><th style="padding:9px;text-align:left;">Signed at</th><th style="padding:9px;text-align:left;">Contract status</th><th style="padding:9px;text-align:left;">Record</th></tr></thead><tbody>'+body+'</tbody></table>';
   }
   window.ffDownloadRegistrationFeeDocument=async function(recordIndex,mode){
     const record=registrationFeeRows()[Number(recordIndex)];
@@ -27714,7 +27838,7 @@ async function downloadIndividualSavingsReportsPDF() {
     const safe=String(record.member||'Member').trim().replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'');
     const issueDate=new Date().toLocaleDateString('en-KE',{day:'2-digit',month:'long',year:'numeric'});
     const isPaid=actualMode==='paid';
-    const title=isPaid?'REGISTRATION FEE PAYMENT RECEIPT':actualMode==='unpaid'?'REGISTRATION FEE OUTSTANDING NOTICE':'REGISTRATION FEE STATUS VERIFICATION SLIP';
+    const title=isPaid?'FEE PAYMENT RECORD':actualMode==='partial'?'PART-PAYMENT RECORD':actualMode==='unpaid'?'FEE BALANCE OUTSTANDING NOTICE':'FEE STATUS VERIFICATION SLIP';
     const accent=isPaid?[22,101,52]:actualMode==='unpaid'?[154,52,18]:[71,85,105];
     doc.setDrawColor(18,48,74);doc.setLineWidth(1);doc.rect(9,9,W-18,279);
     // Load the official group logo into the PDF (with a safe text-only fallback if the image host is unavailable).
@@ -27730,14 +27854,15 @@ async function downloadIndividualSavingsReportsPDF() {
     doc.setTextColor(...accent);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(title,W/2,headerY+25,{align:'center'});
     doc.setTextColor(71,85,105);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Document generated: '+issueDate,20,headerY+36);
     doc.setFont('helvetica','bold');doc.setTextColor(18,48,74);doc.setFontSize(11);doc.text('MEMBER & CONTRACT DETAILS',20,headerY+50);
-    const details=[['Member name',record.member||'Not recorded'],['Contract reference',record.id||'Not recorded'],['Contract type',record.type||'Not recorded'],['Contract signed',record.signedAt||'Not recorded'],['Contract status',record.adminStatus||record.status||'Not recorded'],['Registration fee declaration',record.feeCategory||'Not specified'],['Registration fee amount',record._feeAmount>0?money(record._feeAmount):'Not recorded in contract record']];
+    const details=[['Member name',record.member||'Not recorded'],['Contract reference',record.id||'Not recorded'],['Contract type',record.type||'Not recorded'],['Contract signed',record.signedAt||'Not recorded'],['Contract status',record.adminStatus||record.status||'Not recorded'],[record._feeType+' declaration',record.feeCategory||'Not specified'],['Total fee',record._feeAmount>0?money(record._feeAmount):'KSh 0 / Exempt'],['Amount received',money(record._feePaid)],['Balance due',money(record._feeBalance)]];
     let y=headerY+60;details.forEach(([label,value])=>{doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(71,85,105);doc.text(label+':',22,y);doc.setFont('helvetica','normal');doc.setTextColor(30,41,59);const lines=doc.splitTextToSize(String(value),W-85);doc.text(lines,78,y);y+=Math.max(8,lines.length*5+2);});
-    y+=8;doc.setDrawColor(...accent);doc.roundedRect(20,y,W-40,actualMode==='unpaid'?39:33,2,2,'S');
+    y+=8;doc.setDrawColor(...accent);doc.roundedRect(20,y,W-40,actualMode==='unpaid'||actualMode==='partial'?39:33,2,2,'S');
     doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...accent);
     if(isPaid){doc.text('PAYMENT STATUS: RECORDED AS PAID',W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('The published Contract Submission Register records this member’s registration fee as paid.',W/2,y+20,{align:'center'});doc.text('Payment date and transaction reference were not supplied in the contract record.',W/2,y+26,{align:'center'});}
+    else if(actualMode==='partial'){doc.text('PAYMENT STATUS: PARTIALLY PAID — BALANCE ONLY' ,W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('Amount received: '+money(record._feePaid)+'    Remaining balance: '+money(record._feeBalance),W/2,y+21,{align:'center'});doc.text('Do not request the full fee again; only the balance remains due.',W/2,y+29,{align:'center'});}
     else if(actualMode==='unpaid'){doc.text('PAYMENT STATUS: NOT PAID / OUTSTANDING',W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('The published Contract Submission Register records this registration fee as outstanding.',W/2,y+20,{align:'center'});doc.text('Please settle the fee and retain the official payment confirmation.',W/2,y+27,{align:'center'});doc.text('This notice is not a payment receipt.',W/2,y+34,{align:'center'});}
     else{doc.text('PAYMENT STATUS: NOT SPECIFIED',W/2,y+11,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(51,65,85);doc.text('The contract record does not clearly state whether the fee was paid.',W/2,y+20,{align:'center'});doc.text('Admin must verify the original payment evidence before issuing a receipt.',W/2,y+26,{align:'center'});}
-    const noteY=y+(actualMode==='unpaid'?51:45);doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text(doc.splitTextToSize('System-generated document based only on the registration fee declaration in the published Future Finders Chama website records. It does not independently verify an M-Pesa, bank or cash transaction. For paid records, this document is a record-based acknowledgement; no missing payment date or transaction code has been invented.',W-40),20,noteY);
+    const noteY=y+(actualMode==='unpaid'||actualMode==='partial'?51:45);doc.setFont('helvetica','italic');doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text(doc.splitTextToSize('System-generated document based only on the registration fee declaration in the published Future Finders Chama website records. It does not independently verify an M-Pesa, bank or cash transaction. For paid records, this document is a record-based acknowledgement; no missing payment date or transaction code has been invented.',W-40),20,noteY);
     // Leadership signatories: printed names are system-presented signature blocks, not handwritten signatures.
     const signY=Math.min(244,Math.max(noteY+20,225));
     const signatories=[
@@ -27754,21 +27879,29 @@ async function downloadIndividualSavingsReportsPDF() {
   window.ffRenderRegistrationFees=function(){
     const records=registrationFeeRows();
     const paid=records.filter(c=>c._feeStatus==='paid');
+    const partial=records.filter(c=>c._feeStatus==='partial');
     const unpaid=records.filter(c=>c._feeStatus==='unpaid');
     const unknown=records.filter(c=>c._feeStatus==='unknown');
-    const paidAmount=paid.reduce((s,c)=>s+c._feeAmount,0);
-    const unpaidAmount=unpaid.reduce((s,c)=>s+c._feeAmount,0);
+    const paidAmount=records.reduce((s,c)=>s+c._feePaid,0);
+    const partialBalance=partial.reduce((s,c)=>s+c._feeBalance,0);
+    const unpaidAmount=unpaid.reduce((s,c)=>s+c._feeBalance,0);
+    const missing=membersMissingContract();
     const metrics=byId('ffRegistrationFeeMetrics');
     if(metrics)metrics.innerHTML=[
-      card('Paid contract records',paid.length,'Explicitly recorded as paid'),
-      card('Unpaid contract records',unpaid.length,'Flagged outstanding / not paid'),
-      card('Recorded paid amount',money(paidAmount),'Sum of fee amounts on paid records'),
-      card('Outstanding amount',money(unpaidAmount),'Sum of fee amounts on unpaid records'),
-      card('Payment status unknown',unknown.length,'Requires checking against receipts')
+      card('Members in contract register',records.length,'Unique contract-bearing member records'),
+      card('Paid / exempt records',paid.length,'No outstanding fee balance'),
+      card('Partially paid records',partial.length,'Part-payments retained; only balances due'),
+      card('Fully unpaid records',unpaid.length,'No payment recorded; full balance due'),
+      card('Amount received',money(paidAmount),'Sum of all recorded payments, including part-payments'),
+      card('Partial balances due',money(partialBalance),'Remaining balances on part-paid fees'),
+      card('Fully unpaid balance',money(unpaidAmount),'Balance due where no payment is recorded'),
+      card('Members missing a contract',missing.length,'Member accounts with no contract-register entry')
     ].join('');
     const paidBox=byId('ffRegistrationFeesPaidTable');if(paidBox)paidBox.innerHTML=feeTable(paid,'No contract records are currently marked as paid.');
+    const partialBox=byId('ffRegistrationFeesPartialTable');if(partialBox)partialBox.innerHTML=feeTable(partial,'No partial fee payments are recorded in the contract register.');
     const unpaidBox=byId('ffRegistrationFeesUnpaidTable');if(unpaidBox)unpaidBox.innerHTML=feeTable(unpaid,'No contract records are currently marked as unpaid / outstanding.');
-    const unknownBox=byId('ffRegistrationFeesUnknownTable');if(unknownBox)unknownBox.innerHTML=feeTable(unknown,'All contract records have an explicit paid or unpaid declaration.');
+    const unknownBox=byId('ffRegistrationFeesUnknownTable');if(unknownBox)unknownBox.innerHTML=feeTable(unknown,'All contract records have an explicit fee declaration.');
+    const missingBox=byId('ffRegistrationFeesMissingContracts');if(missingBox)missingBox.innerHTML=(missing.length?'<ul style="padding:12px 28px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;">'+missing.map(n=>'<li style="padding:4px 0;">'+esc(n)+'</li>').join('')+'</ul>':'<p style="padding:12px;color:#166534;">No active member is currently flagged as missing a submitted contract.</p>')+'<div style="margin-top:8px;padding:12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;"><b>Excluded from the missing-contract count:</b><ul style="margin:6px 0 0;padding-left:22px;"><li><b>SAMUEL OYUGI</b> — membership exit completed; exclude from active registration-fee reconciliation.</li><li><b>SHARON ORINA</b> — contract not yet submitted.</li><li><b>ESTHER OBEGI</b> — contract not yet submitted.</li><li><b>BRIDGET KADUNYI</b> — contract not yet submitted.</li></ul><small>These three pending submissions are not treated as fully unpaid registration fees. Add them to the fee register when their contracts are submitted and the fee terms are known.</small></div>';
     return records;
   };
   window.ffToggleRegistrationFees=function(force){
@@ -27779,8 +27912,8 @@ async function downloadIndividualSavingsReportsPDF() {
   };
   window.ffExportRegistrationFees=function(){
     const records=registrationFeeRows();
-    const data=[['Member','Contract reference','Contract type','Fee declaration','Fee amount (KSh)','Payment status','Signed at','Contract status','Admin notes'],
-      ...records.map(c=>[c.member,c.id||'',c.type||'',c.feeCategory||'',c._feeAmount,c._feeStatus==='paid'?'Paid':c._feeStatus==='unpaid'?'Not paid / outstanding':'Not specified',c.signedAt||'',c.adminStatus||c.status||'',c.adminNotes||''])];
+    const data=[['Member','Contract reference','Fee type','Fee declaration','Total fee (KSh)','Amount paid (KSh)','Balance due (KSh)','Payment status','Signed at','Contract status','Admin notes'],
+      ...records.map(c=>[c.member,c.id||'',c._feeType,c.feeCategory||'',c._feeAmount,c._feePaid,c._feeBalance,c._feeStatus==='paid'?'Paid / exempt':c._feeStatus==='partial'?'Partially paid':c._feeStatus==='unpaid'?'Not paid / outstanding':'Not specified',c.signedAt||'',c.adminStatus||c.status||'',c.adminNotes||''])];
     download('Future_Finders_Registration_Fees_Report.csv',csv(data));
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.ffRefreshAdminDashboard);else window.ffRefreshAdminDashboard();
@@ -29005,7 +29138,18 @@ document.addEventListener('DOMContentLoaded', function(){
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function memberRows(){
     if(typeof members==='undefined'||!members||typeof members!=='object')return [];
-    return Object.entries(members).map(([recordName,member])=>({name:displayMemberName(recordName),recordName,member:member||{}})).sort((a,b)=>a.name.localeCompare(b.name));
+    const rows=Object.entries(members).map(([recordName,member])=>({name:displayMemberName(recordName),recordName,member:member||{}}));
+    // Keep Fanuna's published approved membership visible in the compliance register,
+    // even if an older cached member object is missing from a browser copy.
+    const fanunaKey=rows.findIndex(x=>canonicalRecordName(x.name)==='fanunamuhavi');
+    if(fanunaKey<0){
+      rows.push({name:'FANUNA MUHAVI',recordName:'FANUNA MUHAVI',member:{
+        savings:0,loans:[],contracts:[{id:'FFC-2026-60653075',member:'FANUNA MUHAVI',adminStatus:'Approved / Active',startDate:'2026-12-13',expiryDate:'2027-12-31'}],
+        registrationFee:'Outstanding — KSh 200; payment confirmation not provided',
+        note:'Approved savings-only member. KSh 200 initial savings was stated but no deposit has been made; current savings balance KSh 0. Registration fee KSh 200 remains outstanding.'
+      }});
+    }
+    return rows.sort((a,b)=>a.name.localeCompare(b.name));
   }
   function getMGRRows(name){
     let rows=[];
@@ -29059,7 +29203,49 @@ document.addEventListener('DOMContentLoaded', function(){
       else if(totalPaidMatch)noteOutstanding=Math.max(0,(Number(totalPaidMatch[1].replace(/,/g,''))||0)-(Number(totalPaidMatch[2].replace(/,/g,''))||0));
       if(noteOutstanding>0.009){notePenaltyOutstanding=noteOutstanding;reasons.push('Member note records an unverified unpaid fine of '+money(noteOutstanding)+'. Admin must verify the payment and update the official penalty record.');}
     }
-    return {name,member,compliant:reasons.length===0,reasons,loanBalance,loanPenaltyOutstanding,mgrOutstanding,notePenaltyOutstanding,memberFines,loansChecked:loans.length,mgrRecords:mgr.length,savings:Math.max(0,Number(member.savings)||0),monthlyEntries:Array.isArray(member.monthly)?member.monthly.length:0};
+    // Registration and contract-renewal fees are financial compliance obligations.
+    // Prefer the current published contract register, with member.contracts as fallback.
+    let feeContracts=Array.isArray(member.contracts)?member.contracts.slice():[];
+    try{
+      if(typeof window.ffGetPublishedMemberContracts==='function'){
+        const published=window.ffGetPublishedMemberContracts(name);
+        if(published.length)feeContracts=published;
+      }
+    }catch(e){}
+    const feeRecords=feeContracts.filter(c=>c && (c.registrationFeePaid===false || /outstanding|unpaid|not paid|payable|pending|partially paid/i.test(String(c.feeCategory||''))));
+    const seenFeeTypes=new Set();
+    feeRecords.forEach(c=>{
+      const isRenewal=/renewal/i.test(String(c.type||''));
+      const feeType=isRenewal?'contract renewal fee':'registration fee';
+      const key=feeType+'|'+String(c.id||'');
+      if(seenFeeTypes.has(key))return;
+      seenFeeTypes.add(key);
+      const total=Math.max(0,Number(c.contractFee||0)||0);
+      const category=String(c.feeCategory||'');
+      const amounts=[...category.matchAll(/KSh\s*([\d,]+(?:\.\d{1,2})?)/gi)].map(m=>Number(m[1].replace(/,/g,''))||0);
+      let paid=Math.max(0,Number(c.registrationFeeAmountPaid??c.feeAmountPaid??c.amountPaid??0)||0);
+      if(paid<=0.009 && /partially paid/i.test(category) && amounts.length>=2)paid=amounts[0];
+      let balanceRaw=Number(c.registrationFeeBalance??c.feeBalance);
+      let balance=Number.isFinite(balanceRaw)?Math.max(0,balanceRaw):Math.max(0,total-paid);
+      if(/partially paid/i.test(category)&&amounts.length>=2&&!Number.isFinite(balanceRaw))balance=amounts[1];
+      if(balance<=0.009)return;
+      const detail=balance>0?' balance of '+money(balance):'';
+      const ref=c.id?' ('+c.id+')':'';
+      const paymentDetail=paid>0.009?' after recording '+money(paid)+' already paid; only the remaining':' of';
+      const reason=isRenewal?'Contract renewal fee'+detail+' remains outstanding'+ref+'.':(paid>0.009?'Registration fee partially paid: '+money(paid)+' received; remaining balance '+money(balance)+' is outstanding'+ref+'.':'Registration fee'+detail+' remains outstanding'+ref+'.');
+      if(!reasons.includes(reason))reasons.push(reason);
+    });
+    // Catch member-level unpaid registration fees even when a contract copy is missing.
+    const memberFeeText=String(member.registrationFee||'');
+    const memberFeeDue=Math.max(0,Number(member.registrationFeeBalance??member.registrationFeeAmount??0)||0);
+    if(/outstanding|unpaid|pending|not provided/i.test(memberFeeText) && !feeRecords.some(c=>!/renewal/i.test(String(c.type||'')))){
+      const amount=memberFeeDue||200;
+      const reason='Registration fee of '+money(amount)+' remains outstanding.';
+      if(!reasons.includes(reason))reasons.push(reason);
+    }
+    const renewalFeeOutstanding=feeRecords.some(c=>/renewal/i.test(String(c.type||'')) && Math.max(0,Number(c.registrationFeeBalance??c.feeBalance??(Number(c.contractFee||0)-Number(c.registrationFeeAmountPaid||0)))||0)>0.009);
+    const registrationFeeOutstanding=feeRecords.some(c=>!/renewal/i.test(String(c.type||'')) && Math.max(0,Number(c.registrationFeeBalance??c.feeBalance??(Number(c.contractFee||0)-Number(c.registrationFeeAmountPaid||0)))||0)>0.009) || (!feeContracts.length && /outstanding|unpaid|pending|not provided/i.test(memberFeeText));
+    return {name,member,compliant:reasons.length===0,reasons,loanBalance,loanPenaltyOutstanding,mgrOutstanding,notePenaltyOutstanding,memberFines,registrationFeeOutstanding,renewalFeeOutstanding,loansChecked:loans.length,mgrRecords:mgr.length,savings:Math.max(0,Number(member.savings)||0),monthlyEntries:Array.isArray(member.monthly)?member.monthly.length:0};
   }
   // Public read-only assessment used by the interest-distribution safeguard.
   // Unknown members fail closed: they cannot receive a distribution until their
@@ -29173,9 +29359,9 @@ document.addEventListener('DOMContentLoaded', function(){
       if(result.compliant){
         doc.text('has met the recorded financial compliance requirements of Future Finders Chama Group',W/2,94,{align:'center'});
         doc.text('as at the date of issue, based on the published member, loan and penalty records.',W/2,101,{align:'center'});
-        const checks=[['Loan repayments','No outstanding loan repayment balance'],['Loan penalties','No unpaid loan penalties'],['Merry-Go-Round penalties','No unpaid Merry-Go-Round penalties']];
-        const x=42,y=111,w=W-84,rowH=9;
-        doc.setFillColor(240,253,250);doc.setDrawColor(153,209,197);doc.roundedRect(x,y,w,rowH*3+4,2,2,'FD');
+        const checks=[['Loan repayments','No outstanding loan repayment balance'],['Loan penalties','No unpaid loan penalties'],['Merry-Go-Round penalties','No unpaid Merry-Go-Round penalties'],['Registration fees','No unpaid registration fee'],['Contract renewal fees','No unpaid contract renewal fee']];
+        const x=32,y=108,w=W-64,rowH=7.2;
+        doc.setFillColor(240,253,250);doc.setDrawColor(153,209,197);doc.roundedRect(x,y,w,rowH*checks.length+4,2,2,'FD');
         checks.forEach((r,i)=>{const yy=y+8+i*rowH;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(18,48,74);doc.text(r[0],x+8,yy);doc.setFont('helvetica','normal');doc.setTextColor(21,128,61);doc.text('CLEARED  -  '+r[1],x+72,yy);});
       }else{
         doc.setTextColor(153,27,27);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('has NOT met all recorded financial compliance requirements.',W/2,94,{align:'center'});
@@ -30868,11 +31054,14 @@ function stats(){let awarded=data.awards.length,amount=data.awards.reduce((n,a)=
 function monthOf(m){if(m.date){const d=parseDate(m.date);if(d)return d.getMonth();}if(Number.isInteger(m.month))return m.month;const n=String(m.notes||'').toLowerCase();const months=['january','february','march','april','may','june','july','august','september','october','november','december'];return months.findIndex(x=>n.includes(x));}
 const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 function orderedMembers(){return data.members.slice().sort((a,b)=>{const ma=monthOf(a),mb=monthOf(b);if(ma!==mb)return (ma<0?99:ma)-(mb<0?99:mb);const day=m=>m.date?(parseDate(m.date)?.getDate()||99):Number((String(m.notes||'').match(/(\d{1,2})\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)/i)||[])[1]||99);return day(a)-day(b)||a.name.localeCompare(b.name);});}
-const FF_BIRTHDAY_AWARD_AMOUNT=5000;const FF_BIRTHDAY_TRANSACTION_FEE_PER_5000=100;function birthdayTransactionFee(){return Math.ceil(FF_BIRTHDAY_AWARD_AMOUNT/5000)*FF_BIRTHDAY_TRANSACTION_FEE_PER_5000;}function contributionTarget(){return FF_BIRTHDAY_AWARD_AMOUNT+birthdayTransactionFee();}
-function contributionShare(){return data.members.length?205:0;}
+const FF_BIRTHDAY_AWARD_AMOUNT=5000;const FF_BIRTHDAY_GENERAL_TRANSACTION_FEE=50;function birthdayTransactionFee(){return FF_BIRTHDAY_GENERAL_TRANSACTION_FEE;}function contributionTarget(){return FF_BIRTHDAY_AWARD_AMOUNT+birthdayTransactionFee();}
+function exactContributionShare(){return data.members.length?contributionTarget()/data.members.length:0;}
+function contributionShare(){return data.members.length?Math.ceil(exactContributionShare()):0;}
+function expectedBirthdayCollection(){return contributionShare()*data.members.length;}
+function birthdayCollectionSurplus(){return Math.max(0,expectedBirthdayCollection()-contributionTarget());}
 function contributed(m){return Number(m.contributed||0);}
 function contributionBalance(m){return Math.max(0,contributionShare()-contributed(m));}
-function renderContributions(){const sum=document.getElementById('ffBirthdayContributionSummary'),table=document.getElementById('ffBirthdayContributionTable');if(!sum||!table)return;const share=contributionShare(),suggested=share,paid=data.members.reduce((n,m)=>n+contributed(m),0),target=contributionTarget(),count=data.members.length,totalFund=target*count,annualPerMember=count?totalFund/count:0;sum.innerHTML='<b>Total birthday fund including transaction costs:</b> KSh '+totalFund.toLocaleString('en-KE')+'<br><b>Cash award per recipient:</b> KSh '+FF_BIRTHDAY_AWARD_AMOUNT.toLocaleString('en-KE')+'<br><b>Transaction cost per KSh 5,000 payout:</b> KSh '+birthdayTransactionFee().toLocaleString('en-KE')+'<br><b>Total collection target per birthday:</b> KSh '+target.toLocaleString('en-KE')+'<br><b>Registered contributors:</b> '+count+'<br><b>Exact contribution per member, per birthday:</b> KSh '+share.toLocaleString('en-KE',{maximumFractionDigits:2})+'<br><b>Suggested rounded contribution per member, per birthday:</b> KSh '+suggested.toLocaleString('en-KE')+'<br><b>Estimated total annual contribution per member:</b> KSh '+annualPerMember.toLocaleString('en-KE')+'<br><b>Total contributions received:</b> KSh '+paid.toLocaleString('en-KE')+'<br><b>Remaining to collect for one award:</b> KSh '+Math.max(0,target-paid).toLocaleString('en-KE');table.innerHTML='<table style="width:100%;min-width:650px;border-collapse:collapse;background:#fff;font-size:12px;"><thead><tr style="background:#92400e;color:white;"><th style="padding:8px;text-align:left;">Member</th><th style="padding:8px;">Suggested share</th><th style="padding:8px;">Contributed</th><th style="padding:8px;">Balance</th><th style="padding:8px;">Action</th></tr></thead><tbody>'+orderedMembers().map(m=>'<tr style="border-bottom:1px solid #fde68a;"><td style="padding:8px;">'+esc(m.name)+'</td><td style="padding:8px;text-align:center;">KSh '+share.toLocaleString('en-KE',{maximumFractionDigits:2})+'</td><td style="padding:8px;text-align:center;">KSh '+contributed(m).toLocaleString('en-KE')+'</td><td style="padding:8px;text-align:center;">KSh '+contributionBalance(m).toLocaleString('en-KE',{maximumFractionDigits:2})+'</td><td style="padding:8px;text-align:center;"><button type="button" onclick="ffBirthdayRecordContribution(\''+esc(m.id)+'\')">Record payment</button></td></tr>').join('')+'</tbody></table>';}
+function renderContributions(){const sum=document.getElementById('ffBirthdayContributionSummary'),table=document.getElementById('ffBirthdayContributionTable');if(!sum||!table)return;const share=contributionShare(),exact=exactContributionShare(),paid=data.members.reduce((n,m)=>n+contributed(m),0),target=contributionTarget(),count=data.members.length,expected=expectedBirthdayCollection(),surplus=birthdayCollectionSurplus();sum.innerHTML='<b>Birthday award:</b> KSh '+FF_BIRTHDAY_AWARD_AMOUNT.toLocaleString('en-KE')+'<br><b>One general transaction fee:</b> KSh '+birthdayTransactionFee().toLocaleString('en-KE')+'<br><b>Total collection target per birthday:</b> KSh '+target.toLocaleString('en-KE')+'<br><b>Registered contributors:</b> '+count+'<br><b>Exact share per member:</b> KSh '+exact.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2})+'<br><b>Rounded contribution per member:</b> KSh '+share.toLocaleString('en-KE')+'<br><b>Total expected collection:</b> KSh '+expected.toLocaleString('en-KE')+'<br><b>Surplus after award and fee:</b> KSh '+surplus.toLocaleString('en-KE')+'<br><b>Total contributions received:</b> KSh '+paid.toLocaleString('en-KE')+'<br><b>Remaining to collect:</b> KSh '+Math.max(0,expected-paid).toLocaleString('en-KE');table.innerHTML='<table style="width:100%;min-width:650px;border-collapse:collapse;background:#fff;font-size:12px;"><thead><tr style="background:#92400e;color:white;"><th style="padding:8px;text-align:left;">Member</th><th style="padding:8px;">Suggested share</th><th style="padding:8px;">Contributed</th><th style="padding:8px;">Balance</th><th style="padding:8px;">Action</th></tr></thead><tbody>'+orderedMembers().map(m=>'<tr style="border-bottom:1px solid #fde68a;"><td style="padding:8px;">'+esc(m.name)+'</td><td style="padding:8px;text-align:center;">KSh '+share.toLocaleString('en-KE')+'</td><td style="padding:8px;text-align:center;">KSh '+contributed(m).toLocaleString('en-KE')+'</td><td style="padding:8px;text-align:center;">KSh '+contributionBalance(m).toLocaleString('en-KE',{maximumFractionDigits:2})+'</td><td style="padding:8px;text-align:center;"><button type="button" onclick="ffBirthdayRecordContribution(\''+esc(m.id)+'\')">Record payment</button></td></tr>').join('')+'</tbody></table>';}
 window.ffBirthdayRecordContribution=function(id){const m=data.members.find(x=>x.id===id);if(!m)return;const amount=prompt('Contribution received from '+m.name+' (KSh):',''+Math.max(0,Math.ceil(contributionBalance(m))));if(amount===null)return;const n=Number(amount);if(!Number.isFinite(n)||n<0)return alert('Enter a valid contribution amount.');const ref=prompt('Payment reference (optional):','')||'';m.contributed=contributed(m)+n;m.contributionDate=new Date().toISOString().slice(0,10);m.contributionRef=ref.trim();save();render();};
 function render(){let rows=document.getElementById('ffBirthdayRegisterRows');if(!rows)return;const ordered=orderedMembers();let html='',idx=0;monthNames.forEach((month,mi)=>{const group=ordered.filter(m=>monthOf(m)===mi);html+=`<tr style="background:#ede9fe;color:#581c87;"><td colspan="8" style="padding:10px;font-weight:900;letter-spacing:1px;">🎂 ${month} <span style="font-weight:600;font-size:11px;">(${group.length} member${group.length===1?'':'s'})</span></td></tr>`;group.forEach(m=>{idx++;html+=`<tr style="border-bottom:1px solid #f3e8ff;background:${idx%2?'#fff':'#fdfaff'}"><td style="padding:9px;">${idx}</td><td style="padding:9px;font-weight:800;color:#581c87;">${esc(m.name)}</td><td style="padding:9px;">${esc(m.phone||'Not recorded')}</td><td style="padding:9px;">${fmt(m.date)}${m.notes?`<div style="font-size:10px;color:#b45309;">${esc(m.notes)}</div>`:''}</td><td style="padding:9px;font-weight:800;color:#166534;">${ageDetails(m.date).age}</td><td style="padding:9px;">${nextBirthday(m.date)}</td><td style="padding:9px;">${status(m.id)}</td><td style="padding:9px;white-space:nowrap;"><button onclick="ffBirthdayOpenAward('${esc(m.id)}')">🏆 Award</button> <button onclick="ffBirthdayEditMember('${esc(m.id)}')">Edit</button></td></tr>`;});});rows.innerHTML=html;
 const monthly=document.getElementById('ffBirthdayMonthlyCards');
@@ -30885,8 +31074,8 @@ if(monthly){
     </div>`;
   }).join('');
 }
-let st=stats(),birthdayFund=contributionTarget()*data.members.length,suggestedBirthdayShare=data.members.length?205:0,cards=[['🎂 REGISTERED MEMBERS',st.count],['💰 TOTAL BIRTHDAY FUND','KSh '+birthdayFund.toLocaleString('en-KE')],['🤝 EACH MEMBER / BIRTHDAY','KSh '+suggestedBirthdayShare.toLocaleString('en-KE')],['🏆 AWARDS RECORDED',st.awarded],['⏳ AWAITING AWARD',st.pending],['💵 TOTAL AWARDED','KSh '+st.amount.toLocaleString('en-KE')]];document.getElementById('ffBirthdayStats').innerHTML=cards.map(c=>`<div style="padding:13px;background:#fff;border:1px solid #e9d5ff;border-radius:11px;text-align:center;"><div style="font-size:10px;color:#7e22ce;font-weight:900;">${c[0]}</div><div style="font-size:22px;color:#581c87;font-weight:900;margin-top:5px;">${c[1]}</div></div>`).join('');
-let hist=data.awards.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('ffBirthdayFinancialSummary').innerHTML=`<b>Total birthday fund (including transaction costs):</b> KSh ${(contributionTarget()*data.members.length).toLocaleString('en-KE')}<br><b>Suggested contribution per member per birthday:</b> KSh ${suggestedBirthdayShare.toLocaleString('en-KE')}<br><b>Cash award per recipient:</b> KSh ${FF_BIRTHDAY_AWARD_AMOUNT.toLocaleString('en-KE')}<br><b>Transaction cost per KSh 5,000 payout:</b> KSh ${birthdayTransactionFee().toLocaleString('en-KE')}<br><b>Total collection target per birthday:</b> KSh ${contributionTarget().toLocaleString('en-KE')}<br><b>Total award payments:</b> ${st.awarded}<br><b>Total amount awarded:</b> KSh ${st.amount.toLocaleString('en-KE')}<br><b>Members still awaiting an award:</b> ${st.pending}`;
+let st=stats(),birthdayFund=expectedBirthdayCollection(),suggestedBirthdayShare=contributionShare(),cards=[['🎂 REGISTERED MEMBERS',st.count],['💰 EXPECTED COLLECTION','KSh '+birthdayFund.toLocaleString('en-KE')],['🤝 EACH MEMBER / BIRTHDAY','KSh '+suggestedBirthdayShare.toLocaleString('en-KE')],['🏆 AWARDS RECORDED',st.awarded],['⏳ AWAITING AWARD',st.pending],['💵 TOTAL AWARDED','KSh '+st.amount.toLocaleString('en-KE')]];document.getElementById('ffBirthdayStats').innerHTML=cards.map(c=>`<div style="padding:13px;background:#fff;border:1px solid #e9d5ff;border-radius:11px;text-align:center;"><div style="font-size:10px;color:#7e22ce;font-weight:900;">${c[0]}</div><div style="font-size:22px;color:#581c87;font-weight:900;margin-top:5px;">${c[1]}</div></div>`).join('');
+let hist=data.awards.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('ffBirthdayFinancialSummary').innerHTML=`<b>Birthday award:</b> KSh ${FF_BIRTHDAY_AWARD_AMOUNT.toLocaleString('en-KE')}<br><b>One general transaction fee:</b> KSh ${birthdayTransactionFee().toLocaleString('en-KE')}<br><b>Total collection target:</b> KSh ${contributionTarget().toLocaleString('en-KE')}<br><b>Exact share per member:</b> KSh ${exactContributionShare().toFixed(2)}<br><b>Rounded contribution per member:</b> KSh ${suggestedBirthdayShare.toLocaleString('en-KE')}<br><b>Total expected collection:</b> KSh ${expectedBirthdayCollection().toLocaleString('en-KE')}<br><b>Surplus:</b> KSh ${birthdayCollectionSurplus().toLocaleString('en-KE')}<br><b>Total award payments:</b> ${st.awarded}<br><b>Total amount awarded:</b> KSh ${st.amount.toLocaleString('en-KE')}<br><b>Members still awaiting an award:</b> ${st.pending}`;
 renderContributions();
 document.getElementById('ffBirthdayAwardHistory').innerHTML=hist.length?`<table style="width:100%;min-width:650px;border-collapse:collapse;font-size:11px;background:#fff;"><thead><tr><th>Member</th><th>Date</th><th>Amount (KSh)</th><th>Payment reference</th><th>Remarks</th></tr></thead><tbody>${hist.map(a=>`<tr><td>${esc((data.members.find(m=>m.id===a.memberId)||{}).name||'Member removed')}</td><td>${fmt(a.date)}</td><td>${Number(a.amount||0).toLocaleString('en-KE')}</td><td>${esc(a.ref||'—')}</td><td>${esc(a.notes||'—')}</td></tr>`).join('')}</tbody></table>`:'<p>No birthday awards recorded yet.</p>';
 }
@@ -30908,7 +31097,7 @@ window.ffBirthdayDownloadRegisterPDF=async function(){
   monthNames.forEach((month,mi)=>{
     const group=ordered.filter(m=>monthOf(m)===mi);
     body.push([{content:month+' ('+group.length+' members)',colSpan:10,styles:{fillColor:[232,244,238],textColor:[23,75,56],fontStyle:'bold'}}]);
-    group.forEach((m,i)=>body.push([String(body.filter(r=>!r[0]?.colSpan).length+1),m.name,m.phone||'Not recorded',m.date?fmt(m.date):'Year not confirmed',ageDetails(m.date).age,nextBirthday(m.date),status(m.id),contributionShare().toFixed(2),contributed(m).toFixed(2),contributionBalance(m).toFixed(2)]));
+    group.forEach((m,i)=>body.push([String(body.filter(r=>!r[0]?.colSpan).length+1),m.name,m.phone||'Not recorded',m.date?fmt(m.date):'Year not confirmed',ageDetails(m.date).age,nextBirthday(m.date),status(m.id),String(contributionShare()),contributed(m).toFixed(2),contributionBalance(m).toFixed(2)]));
   });
   doc.autoTable({startY:32,head:[['#','Member','Phone','Date of birth','Current age','Next birthday','Award status','Share KSh','Paid KSh','Balance KSh']],body,styles:{fontSize:7.5,cellPadding:2},headStyles:{fillColor:[23,75,56]},theme:'grid',margin:{left:8,right:8}});
   ffBirthdayAddSignatures(doc,(doc.lastAutoTable?.finalY||32)+12);
@@ -30920,13 +31109,13 @@ window.ffBirthdayDownloadAwardReport=async function(){
   await ffBirthdayAddPdfBrand(doc,'BIRTHDAY AWARD & FINANCIAL REPORT');
   const rows=data.awards.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(a=>[(data.members.find(m=>m.id===a.memberId)||{}).name||'Member removed',fmt(a.date),Number(a.amount||0).toLocaleString('en-KE'),a.ref||'—',a.notes||'—']);
   doc.setTextColor(30,30,30);doc.setFontSize(10);doc.text('Awards recorded: '+st.awarded+'   |   Awaiting award: '+st.pending+'   |   Total awarded: KSh '+st.amount.toLocaleString('en-KE'),12,35);
-  doc.text('Target per birthday: KSh '+contributionTarget().toLocaleString('en-KE')+' | Members: '+data.members.length+' | Suggested share each: KSh '+contributionShare().toFixed(2),12,41);
+  doc.text('Target per birthday: KSh '+contributionTarget().toLocaleString('en-KE')+' | Members: '+data.members.length+' | Exact share: KSh '+exactContributionShare().toFixed(2)+' | Rounded share: KSh '+contributionShare()+' | Expected collection: KSh '+expectedBirthdayCollection()+' | Surplus: KSh '+birthdayCollectionSurplus(),12,41);
   doc.autoTable({startY:47,head:[['Member','Date awarded','Amount (KSh)','Payment reference','Remarks']],body:rows.length?rows:[['No awards recorded yet.','','','','']],styles:{fontSize:8,cellPadding:2.5},headStyles:{fillColor:[23,75,56]},theme:'grid',margin:{left:10,right:10}});
-  let y=(doc.lastAutoTable?.finalY||47)+10;doc.autoTable({startY:y,head:[['Contributor','Suggested share KSh','Contributed KSh','Balance KSh','Payment reference']],body:orderedMembers().map(m=>[m.name,contributionShare().toFixed(2),contributed(m).toFixed(2),contributionBalance(m).toFixed(2),m.contributionRef||'—']),styles:{fontSize:8,cellPadding:2.3},headStyles:{fillColor:[146,64,14]},theme:'grid',margin:{left:10,right:10}});
+  let y=(doc.lastAutoTable?.finalY||47)+10;doc.autoTable({startY:y,head:[['Contributor','Suggested share KSh','Contributed KSh','Balance KSh','Payment reference']],body:orderedMembers().map(m=>[m.name,String(contributionShare()),contributed(m).toFixed(2),contributionBalance(m).toFixed(2),m.contributionRef||'—']),styles:{fontSize:8,cellPadding:2.3},headStyles:{fillColor:[146,64,14]},theme:'grid',margin:{left:10,right:10}});
   ffBirthdayAddSignatures(doc,(doc.lastAutoTable?.finalY||47)+12);
   doc.save('Future_Finders_Birthday_Award_Financial_Report.pdf');
 };
-window.ffBirthdayDownloadCSV=function(){let lines=[['Member','Phone number','Date of birth','Current age','Age on next birthday','Notes','Award status','Award amount KSh','Date awarded','Payment reference','Award remarks','Suggested contribution KSh','Contributed KSh','Contribution balance KSh','Contribution date','Contribution reference'],...orderedMembers().map(m=>{let a=data.awards.find(x=>x.memberId===m.id),age=ageDetails(m.date);return[m.name,m.phone||'',m.date||'',age.age,age.turning,m.notes||'',a?'Awarded':'Pending',a?.amount??'',a?.date??'',a?.ref??'',a?.notes??'',contributionShare().toFixed(2),contributed(m),contributionBalance(m).toFixed(2),m.contributionDate||'',m.contributionRef||''];})];let csv=lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_Birthday_Register_and_Awards.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+window.ffBirthdayDownloadCSV=function(){let lines=[['Member','Phone number','Date of birth','Current age','Age on next birthday','Notes','Award status','Award amount KSh','Date awarded','Payment reference','Award remarks','Suggested contribution KSh','Contributed KSh','Contribution balance KSh','Contribution date','Contribution reference'],...orderedMembers().map(m=>{let a=data.awards.find(x=>x.memberId===m.id),age=ageDetails(m.date);return[m.name,m.phone||'',m.date||'',age.age,age.turning,m.notes||'',a?'Awarded':'Pending',a?.amount??'',a?.date??'',a?.ref??'',a?.notes??'',contributionShare(),contributed(m),contributionBalance(m).toFixed(2),m.contributionDate||'',m.contributionRef||''];})];let csv=lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Future_Finders_Birthday_Register_and_Awards.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 save();
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',render,{once:true});}else{render();}
 })();
