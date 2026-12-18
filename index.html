@@ -15628,8 +15628,61 @@ const members = {
       }
     ],
     loans: []
+  },
+  "FANUNA MUHAVI": {
+    phone: "0719804828",
+    password: "0719804828",
+    email: "fanunaomar19@gmail.com",
+    idNumber: "42755000",
+    dob: "2002-09-15",
+    age: 24,
+    address: "Kapsabet",
+    occupation: "Student",
+    comm: "WhatsApp",
+    applicationReference: "FFC-APP-60653075",
+    category: "Category C (Other - Savings Only)",
+    participation: "Savings Only",
+    participationPlan: "Savings only",
+    registrationFee: "Outstanding — KSh 200; payment confirmation not provided",
+    registrationFeeAmount: 200,
+    mpesaCode: "",
+    savings: 200,
+    monthly: [],
+    note: "Membership contract FFC-2026-60653075 approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding; no M-Pesa payment confirmation has been recorded. Initial savings of KSh 200 are recorded separately.",
+    applicationStatus: "Approved / Active",
+    contracts: [{
+      id: "FFC-2026-60653075",
+      member: "FANUNA MUHAVI",
+      type: "New Membership Contract",
+      participation: "Savings only",
+      feeCategory: "Registration fee KSh 200 outstanding — payment confirmation not provided",
+      contractFee: 200,
+      registrationFeePaid: false,
+      signatureName: "FANUNA MUHAVI — electronic registration record",
+      signedAt: "13 December 2026 at 14:17 (EAT) — registration timestamp; contract approval recorded separately",
+      signedAtISO: "2026-12-13T14:17:33+03:00",
+      adminStatus: "Approved / Active",
+      startDate: "2026-12-13",
+      expiryDate: "2027-12-31",
+      adminNotes: "Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding and unpaid; no M-Pesa confirmation has been provided. Initial savings of KSh 200 are recorded separately and are not treated as payment of the registration fee.",
+      createdAt: "2026-12-13T14:17:33+03:00",
+      approvedAt: "2026-12-18T08:00:00+03:00",
+      version: 1
+    }],
+    loans: []
   }
 };
+// Ensure the newly activated hardcoded member is available in the login selector.
+document.addEventListener("DOMContentLoaded", function () {
+  const select = document.getElementById("memberName");
+  if (select && !Array.from(select.options).some(o => o.value.trim().toLowerCase() === "fanuna muhavi")) {
+    const option = document.createElement("option");
+    option.value = "FANUNA MUHAVI";
+    option.textContent = "FANUNA MUHAVI";
+    select.appendChild(option);
+  }
+});
+
 // Friendly loading message shown while a navigation choice is opening.
 function ffBeginButtonLoading(button, message) {
   if (!button) return null;
@@ -16073,8 +16126,10 @@ function login() {
     let locallyRegisteredMembers = [];
     try { locallyRegisteredMembers = JSON.parse(localStorage.getItem("members") || "[]"); if (!Array.isArray(locallyRegisteredMembers)) locallyRegisteredMembers = []; } catch (e) { locallyRegisteredMembers = []; }
     const localRegisteredMember = locallyRegisteredMembers.find(m => String(m.name || "").trim().toLowerCase() === name.toLowerCase());
+    const publishedMemberEntry = Object.entries(members || {}).find(([memberName]) => memberName.trim().toLowerCase() === name.toLowerCase());
+    const publishedMember = publishedMemberEntry ? publishedMemberEntry[1] : null;
 
-    if ((members[name] && members[name].password === pass) || (localRegisteredMember && localRegisteredMember.password === pass)) {
+    if ((publishedMember && publishedMember.password === pass) || (localRegisteredMember && localRegisteredMember.password === pass)) {
       loggedInUser = name; // ✅ store clean name
       msg.innerText = "";
       document.getElementById("loginForm").style.display = "none";
@@ -30767,7 +30822,8 @@ const seed=[
 {name:'Teleza Ayilo',date:'1999-10-07',month:9,phone:'0113456032',notes:'Date of birth updated by Admin: 7 October 1999.'},{name:'Hilda Odero',date:'2003-10-12',phone:'0795341320',notes:''},{name:'Simba Kamash 🦁',date:'2003-10-27',phone:'0798577851',notes:''},{name:'Devis Mokaya',date:'2005-10-07',phone:'0717708098',notes:''},
 {name:'Nelly Karimi',date:'2000-11-19',phone:'0757905172',notes:''},{name:'Boniface Chelluget',date:'2002-12-01',phone:'0713953004',notes:''},
 {name:'Sarah Moraa',date:'2004-05-17',phone:'0743570500',notes:'Phone matched to the approved member contract.'},
-{name:'Julius Kebaso',date:'2002-12-18',phone:'0705296154',notes:'Phone matched to the member contract.'}
+{name:'Julius Kebaso',date:'2002-12-18',phone:'0705296154',notes:'Phone matched to the member contract.'},
+{name:'Fanuna Muhavi',date:'2002-09-15',phone:'0719804828',notes:'Added to the official birthday register by Admin. Date of birth: 15 September 2002.'},
 ];
 let selectedId=null;
 function read(){
