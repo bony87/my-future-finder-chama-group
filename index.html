@@ -30780,7 +30780,7 @@ img{max-width:100%;height:auto}
 const STORE='ffMerryGoRoundTracker_v1';
 const WEEKLY=['Faith','George','Julias','Boniface','Shalik','Kepha','Japheth','Nyarangi','Nancy','Hannah','Benard','Japhet 2','Esther Obegi','Julias 2','Carren','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
 // Confirmed Monthly Chama roster. The numbered entries distinguish members holding two slots; serial numbers are NOT payout-order assignments.
-const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi'];
+const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Julius Kebaso 2','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi'];
 // HARD-CODE WEEKLY CONTRIBUTIONS HERE BEFORE PUBLISHING.
 // Example (replace with verified payments only):
 // '2026-12-13': {'Faith Mokogi':'2026-12-07T07:45:00+03:00','George':'2026-12-08T09:15:00+03:00'}
@@ -30917,7 +30917,7 @@ function ensure(type,k){
  // Keep the confirmed monthly roster in current and future rounds. Add new members without changing earlier historical rounds or existing payment records.
  if(type==='monthly'&&String(k)>=today().slice(0,7)+'-01'){
    d[type][k].participants=Array.isArray(d[type][k].participants)?d[type][k].participants:[];
-   ['Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi'].forEach(name=>{
+   ['Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi','Julius Kebaso 2'].forEach(name=>{
      if(!d[type][k].participants.includes(name))d[type][k].participants.push(name);
      d[type][k].contributions=d[type][k].contributions||{};
      d[type][k].contributions[name]=d[type][k].contributions[name]||{};
