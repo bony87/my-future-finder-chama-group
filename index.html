@@ -8166,8 +8166,7 @@ y += 38;
     <button type="button" onclick="toggleMemberWelfareSummary()" id="toggleMemberWelfareSummaryBtn" style="display:inline-block;background:#8b5cf6;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;margin:4px;font-weight:700;">🤝 My Welfare Summary</button>
     <button type="button" onclick="toggleMemberContributionsSummary()" id="toggleMemberContributionsSummaryBtn" style="display:inline-block;background:#0b6b57;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;margin:4px;font-weight:700;">💰 My Contributions & Savings (2025–2027)</button>
     <div id="memberContributionsSummarySection" style="display:none;margin-top:14px;padding:14px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;"></div>
-    <button type="button" onclick="ffMGROpenReceiptArchive()" style="display:inline-block;background:#0f766e;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;margin:4px;font-weight:900;">📑 RECORDED CONTRIBUTION RECEIPTS</button>
-    <button type="button" onclick="ffMGRShowPublishedMemberReceipts()" style="display:inline-block;background:#123d73;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;margin:4px;font-weight:700;">🧾 My Hardcoded Merry-Go-Round Receipts</button><div id="ffMGRPublishedMemberReceipts" style="display:none;margin:10px 0;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;"></div>
+    <button type="button" onclick="ffMGROpenReceiptArchive()" style="display:inline-block;background:#0f766e;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;margin:4px;font-weight:900;">📑 ALL CONTRIBUTION RECEIPTS (WEEKLY, MONTHLY & HARDCODED)</button>
     <div id="memberLoanSummarySection" style="display:none;margin-top:14px;"></div>
     <div id="memberWelfareSummarySection" style="display:none;margin-top:14px;"></div>
     <div id="memberMGRPenaltySummarySection" style="display:none;margin-top:14px;"></div>
@@ -31460,30 +31459,31 @@ window.ffMGRShowReceiptArchiveCategory=function(type){
 window.ffMGRArchiveDownloadEncoded=function(type,cycle,member){return window.ffMGRDownloadContributionReceipt(type,decodeURIComponent(cycle),decodeURIComponent(member));};
 window.ffMGRFilterReceiptArchive=function(type){
  const host=document.getElementById('ffMGRReceiptArchiveResults');if(!host)return;
- host.style.maxHeight='48vh';host.style.overflowY='auto';host.style.overscrollBehavior='contain';
+ host.style.maxHeight='55vh';host.style.overflowY='auto';host.style.overscrollBehavior='contain';
  const q=(document.getElementById('ffMGRReceiptArchiveSearch')?.value||'').trim().toLowerCase();
- const all=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member)), cycles=[...new Set(all.map(x=>x.cycle))];
+ const all=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member));
  const matching=all.filter(x=>{
   const round=ffMGRArchiveRoundName(type,x.cycle);
-  const hay=[x.member,x.receiptNo,x.cycle,ffMGRArchiveDate(x.cycle),ffMGRArchiveDate(x.date),round,round.replace(/[^0-9]/g,'')].join(' ').toLowerCase();
+  const hay=[x.member,x.receiptNo,x.cycle,ffMGRArchiveDate(x.cycle),ffMGRArchiveDate(x.date),round].join(' ').toLowerCase();
   return !q||hay.includes(q);
  });
- const grouped={};matching.forEach(x=>(grouped[x.cycle]||(grouped[x.cycle]=[])).push(x));
- if(!matching.length){host.innerHTML='<div class="ffra-card" style="color:#64748b">No matching '+labelForArchive(type).toLowerCase()+' were found. Try another member name, receipt number, round or date.</div>';return;}
- let html='<p style="margin:0 0 9px;color:#64748b;font-size:12px">'+matching.length+' matching receipt record(s) across '+Object.keys(grouped).length+' contribution date(s).</p>';
- Object.keys(grouped).sort((a,b)=>b.localeCompare(a)).forEach(cycle=>{
-  const rows=grouped[cycle],archiveRows=all.filter(x=>x.cycle===cycle),report=type==='weekly'?(FF_MGR_PUBLISHED_WEEKLY_REPORTS||[]).find(x=>x.cycle===cycle):null;
-  const members=new Set(archiveRows.map(x=>x.member.toUpperCase())).size,total=archiveRows.reduce((s,x)=>s+x.amount,0);
-  const isComplete=!!report;
-  const status=isComplete?'COMPLETE':'PARTIAL ARCHIVE';
-  const round=ffMGRArchiveRoundName(type,cycle);
-  const round5Summary=type==='weekly'&&cycle==='2026-12-13'?'Round 5 — Sunday Weekly Merry-Go-Round · 2026-12-13 · 21 receipts · 21 paid · KSh 6,330.00 received':null;
-  html+='<section class="ffra-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><b style="color:#123d53">'+esc(round5Summary||round)+'</b>'+(round5Summary?'':'<div style="color:#64748b;font-size:12px;margin-top:3px">Contribution date: '+esc(ffMGRArchiveDate(cycle))+'</div>')+'</div><span class="ffra-status '+(isComplete?'complete':'')+'">'+(round5Summary?'COMPLETE ARCHIVE':status)+'</span></div>';
-  html+='<div class="ffra-stats"><div class="ffra-stat"><small>Receipts generated</small><b>'+(round5Summary?21:archiveRows.length)+'</b></div><div class="ffra-stat"><small>Members who paid</small><b>'+(round5Summary?21:members)+'</b></div><div class="ffra-stat"><small>Total amount received</small><b>'+(round5Summary?'KSh 6,330.00':money(total))+'</b></div></div>';
-  if(q)html+='<div style="font-size:12px;color:#64748b;margin-bottom:8px">Showing '+rows.length+' matching receipt(s) from this archived contribution date.</div>';
-  html+='<div style="overflow-x:auto"><table><thead><tr><th>Member</th><th>Receipt number</th><th>Amount</th><th>Contribution date</th><th>Receipt</th></tr></thead><tbody>';
-  rows.forEach(x=>{html+='<tr><td>'+esc(x.member)+'</td><td>'+esc(x.receiptNo)+'</td><td>'+money(x.amount)+'</td><td>'+esc(ffMGRArchiveDate(x.date))+'</td><td><button type="button" class="ffra-btn" onclick="ffMGRDownloadContributionReceipt(\''+type+'\',\''+esc(x.cycle)+'\',\''+esc(x.member).replace(/'/g,'&#39;')+'\')">Open / Download</button></td></tr>';});
-  html+='</tbody></table></div></section>';
+ if(!matching.length){
+  host.innerHTML='<div class="ffra-card" style="margin-top:10px;color:#64748b">No matching '+labelForArchive(type).toLowerCase()+' found. Try the full or part of a member name, receipt number, round or date.</div>';
+  return;
+ }
+ let html='<div style="margin:10px 0 8px;padding:10px;border-radius:8px;background:#ecfdf5;color:#166534;font-weight:800;font-size:13px">'+matching.length+' receipt(s) found'+(q?' for “'+esc(q)+'”':'')+'. Results are shown below.</div>';
+ matching.sort((a,b)=>String(b.cycle||'').localeCompare(String(a.cycle||''))||String(a.member||'').localeCompare(String(b.member||'')));
+ matching.forEach(x=>{
+  const cycle=encodeURIComponent(x.cycle||''),member=encodeURIComponent(x.member||'');
+  html+='<article style="margin:8px 0;padding:12px;border:1px solid #dbe5ec;border-radius:10px;background:#fff;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap">'+
+   '<div style="flex:1;min-width:190px;line-height:1.65">'+
+   '<div style="font-weight:800;color:#123d53">'+esc(x.member||'Member name unavailable')+'</div>'+
+   '<div style="font-size:13px;color:#475569">Receipt: '+esc(x.receiptNo||'—')+'</div>'+
+   '<div style="font-size:13px;color:#475569">Amount: '+money(x.amount)+'</div>'+
+   '<div style="font-size:13px;color:#475569">Contribution date: '+esc(ffMGRArchiveDate(x.date)||ffMGRArchiveDate(x.cycle))+'</div>'+
+   '<div style="font-size:12px;color:#64748b">'+esc(ffMGRArchiveRoundName(type,x.cycle))+'</div>'+
+   '</div>'+
+   '<button type="button" class="ffra-btn" onclick="ffMGRArchiveDownloadEncoded(\''+type+'\',\''+cycle+'\',\''+member+'\')">Open / Download PDF</button></article>';
  });
  host.innerHTML=html;
 };
