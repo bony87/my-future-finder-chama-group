@@ -14262,7 +14262,10 @@ const members = {
     participationPlan: "Monthly merry-go-round only",
     registrationFee: "Unpaid — KSh 200 registration fee outstanding",
     registrationFeeAmount: 200,
-    mpesaCode: "",
+    mpesaCode: "Not supplied",
+    registrationFeePaidAt: "Payment date not supplied by Admin",
+    registrationFeeAmountPaid: 200,
+    registrationFeeBalance: 0,
     savings: 0,
     monthly: [],
     note: "Membership contract FFC-2026-7064410 approved and active from 13 December 2026 through 31 December 2027. Monthly merry-go-round only. Registration fee of KSh 200 is unpaid and outstanding. No payment has been recorded.",
@@ -15760,28 +15763,35 @@ const members = {
     category: "Category C (Other - Savings Only)",
     participation: "Savings Only",
     participationPlan: "Savings only",
-    registrationFee: "Outstanding — KSh 200; payment confirmation not provided",
+    registrationFee: "PAID — KSh 200 received in full; balance KSh 0",
     registrationFeeAmount: 200,
     mpesaCode: "",
+    registrationFeeAmountPaid: 200,
+    registrationFeeBalance: 0,
+    registrationFeePaymentStatus: "Paid",
     savings: 0,
     monthly: [],
-    note: "Membership contract FFC-2026-60653075 approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding; no M-Pesa payment confirmation has been recorded. KSh 200 was stated as initial savings, but no savings deposit has been made; current savings balance is KSh 0.",
+    note: "Membership contract FFC-2026-60653075 approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 has been paid in full; registration fee balance is KSh 0. Payment date and transaction reference were not supplied. No savings deposit has been made; current savings balance is KSh 0.",
     applicationStatus: "Approved / Active",
     contracts: [{
       id: "FFC-2026-60653075",
       member: "FANUNA MUHAVI",
       type: "New Membership Contract",
       participation: "Savings only",
-      feeCategory: "Registration fee KSh 200 outstanding — payment confirmation not provided",
+      feeCategory: "Registration fee KSh 200 — PAID IN FULL",
       contractFee: 200,
-      registrationFeePaid: false,
+      registrationFeePaid: true,
+      registrationFeeAmountPaid: 200,
+      registrationFeeBalance: 0,
+      registrationFeePaymentStatus: "Paid",
+      registrationFeePaidAt: "Payment date not supplied by Admin",
       signatureName: "FANUNA MUHAVI — electronic registration record",
       signedAt: "13 December 2026 at 14:17 (EAT) — registration timestamp; contract approval recorded separately",
       signedAtISO: "2026-12-13T14:17:33+03:00",
       adminStatus: "Approved / Active",
       startDate: "2026-12-13",
       expiryDate: "2027-12-31",
-      adminNotes: "Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding and unpaid; no M-Pesa confirmation has been provided. KSh 200 was stated as initial savings, but no savings deposit has been recorded; the current savings balance is KSh 0. This is separate from the outstanding registration fee.",
+      adminNotes: "Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 has been paid in full; registration fee balance is KSh 0. Payment date and transaction reference were not supplied by Admin. No savings deposit has been recorded; current savings balance is KSh 0. This is separate from the registration fee.",
       createdAt: "2026-12-13T14:17:33+03:00",
       approvedAt: "2026-12-18T08:00:00+03:00",
       version: 1
@@ -27043,7 +27053,7 @@ async function downloadIndividualSavingsReportsPDF() {
     const latestApprovedFallback=[
       {id:'FFC-2026-1035816',member:'DEFTERS PHOLIUS',type:'Membership Contract Renewal',participation:'Weekly merry-go-round plus savings',feeCategory:'Previously paid registration fee — 2027 renewal exempt',contractFee:0,registrationFeePaid:true,signatureName:'DEFTERS PHOLIUS',signedAt:'12 November 2026 at 16:43 (EAT)',signedAtISO:'2026-11-12T16:43:00+03:00',adminStatus:'Approved / Active',startDate:'2027-01-01',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Previously paid registration fee recorded; 2027 renewal exempt. Participation plan: Weekly merry-go-round plus savings.',createdAt:'2026-11-12T16:43:00+03:00',approvedAt:'2026-11-12T16:58:00+03:00',version:2},
       {id:'FFC-2026-1453619',member:'JOEL EGESA',type:'Membership Contract Renewal',participation:'Monthly merry-go-round plus savings',feeCategory:'Contract renewal fee outstanding — payable on 2027 renewal',contractFee:200,registrationFeePaid:false,signatureName:'JOEL EGESA',signedAt:'12 November 2026 at 16:50 (EAT)',signedAtISO:'2026-11-12T16:50:00+03:00',adminStatus:'Approved / Active',startDate:'2027-01-01',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 12 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Contract renewal fee of KSh 200 remains outstanding and is payable on 2027 renewal. Participation plan: Monthly merry-go-round plus savings.',createdAt:'2026-11-12T16:50:00+03:00',approvedAt:'2026-11-12T16:58:00+03:00',version:2},
-      {id:'FFC-2026-60653075',member:'FANUNA MUHAVI',type:'New Membership Contract',participation:'Savings only',feeCategory:'Registration fee KSh 200 outstanding — payment confirmation not provided',contractFee:200,registrationFeePaid:false,signatureName:'FANUNA MUHAVI — electronic registration record',signedAt:'13 December 2026 at 14:17 (EAT)',signedAtISO:'2026-12-13T14:17:33+03:00',adminStatus:'Approved / Active',startDate:'2026-12-13',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 remains outstanding and unpaid; no M-Pesa confirmation has been provided. KSh 200 was stated as initial savings, but no savings deposit has been recorded; the current savings balance is KSh 0. This is separate from the outstanding registration fee.',createdAt:'2026-12-13T14:17:33+03:00',approvedAt:'2026-12-18T08:00:00+03:00',version:1}
+      {id:'FFC-2026-60653075',member:'FANUNA MUHAVI',type:'New Membership Contract',participation:'Savings only',feeCategory:'Registration fee KSh 200 — PAID IN FULL',contractFee:200,registrationFeePaid:true,registrationFeeAmountPaid:200,registrationFeeBalance:0,registrationFeePaymentStatus:'Paid',registrationFeePaidAt:'Payment date not supplied by Admin',signatureName:'FANUNA MUHAVI — electronic registration record',signedAt:'13 December 2026 at 14:17 (EAT)',signedAtISO:'2026-12-13T14:17:33+03:00',adminStatus:'Approved / Active',startDate:'2026-12-13',expiryDate:'2027-12-31',adminNotes:'Approved by Admin on 18 December 2026. Membership contract is approved and active from 13 December 2026 through 31 December 2027. Category C — Savings Only. Registration fee of KSh 200 has been paid in full; registration fee balance is KSh 0. Payment date and transaction reference were not supplied by Admin. No savings deposit has been recorded; current savings balance is KSh 0. This is separate from the registration fee.',createdAt:'2026-12-13T14:17:33+03:00',approvedAt:'2026-12-18T08:00:00+03:00',version:1}
     ];
     latestApprovedFallback.forEach(c=>{if(!seeded.some(x=>String(x.id)===c.id))seeded.push(c)});
     const byId=new Map();
@@ -29269,8 +29279,8 @@ document.addEventListener('DOMContentLoaded', function(){
     if(fanunaKey<0){
       rows.push({name:'FANUNA MUHAVI',recordName:'FANUNA MUHAVI',member:{
         savings:0,loans:[],contracts:[{id:'FFC-2026-60653075',member:'FANUNA MUHAVI',adminStatus:'Approved / Active',startDate:'2026-12-13',expiryDate:'2027-12-31'}],
-        registrationFee:'Outstanding — KSh 200; payment confirmation not provided',
-        note:'Approved savings-only member. KSh 200 initial savings was stated but no deposit has been made; current savings balance KSh 0. Registration fee KSh 200 remains outstanding.'
+        registrationFee:'PAID — KSh 200 received in full; balance KSh 0',
+        note:'Approved savings-only member. Registration fee KSh 200 paid in full; balance KSh 0. Payment date and transaction reference not supplied. KSh 200 initial savings was stated but no deposit has been made; current savings balance KSh 0.'
       }});
     }
     return rows.sort((a,b)=>a.name.localeCompare(b.name));
