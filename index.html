@@ -31573,7 +31573,14 @@ window.ffMGRFilterReceiptArchive=function(type){
 function labelForArchive(type){return type==='weekly'?'weekly receipts':'monthly receipts'}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')window.ffMGRCloseReceiptArchive?.()});
 
-function init(){const wd=document.getElementById('ffMGRWeekDate'),wp=document.getElementById('ffMGRWeekPayoutDate'),mp=document.getElementById('ffMGRMonthPayoutDate');if(!wd)return;if(!wd.value)wd.value='2026-12-20';if(!wp.value)wp.value=wd.value;if(!mp.value)mp.value='2027-01-06';ffMGRArrangeWorkspace();ffMGRRenderWeekly();ffMGRRenderMonthly();ffMGRRenderWeeklyArchive();ffMGRRenderDataCentre();renderFFMGRPublishedAdminReceipts();ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();ffMGRShowTab('monthly');}
+function init(){const wd=document.getElementById('ffMGRWeekDate'),wp=document.getElementById('ffMGRWeekPayoutDate'),mp=document.getElementById('ffMGRMonthPayoutDate');if(!wd)return;// Open the first unpaid Sunday after the published George payout. Preserve all historical records.
+if(!wd.value || wd.value==='2026-12-20')wd.value='2026-12-27';
+const weeklyData=load();
+while(weeklyData.weekly?.[wd.value]?.payout && !weeklyData.weekly[wd.value].payout.deleted){
+ const next=new Date(wd.value+'T12:00:00');next.setDate(next.getDate()+7);
+ wd.value=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0')+'-'+String(next.getDate()).padStart(2,'0');
+}
+wp.value=wd.value;if(!mp.value)mp.value='2027-01-06';ffMGRArrangeWorkspace();ffMGRRenderWeekly();ffMGRRenderMonthly();ffMGRRenderWeeklyArchive();ffMGRRenderDataCentre();renderFFMGRPublishedAdminReceipts();ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();ffMGRShowTab('monthly');}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 document.addEventListener('DOMContentLoaded',function(){ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();}); ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();
