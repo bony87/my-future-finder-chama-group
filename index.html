@@ -15015,16 +15015,22 @@ const members = {
         member: "CLAUDIA MORAA",
         type: "Membership Contract Renewal",
         participation: "Monthly merry-go-round plus savings",
-        feeCategory: "Registration fee pending — KSh 200 payable",
+        feeCategory: "Registration fee KSh 200 — PAID IN FULL",
         contractFee: 200,
-        registrationFeePaid: false,
+        registrationFeePaid: true,
+        registrationFeeAmountPaid: 200,
+        registrationFeeBalance: 0,
+        registrationFeePaymentStatus: "Paid",
+        registrationFeePaidAt: "24 December 2026",
+        registrationFeePaymentMethod: "M-Pesa",
+        registrationFeeReceiptNumber: "FFC-REG-CLAUDIAMORAA-20261224",
         signatureName: "CLAUDIA MORAA",
         signedAt: "8 November 2026",
         signedAtISO: "2026-11-08T00:00:00+03:00",
         adminStatus: "Approved / Active",
         startDate: "2027-01-01",
         expiryDate: "2027-12-31",
-        adminNotes: "Contract recorded as ACTIVE for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Participation plan: Monthly merry-go-round plus savings. Registration fee of KSh 200 remains PENDING and must be recorded upon receipt.",
+        adminNotes: "Contract recorded as ACTIVE for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Participation plan: Monthly merry-go-round plus savings. Registration / renewal fee of KSh 200 PAID IN FULL by M-Pesa on 24 December 2026. Balance: KSh 0.",
         version: 3
       }
     ],
@@ -31755,6 +31761,48 @@ const FF_MGR_LEDGER = [
     "scheme": "weekly"
   },
   {
+    "id": "FFC-MGR-C-W-20261227-BONIFACE",
+    "member": "Boniface",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 900,
+    "fine": 0,
+    "total": 900,
+    "creditBroughtForward": 0,
+    "available": 900,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 600,
+    "receivedAt": "2026-12-23T12:00:00+03:00",
+    "receivedTimeNote": "23/12/2026",
+    "payments": [{"amount": 900, "paidAt": "2026-12-23T12:00:00+03:00", "method": "M-Pesa"}],
+    "method": "M-Pesa",
+    "status": "OVERPAID — KSh 600 CREDIT CARRIED FORWARD",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-GEORGE",
+    "member": "George",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-23T12:00:00+03:00",
+    "receivedTimeNote": "23/12/2026",
+    "payments": [{"amount": 300, "paidAt": "2026-12-23T12:00:00+03:00", "method": "M-Pesa"}],
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
     "cycle": "2026-12-13",
     "title": "Round 5 — Sunday Weekly Merry-Go-Round",
     "paidMembers": 21,
@@ -32283,6 +32331,7 @@ window.ffMGRReceiptNameMatchesCurrentMember=function(receiptMember){
  if(current===target)return true;
  const aliases={
   'BONIFACE CHELLUGET':['BONIFACE'],
+  'BONIFACE':['BONIFACE CHELLUGET'],
   'JULIUS KEBASO':['JULIUS','JULIAS'],
   'JULIAS':['JULIUS','JULIUS KEBASO']
  };
@@ -32316,10 +32365,9 @@ function ffMGRArchiveRecords(type){
    records.push({type,cycle,member:name,receiptNo:receipt,amount,date:last?.paidAt||c.paidAt||'',status:amount>0?'RECORDED PAYMENT':'',source:'browser'});
   });
  });
- // Only Round 5 is a complete, confirmed weekly archive. Keep older/future partial
- // records in the underlying ledger and backups, but do not present them as archived rounds.
- const visible=type==='weekly'?records.filter(x=>x.cycle==='2026-12-13'):records;
- return visible.sort((a,b)=>b.cycle.localeCompare(a.cycle)||a.member.localeCompare(b.member));
+ // Show every published hardcoded weekly receipt and every browser-register payment.
+ // Do not restrict the member-side archive to a single historical round.
+ return records.sort((a,b)=>b.cycle.localeCompare(a.cycle)||a.member.localeCompare(b.member));
 }
 function ffMGRArchiveDate(value){
  if(!value)return '—';
@@ -32345,7 +32393,7 @@ window.ffMGROpenReceiptArchive=function(){
  const modal=document.getElementById('ffMGRReceiptArchiveModal');if(!modal)return;
  modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');
  const body=document.getElementById('ffMGRReceiptArchiveBody');
- if(body)body.innerHTML='<p style="margin:0 0 14px;color:#64748b">Select a category to view its recorded receipt archive, including the monthly payout history.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><button type="button" class="ffra-choice" onclick="ffMGRShowReceiptArchiveCategory(\'weekly\')">📅 Weekly Receipts <small style="display:block;margin-top:5px;color:#64748b;font-weight:500">Round 5 — complete weekly archive</small></button><button type="button" class="ffra-choice" onclick="ffMGRShowReceiptArchiveCategory(\'monthly\')">📆 Monthly Receipts <small style="display:block;margin-top:5px;color:#64748b;font-weight:500">Monthly Merry-Go-Round archive</small></button><button type="button" class="ffra-choice" onclick="ffMGRGoToMonthlyPayout()">💸 Monthly Payout History <small style="display:block;margin-top:5px;color:#64748b;font-weight:500">View published payout records</small></button></div>';
+ if(body)body.innerHTML='<p style="margin:0 0 14px;color:#64748b">Select a category to view its recorded receipt archive, including the monthly payout history.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><button type="button" class="ffra-choice" onclick="ffMGRShowReceiptArchiveCategory(\'weekly\')">📅 Weekly Receipts <small style="display:block;margin-top:5px;color:#64748b;font-weight:500">All recorded weekly rounds</small></button><button type="button" class="ffra-choice" onclick="ffMGRShowReceiptArchiveCategory(\'monthly\')">📆 Monthly Receipts <small style="display:block;margin-top:5px;color:#64748b;font-weight:500">Monthly Merry-Go-Round archive</small></button><button type="button" class="ffra-choice" onclick="ffMGRGoToMonthlyPayout()">💸 Monthly Payout History <small style="display:block;margin-top:5px;color:#64748b;font-weight:500">View published payout records</small></button></div>';
 };
 window.ffMGRShowInlineReceiptSearch=function(){
  const panel=document.getElementById('ffMGRInlineReceiptSearch');
@@ -32496,13 +32544,13 @@ const seed=[
 {name:'Boaz Kokonya',date:'2003-09-10',phone:'',notes:'Date of birth added by Admin: 10 September 2003.'},
 {name:'Purity Momanyi',date:'2003-01-09',phone:'0103155480',notes:''},
 {name:'Jacky Nyarangi',date:'2007-02-12',phone:'0790206224',notes:''},{name:'Joel Egesa',date:'2002-02-24',phone:'0768039551',notes:''},
-{name:'Shamim Isiji',date:'2004-03-02',phone:'0725979420',notes:''},{name:'Bernard Nyatuka',date:'2008-04-20',phone:'0788927292',notes:''},
+{name:'Shamim Isiji',date:'2004-03-02',phone:'0725979420',notes:''},{name:'Bernard Nyatuka',date:'2008-04-20',phone:'0788927292',notes:'Birthday fund contribution: KSh 200 received on 23 December 2026.',contributed:200,contributionDate:'2026-12-23',contributionRef:'',contributionHistory:[{id:'receipt-benard-nyatuka-2026-12-23-200',amount:200,date:'2026-12-23',ref:'',recordedAt:'2026-12-23T12:00:00.000Z',source:'Hardcoded from Admin payment instruction'}]},
 {name:'Karen Ayuma',date:'2004-04-19',phone:'',notes:'Date of birth added by Admin: 19 April 2004. Phone number not yet confirmed.'},
 {name:'Japheth Muli',date:'2002-05-17',phone:'0746989737',notes:''},{name:'Shalik Shiverenge',date:'2003-05-25',phone:'0746277086',notes:'Date of birth added by Admin: 25 May 2003. Phone number matched to the approved member contract FFC-2026-5326358.'},{name:'Faith Kwamboka',date:'1997-05-22',month:4,phone:'0706918919',notes:'Date of birth confirmed by Admin: 22 May 1997. Phone number matched to the member record for Faith Mokogi, confirmed by Admin.'},
 {name:'Edinah Nancy',date:'2003-07-25',phone:'0717684177',notes:'Matched to member record listed as Edinah Nancy.'},
 {name:'Vannessa Muhonja',date:'2000-07-29',phone:'0795473438',notes:'Date of birth added by Admin: 29 July 2000.'},
 {name:'Kepha Momanyi',date:'2002-09-08',phone:'0759237482',notes:'Phone number matched to the confirmed member record.'},{name:'Lilian Kerubo',date:'2007-09-15',phone:'0796476808',notes:''},{name:'Canzedena Onyango',date:'2005-09-20',phone:'0716031999',notes:'Member record spells surname Anyango; phone matched by unique first name.'},{name:'Claudia Moraa',date:'2007-09-20',phone:'0741520782',notes:'Birthday fund contribution: KSh 800 received on 23 December 2026.',contributed:800,contributionDate:'2026-12-23',contributionRef:'',contributionHistory:[{id:'receipt-claudia-moraa-2026-12-23-800',amount:800,date:'2026-12-23',ref:'',recordedAt:'2026-12-23T12:00:00.000Z',source:'Hardcoded from Admin payment instruction'}]},
-{name:'Teleza Ayilo',date:'1999-10-07',month:9,phone:'0113456032',notes:'Date of birth updated by Admin: 7 October 1999.'},{name:'Hilda Odero',date:'2003-10-12',phone:'0795341320',notes:''},{name:'Simba Kamash 🦁',date:'2003-10-27',phone:'0798577851',notes:''},{name:'Devis Mokaya',date:'2005-10-07',phone:'0717708098',notes:''},
+{name:'Teleza Ayilo',date:'1999-10-07',month:9,phone:'0113456032',notes:'Date of birth updated by Admin: 7 October 1999.'},{name:'Hilda Odero',date:'2003-10-12',phone:'0795341320',notes:''},{name:'Simba Kamash 🦁',date:'2003-10-27',phone:'0798577851',notes:'Birthday fund contribution: KSh 400 received on 23 December 2026.',contributed:400,contributionDate:'2026-12-23',contributionRef:'',contributionHistory:[{id:'receipt-simba-kamash-2026-12-23-400',amount:400,date:'2026-12-23',ref:'',recordedAt:'2026-12-23T12:00:00.000Z',source:'Hardcoded from Admin payment instruction'}]},{name:'Devis Mokaya',date:'2005-10-07',phone:'0717708098',notes:''},
 {name:'Nelly Karimi',date:'2000-11-19',phone:'0757905172',notes:''},{name:'Boniface Chelluget',date:'2002-12-01',phone:'0713953004',notes:'Birthday savings receipt hardcoded by Admin: KSh 800 received on 18 December 2026.' ,contributed:800,contributionDate:'2026-12-18',contributionRef:'',contributionHistory:[{id:'receipt-boniface-2026-12-18-800',amount:800,date:'2026-12-18',ref:'',recordedAt:'2026-12-18T00:00:00.000Z',source:'Hardcoded from official uploaded receipt'}]},
 {name:'Sarah Moraa',date:'2004-05-17',phone:'0743570500',notes:'Phone matched to the approved member contract.'},
 {name:'Julius Kebaso',date:'2002-12-18',phone:'0705296154',notes:'Phone matched to the member contract.'},
@@ -32561,6 +32609,28 @@ function read(){
      claudia.contributionDate='2026-12-23';claudia.contributionRef=claudia.contributionRef||'';
      claudia.notes='Birthday fund contribution: KSh 800 received on 23 December 2026.';
    }
+   // Admin-confirmed birthday fund payments: Benard Nyatuka KSh 200 and Simba Kamash KSh 400, received 23 December 2026.
+   const birthdayPayments=[
+     {aliases:['bernard nyatuka','benard nyatuka'],name:'Bernard Nyatuka',amount:200,id:'receipt-benard-nyatuka-2026-12-23-200'},
+     {aliases:['simba kamash','simba kamash 🦁'],name:'Simba Kamash 🦁',amount:400,id:'receipt-simba-kamash-2026-12-23-400'}
+   ];
+   birthdayPayments.forEach(p=>{
+     const member=x.members.find(m=>p.aliases.includes(String(m.name||'').trim().toLowerCase()));
+     if(!member)return;
+     if(!Array.isArray(member.contributionHistory))member.contributionHistory=[];
+     let receipt=member.contributionHistory.find(r=>r.id===p.id);
+     if(!receipt)receipt=member.contributionHistory.find(r=>r.date==='2026-12-23'&&Number(r.amount)===p.amount&&!String(r.ref||'').trim());
+     if(!receipt){
+       receipt={id:p.id,amount:p.amount,date:'2026-12-23',ref:'',recordedAt:'2026-12-23T12:00:00.000Z',source:'Hardcoded from Admin payment instruction'};
+       member.contributionHistory.push(receipt);
+       member.contributed=Number(member.contributed||0)+p.amount;
+     }else{
+       receipt.id=p.id;receipt.source=receipt.source||'Hardcoded from Admin payment instruction';
+       member.contributed=Math.max(Number(member.contributed||0),p.amount);
+     }
+     member.contributionDate='2026-12-23';member.contributionRef=member.contributionRef||'';
+     member.notes=(member.notes?member.notes+' ':'')+'Birthday fund contribution: KSh '+p.amount+' received on 23 December 2026.';
+   });
    return x;
  }}catch(e){}return {members:seed.map((m,i)=>({...m,id:'seed-'+i})),awards:[]};
 }
