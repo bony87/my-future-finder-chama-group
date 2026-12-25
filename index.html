@@ -31999,30 +31999,97 @@ window.ffMGRDeleteReceiptPermanently=function(id){
  renderFFMGRPublishedAdminReceipts();
 };
 window.ffMGRSetReceiptDeleted=function(id,deleted){const ids=ffMGRDeletedReceiptIds().filter(x=>x!==id);if(deleted)ids.push(id);localStorage.setItem('ffMGRDeletedReceiptIds_v1',JSON.stringify(ids));renderFFMGRPublishedAdminReceipts();};
+function ffMGRReceiptDateParts(value){
+ const d=value?new Date(value):null;
+ if(!d||isNaN(d.getTime()))return {month:'Undated',day:'Undated',label:'Undated'};
+ const month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ const day=month+'-'+String(d.getDate()).padStart(2,'0');
+ return {month,day,label:d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})};
+}
+function ffMGRReceiptMonthLabel(key){
+ if(key==='Undated')return 'Undated';
+ const [y,m]=key.split('-').map(Number);
+ return new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+}
+function ffMGRReceiptFilterControls(type,records,prefix){
+ const months=[...new Set(records.map(x=>ffMGRReceiptDateParts(x.receivedAt||x.date).month))].sort().reverse();
+ const monthOptions='<option value="">All months</option>'+months.map(m=>'<option value="'+esc(m)+'">'+esc(ffMGRReceiptMonthLabel(m))+'</option>').join('');
+ return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px"><label style="flex:1 1 190px;font-size:12px;color:#475569;font-weight:700">Recorded month<select id="'+prefix+'Month" onchange="ffMGRReceiptMonthChanged(\''+prefix+'\',\''+type+'\')" style="display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white">'+monthOptions+'</select></label><label style="flex:1 1 190px;font-size:12px;color:#475569;font-weight:700">Recorded day<select id="'+prefix+'Day" onchange="ffMGRReceiptApplyFilters(\''+prefix+'\',\''+type+'\')" style="display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white"><option value="">All days</option></select></label></div>';
+}
+window.ffMGRReceiptMonthChanged=function(prefix,type){
+ const month=document.getElementById(prefix+'Month')?.value||'',day=document.getElementById(prefix+'Day');
+ if(day){
+  const records=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member));
+  const days=[...new Set(records.map(x=>ffMGRReceiptDateParts(x.receivedAt||x.date)).filter(x=>(!month||x.month===month)).map(x=>x.day))].sort().reverse();
+  day.innerHTML='<option value="">All days</option>'+days.map(d=>'<option value="'+esc(d)+'">'+esc(new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}))+'</option>').join('');
+ }
+ window.ffMGRReceiptApplyFilters(prefix,type);
+};
+window.ffMGRReceiptApplyFilters=function(prefix,type){
+ if(prefix==='ffMGRModal')window.ffMGRFilterReceiptArchive(type);
+ else if(prefix==='ffMGRAdmin')renderFFMGRPublishedAdminReceipts();
+};
+let ffMGRMemberReceiptType='weekly';
+window.ffMGRSetMemberReceiptType=function(type){ffMGRMemberReceiptType=type==='monthly'?'monthly':'weekly';window.ffMGRShowPublishedMemberReceipts();};
 window.ffMGRShowPublishedMemberReceipts=function(){
  const host=document.getElementById('ffMGRPublishedMemberReceipts');if(!host)return;
  if(!window.ffMGRIsOwnerSession()&&!loggedInUser){host.style.display='block';host.innerHTML='<p>Please log in to view your contribution receipts.</p>';return;}
  const deleted=[...ffMGRDeletedReceiptIds(),...ffMGRPermanentlyDeletedReceiptIds()];
  const source=[...FF_MGR_PUBLISHED_RECEIPTS.map(x=>({...x,type:'weekly'})),...FF_MGR_PUBLISHED_MONTHLY_RECEIPTS.map(x=>({...x,type:'monthly'}))];
- const rows=source.filter(x=>!deleted.includes(x.id)&&(window.ffMGRIsOwnerSession()||window.ffMGRReceiptNameMatchesCurrentMember(x.member)));
+ const rows=source.filter(x=>!deleted.includes(x.id)&&(window.ffMGRIsOwnerSession()||window.ffMGRReceiptNameMatchesCurrentMember(x.member))&&(x.type||'weekly')===ffMGRMemberReceiptType);
  host.style.display='block';
- host.innerHTML=rows.length?'<h3 style="margin:0 0 8px;color:#123d73">'+(window.ffMGRIsOwnerSession()?'Verified member receipts — owner archive':'Your verified receipts')+'</h3>'+rows.map(x=>'<div style="padding:10px;border-bottom:1px solid #e2e8f0"><b>'+esc(x.receiptName||(x.type==='weekly'&&typeof weeklyDisplayName==='function'?weeklyDisplayName(x.member):x.member))+'</b> — '+esc(x.category)+'<br>Cycle: '+esc(x.cycle)+' | Total: '+money(x.total)+'<br>Receipt: '+esc(x.id)+'<br>Paid: '+esc(new Date(x.receivedAt).toLocaleDateString('en-GB'))+'<br><button type="button" onclick="ffMGRDownloadContributionReceipt(\''+x.type+'\',\''+esc(x.cycle)+'\',\''+esc(x.member)+'\')">Download official receipt PDF</button></div>').join(''):'<p>No active receipts are recorded under your member account. Contact the administrator if a payment is missing.</p>';
+ const months=[...new Set(rows.map(x=>ffMGRReceiptDateParts(x.receivedAt).month))].sort().reverse();
+ const monthOptions='<option value="">All months</option>'+months.map(m=>'<option value="'+esc(m)+'">'+esc(ffMGRReceiptMonthLabel(m))+'</option>').join('');
+ host.innerHTML='<h3 style="margin:0 0 8px;color:#123d73">'+(window.ffMGRIsOwnerSession()?'Verified member receipts — owner archive':'Your verified receipts')+'</h3><div style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px"><button type="button" onclick="ffMGRSetMemberReceiptType(\'weekly\')" style="padding:8px 12px;border:0;border-radius:8px;background:'+(ffMGRMemberReceiptType==='weekly'?'#0f766e':'#e2e8f0')+';color:'+(ffMGRMemberReceiptType==='weekly'?'white':'#334155')+';font-weight:800">🗓 Weekly</button><button type="button" onclick="ffMGRSetMemberReceiptType(\'monthly\')" style="padding:8px 12px;border:0;border-radius:8px;background:'+(ffMGRMemberReceiptType==='monthly'?'#1d4ed8':'#e2e8f0')+';color:'+(ffMGRMemberReceiptType==='monthly'?'white':'#334155')+';font-weight:800">📅 Monthly</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px"><label style="flex:1 1 190px;font-size:12px;color:#475569;font-weight:700">Recorded month<select id="ffMGRMemberMonth" onchange="ffMGRMemberReceiptMonthChanged()" style="display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white">'+monthOptions+'</select></label><label style="flex:1 1 190px;font-size:12px;color:#475569;font-weight:700">Recorded day<select id="ffMGRMemberDay" onchange="ffMGRRenderMemberReceiptRows()" style="display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:white"><option value="">All days</option></select></label></div><div id="ffMGRMemberReceiptRows"></div>';
+ window.ffMGRMemberReceiptMonthChanged();
+};
+window.ffMGRMemberReceiptMonthChanged=function(){
+ const type=ffMGRMemberReceiptType,month=document.getElementById('ffMGRMemberMonth')?.value||'',day=document.getElementById('ffMGRMemberDay');
+ const rows=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member));
+ if(day){const days=[...new Set(rows.map(x=>ffMGRReceiptDateParts(x.date)).filter(x=>!month||x.month===month).map(x=>x.day))].sort().reverse();day.innerHTML='<option value="">All days</option>'+days.map(d=>'<option value="'+esc(d)+'">'+esc(d==='Undated'?'Undated':new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}))+'</option>').join('');}
+ window.ffMGRRenderMemberReceiptRows();
+};
+window.ffMGRRenderMemberReceiptRows=function(){
+ const host=document.getElementById('ffMGRMemberReceiptRows');if(!host)return;
+ const type=ffMGRMemberReceiptType,month=document.getElementById('ffMGRMemberMonth')?.value||'',day=document.getElementById('ffMGRMemberDay')?.value||'';
+ const deleted=[...ffMGRDeletedReceiptIds(),...ffMGRPermanentlyDeletedReceiptIds()];
+ const rows=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member)&&!deleted.includes(x.receiptNo)&&!deleted.includes(x.id)&&(!month||ffMGRReceiptDateParts(x.date||x.receivedAt||x.paidAt).month===month)&&(!day||ffMGRReceiptDateParts(x.date||x.receivedAt||x.paidAt).day===day));
+ if(!rows.length){host.innerHTML='<p style="padding:12px;border:1px solid #dbe5ec;border-radius:9px;color:#64748b">No '+(type==='weekly'?'weekly':'monthly')+' receipts found for this recorded month or date.</p>';return;}
+ const groups={};rows.forEach(x=>{const d=ffMGRReceiptDateParts(x.date);(groups[d.day]||(groups[d.day]=[])).push(x);});
+ host.innerHTML='<p style="font-size:12px;color:#64748b">'+rows.length+' receipt(s) · arranged by payment recording date.</p>'+Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0])).map(([date,items])=>'<section style="margin:10px 0;padding:11px;border:1px solid #dbe5ec;border-radius:10px;background:#fff"><h4 style="margin:0 0 8px;color:'+(type==='weekly'?'#0f766e':'#1d4ed8')+'">'+esc(date==='Undated'?'Undated':new Date(date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}))+' · '+items.length+' receipt(s)</h4>'+items.map(x=>'<div style="padding:9px 0;border-top:1px solid #edf2f7"><b>'+esc(x.member||'Member name unavailable')+'</b><br>Receipt: '+esc(x.receiptNo||'—')+'<br>Amount: '+money(x.amount)+'<br>Cycle: '+esc(x.cycle)+'<br><button type="button" onclick="ffMGRArchiveDownloadEncoded(\''+type+'\',\''+encodeURIComponent(x.cycle||'')+'\',\''+encodeURIComponent(x.member||'')+'\')">Download official receipt PDF</button></div>').join('')+'</section>').join('');
 };
 let ffMGRReceiptAdminView='weekly';
-window.ffMGRSetReceiptAdminView=function(view){ffMGRReceiptAdminView=['weekly','monthly','deleted'].includes(view)?view:'weekly';renderFFMGRPublishedAdminReceipts();};
+let ffMGRAdminReceiptMonth='';
+let ffMGRAdminReceiptDay='';
+window.ffMGRSetReceiptAdminView=function(view){ffMGRReceiptAdminView=['weekly','monthly','deleted'].includes(view)?view:'weekly';ffMGRAdminReceiptMonth='';ffMGRAdminReceiptDay='';renderFFMGRPublishedAdminReceipts();};
+window.ffMGRAdminReceiptFilterChanged=function(which,value){
+ if(which==='month'){ffMGRAdminReceiptMonth=value||'';ffMGRAdminReceiptDay='';}
+ else ffMGRAdminReceiptDay=value||'';
+ renderFFMGRPublishedAdminReceipts();
+};
 function renderFFMGRPublishedAdminReceipts(){
  const host=document.getElementById('ffMGRPublishedReceiptAdminRows'),deletedHost=document.getElementById('ffMGRDeletedReceiptAdminRows');if(!host||!deletedHost)return;
  const permanentlyDeleted=ffMGRPermanentlyDeletedReceiptIds(),deleted=ffMGRDeletedReceiptIds().filter(id=>!permanentlyDeleted.includes(id));
  const weekly=FF_MGR_PUBLISHED_RECEIPTS.filter(x=>!permanentlyDeleted.includes(x.id)),monthly=FF_MGR_PUBLISHED_MONTHLY_RECEIPTS.filter(x=>!permanentlyDeleted.includes(x.id));
  const weeklyActive=weekly.filter(x=>!deleted.includes(x.id)),monthlyActive=monthly.filter(x=>!deleted.includes(x.id));
- const deletedRows=[...weekly.filter(x=>deleted.includes(x.id)).map(x=>({...x,type:'weekly'})),...monthly.filter(x=>deleted.includes(x.id)).map(x=>({...x,type:'monthly'}))].sort((a,b)=>String(b.cycle).localeCompare(String(a.cycle))||a.member.localeCompare(b.member));
+ const deletedRows=[...weekly.filter(x=>deleted.includes(x.id)).map(x=>({...x,type:'weekly'})),...monthly.filter(x=>deleted.includes(x.id)).map(x=>({...x,type:'monthly'}))].sort((a,b)=>String(b.cycle).localeCompare(String(a.cycle)));
  const phoneFor=name=>{const m=members?.[name]||Object.entries(members||{}).find(([n])=>n.toUpperCase()===String(name).toUpperCase())?.[1];return String(m?.phone||'');};
  const head='<div style="overflow-x:auto;max-width:100%;"><table style="width:100%;min-width:900px;border-collapse:collapse;font-size:12px;background:white;"><thead style="background:#edf2f7;color:#17324d;"><tr><th style="padding:10px;text-align:left;">Member</th><th style="text-align:left;">Receipt</th><th>Amount</th><th>Received</th><th>Actions</th><th>Phone / WhatsApp</th></tr></thead><tbody>';
- const row=x=>{const type=x.type||'weekly',phone=phoneFor(x.member),isDeleted=deleted.includes(x.id);return '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;font-weight:700;">'+esc(x.member)+'</td><td style="padding:9px;white-space:nowrap;">'+esc(x.id)+'</td><td style="text-align:center;white-space:nowrap;">'+money(x.total??x.amount)+'</td><td style="text-align:center;white-space:nowrap;">'+esc(new Date(x.receivedAt).toLocaleDateString('en-GB'))+'</td><td style="text-align:center;white-space:nowrap;"><button type="button" onclick="ffMGRDownloadContributionReceipt(\''+type+'\',\''+esc(x.cycle)+'\',\''+esc(x.member)+'\')" style="padding:6px 9px;border:0;border-radius:6px;background:#123d73;color:#fff;font-weight:700;">PDF</button> '+(isDeleted?'<button type="button" onclick="ffMGRSetReceiptDeleted(\''+esc(x.id)+'\',false)" style="padding:6px 9px;border:0;border-radius:6px;background:#166534;color:white;font-weight:700;">↩ Restore</button> <button type="button" onclick="ffMGRDeleteReceiptPermanently(\''+esc(x.id)+'\')" style="padding:6px 9px;border:0;border-radius:6px;background:#991b1b;color:white;font-weight:700;">Delete completely</button>':'<button type="button" onclick="ffMGRSetReceiptDeleted(\''+esc(x.id)+'\',true)" style="padding:6px 9px;border:0;border-radius:6px;background:#b91c1c;color:white;font-weight:700;">🗑 Delete</button>')+'</td><td style="text-align:center;white-space:nowrap;">'+(phone?'<a href="https://wa.me/254'+phone.replace(/^0/,'')+'" target="_blank" rel="noopener" style="color:#15803d;font-weight:700;text-decoration:none;">'+esc(phone)+' 💬 WhatsApp</a>':'—')+'</td></tr>';};
+ const row=x=>{const type=x.type||ffMGRReceiptAdminView,phone=phoneFor(x.member),isDeleted=deleted.includes(x.id);return '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;font-weight:700;">'+esc(x.receiptName||(type==='weekly'&&typeof weeklyDisplayName==='function'?weeklyDisplayName(x.member):x.member))+'</td><td style="padding:9px;white-space:nowrap;">'+esc(x.id)+'</td><td style="text-align:center;white-space:nowrap;">'+money(x.total??x.amount)+'</td><td style="text-align:center;white-space:nowrap;">'+esc(ffMGRArchiveDate(x.receivedAt))+'</td><td style="text-align:center;white-space:nowrap;"><button type="button" onclick="ffMGRDownloadContributionReceipt(\''+type+'\',\''+esc(x.cycle)+'\',\''+esc(x.member)+'\')" style="padding:6px 9px;border:0;border-radius:6px;background:#123d73;color:#fff;font-weight:700;">PDF</button> '+(isDeleted?'<button type="button" onclick="ffMGRSetReceiptDeleted(\''+esc(x.id)+'\',false)" style="padding:6px 9px;border:0;border-radius:6px;background:#166534;color:white;font-weight:700;">↩ Restore</button> <button type="button" onclick="ffMGRDeleteReceiptPermanently(\''+esc(x.id)+'\')" style="padding:6px 9px;border:0;border-radius:6px;background:#991b1b;color:white;font-weight:700;">Delete completely</button>':'<button type="button" onclick="ffMGRSetReceiptDeleted(\''+esc(x.id)+'\',true)" style="padding:6px 9px;border:0;border-radius:6px;background:#b91c1c;color:white;font-weight:700;">🗑 Delete</button>')+'</td><td style="text-align:center;white-space:nowrap;">'+(phone?'<a href="https://wa.me/254'+phone.replace(/^0/,'')+'" target="_blank" rel="noopener" style="color:#15803d;font-weight:700;text-decoration:none;">'+esc(phone)+' 💬 WhatsApp</a>':'—')+'</td></tr>';};
  const renderTable=(rows,empty)=>head+(rows.map(row).join('')||'<tr><td colspan="6" style="padding:16px;text-align:center;color:#64748b;">'+empty+'</td></tr>')+'</tbody></table></div>';
  document.querySelectorAll('#ffMGRReceiptAdminTabs [data-receipt-view]').forEach(b=>{const active=b.dataset.receiptView===ffMGRReceiptAdminView;b.style.background=active?(ffMGRReceiptAdminView==='weekly'?'#0f766e':ffMGRReceiptAdminView==='monthly'?'#1d4ed8':'#991b1b'):'#fff';b.style.color=active?'#fff':(b.dataset.receiptView==='monthly'?'#1d4ed8':b.dataset.receiptView==='deleted'?'#991b1b':'#0f766e');b.style.border=active?'1px solid transparent':'1px solid #cbd5e1';});
- if(ffMGRReceiptAdminView==='deleted'){host.hidden=true;deletedHost.hidden=false;deletedHost.innerHTML='<h4 style="margin:0 0 8px;color:#991b1b;">🗑 Deleted Receipts — recoverable ('+deletedRows.length+')</h4><p style="font-size:12px;color:#64748b;">These receipts are hidden from active registers. Restore them here when needed. The payment ledger remains unchanged.</p>'+renderTable(deletedRows,'No deleted receipts.');}
- else{host.hidden=false;deletedHost.hidden=true;const rows=ffMGRReceiptAdminView==='weekly'?weeklyActive:monthlyActive,label=ffMGRReceiptAdminView==='weekly'?'Weekly':'Monthly';host.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px;"><b style="color:'+(ffMGRReceiptAdminView==='weekly'?'#0f766e':'#1d4ed8')+';">'+label+' receipts ('+rows.length+')</b><span style="font-size:11px;color:#64748b;">Sorted by contribution date · Newest first</span></div>'+renderTable(rows,'No '+label.toLowerCase()+' receipts have been published yet.');}
+ if(ffMGRReceiptAdminView==='deleted'){host.hidden=true;deletedHost.hidden=false;deletedHost.innerHTML='<h4 style="margin:0 0 8px;color:#991b1b;">🗑 Deleted Receipts — recoverable ('+deletedRows.length+')</h4><p style="font-size:12px;color:#64748b;">These receipts are hidden from active registers. Restore them here when needed. The payment ledger remains unchanged.</p>'+renderTable(deletedRows,'No deleted receipts.');return;}
+ host.hidden=false;deletedHost.hidden=true;
+ const type=ffMGRReceiptAdminView,rows=type==='weekly'?weeklyActive:monthlyActive,label=type==='weekly'?'Weekly':'Monthly';
+ const dateOf=x=>ffMGRReceiptDateParts(x.receivedAt||x.date||x.paidAt);
+ const months=[...new Set(rows.map(x=>dateOf(x).month))].sort().reverse();
+ if(ffMGRAdminReceiptMonth&&!months.includes(ffMGRAdminReceiptMonth))ffMGRAdminReceiptMonth='';
+ const monthOptions='<option value="">Select a month to view receipts…</option>'+months.map(m=>'<option value="'+esc(m)+'" '+(ffMGRAdminReceiptMonth===m?'selected':'')+'>'+esc(ffMGRReceiptMonthLabel(m))+'</option>').join('');
+ const days=[...new Set(rows.map(dateOf).filter(d=>!ffMGRAdminReceiptMonth||d.month===ffMGRAdminReceiptMonth).map(d=>d.day))].sort().reverse();
+ if(ffMGRAdminReceiptDay&&!days.includes(ffMGRAdminReceiptDay))ffMGRAdminReceiptDay='';
+ const dayOptions='<option value="">All recorded days in selected month</option>'+days.map(d=>'<option value="'+esc(d)+'" '+(ffMGRAdminReceiptDay===d?'selected':'')+'>'+esc(d==='Undated'?'Undated':new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}))+'</option>').join('');
+ const filtered=ffMGRAdminReceiptMonth?rows.filter(x=>{const d=dateOf(x);return d.month===ffMGRAdminReceiptMonth&&(!ffMGRAdminReceiptDay||d.day===ffMGRAdminReceiptDay);}):[];
+ host.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px;"><b style="color:'+(type==='weekly'?'#0f766e':'#1d4ed8')+';">'+label+' receipts ('+filtered.length+' shown)</b><span style="font-size:11px;color:#64748b;">Choose a month, then optionally a recorded date</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px"><label style="flex:1 1 190px;font-size:12px;font-weight:700;color:#475569">Recorded month<select id="ffMGRAdminMonth" onchange="ffMGRAdminReceiptFilterChanged(\'month\',this.value)" style="display:block;width:100%;padding:9px;margin-top:4px;border:1px solid #cbd5e1;border-radius:8px;background:white">'+monthOptions+'</select></label><label style="flex:1 1 190px;font-size:12px;font-weight:700;color:#475569">Recorded day<select id="ffMGRAdminDay" '+(!ffMGRAdminReceiptMonth?'disabled':'')+' onchange="ffMGRAdminReceiptFilterChanged(\'day\',this.value)" style="display:block;width:100%;padding:9px;margin-top:4px;border:1px solid #cbd5e1;border-radius:8px;background:white">'+dayOptions+'</select></label></div>'+(ffMGRAdminReceiptMonth?renderTable(filtered,'No '+label.toLowerCase()+' receipts match this recorded date.'):'<div style="padding:18px;border:1px dashed #cbd5e1;border-radius:9px;text-align:center;color:#64748b;background:#f8fafc">Receipts are hidden until you select a recorded month.</div>');
 }
 function ffMGRRenderPayoutLedger(){
  const d=load(),host=document.getElementById('ffMGRPayoutLedgerRows');if(!host)return;
@@ -32132,7 +32199,7 @@ window.ffMGRRenderWeekly=function(){
   collected+=received;outstanding+=due;credits+=forward;fines+=lateFine;
   const status=published?'<b style="color:#166534">✓ PAID — HARD-CODED RECEIPT</b>':(due<=0?'<b style="color:#166534">✓ PAID — FULLY COVERED</b>':received>0?'<b style="color:#b45309">PARTIAL — '+money(applied)+' covered</b>':'<span style="color:#b45309">Pending — KSh 300</span>');
   const last=payments.length?new Date(payments[payments.length-1].paidAt).toLocaleDateString('en-GB'):'—';
-  return '<tr><td>'+(i+1)+'</td><td><b>'+esc(weeklyDisplayName(name))+'</b></td><td>'+status+'<br><small>Cash received this round: '+money(received)+' · Applied to this week: '+money(applied)+' · Previous balance (credit + / arrears −): '+money(prior)+' · Late fine: '+money(lateFine)+' · Amount remaining: '+money(due)+' · Credit forward: '+money(forward)+'</small></td><td>'+esc(last)+'</td><td><span style="font-size:11px;color:#64748b;">Read-only · hardcoded ledger</span>'+(received>0?' <button type="button" style="margin:5px 0;padding:7px 10px;border:0;border-radius:7px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;" onclick="ffMGRDownloadContributionReceipt(\'weekly\',\''+esc(k)+'\',\''+esc(name).replace(/'/g,"\\'")+'\')">⬇ Download receipt (PDF)</button>':'')+'</td></tr>';
+  return '<tr><td>'+(i+1)+'</td><td><b>'+esc(weeklyDisplayName(name))+'</b></td><td>'+status+'<br><small>Cash received this round: '+money(received)+' · Applied to this week: '+money(applied)+' · Previous balance (credit + / arrears −): '+money(prior)+' · Late fine: '+money(lateFine)+' · Amount remaining: '+money(due)+' · Credit forward: '+money(forward)+'</small></td><td>'+esc(last)+'</td><td><span style="font-size:11px;color:#64748b;">Read-only · hardcoded ledger</span>'+(received>0?' <button type="button" style="margin:5px 0;padding:7px 10px;border:0;border-radius:7px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;" onclick="ffMGRDownloadContributionReceipt(\'weekly\',\''+esc(k)+'\',\''+esc(name).replace(/'/g,"\'")+'\')">⬇ Download receipt (PDF)</button>':'')+'</td></tr>';
  }).join('');
  const paidCount=WEEKLY.filter(name=>{const r=rec.contributions[name]||{},pub=window.ffMGRFindPublishedWeekly(k,name);if(pub)return true;const ps=Array.isArray(r.payments)?r.payments:(r.paidAt?[{amount:r.amount||0,paidAt:r.paidAt}]:[]),received=ps.reduce((a,p)=>a+Number(p.amount||0),0),prior=window.ffMGRWeeklyBalanceBefore(d,name,k),fine=ps.some(p=>p.paidAt&&new Date(p.paidAt)>cutoff)?30:0;return prior+received>=300+fine}).length;
  const coveredThisRound=WEEKLY.reduce((sum,name)=>{const r=rec.contributions[name]||{},pub=window.ffMGRFindPublishedWeekly(k,name),ps=pub?[{amount:pub.amount,paidAt:pub.receivedAt}]:(Array.isArray(r.payments)?r.payments:(r.paidAt?[{amount:r.amount||0,paidAt:r.paidAt}]:[])),received=pub?Number(pub.total??pub.amount??0):ps.reduce((a,p)=>a+Number(p.amount||0),0),prior=window.ffMGRWeeklyBalanceBefore(d,name,k),fine=pub?Number(pub.fine||0):(ps.some(p=>p.paidAt&&new Date(p.paidAt)>cutoff)?30:0);return sum+Math.min(300+fine,Math.max(0,prior+received));},0);const expected=WEEKLY.length*300,payout=rec.payout,payoutProgress=ffMGRPayoutProgress(d,'weekly',WEEKLY,6300),dash=document.getElementById('ffMGRWeeklyDashboard');
@@ -32170,7 +32237,7 @@ window.ffMGRRenderMonthly=function(){
   const paidLabel=publishedMonthly?'<b style="color:#166534">PAID — PAYMENT ACKNOWLEDGED</b>'+(forward>0?' <b style="color:#1d4ed8">(CREDIT: '+money(forward)+')</b>':''):(applied>=750?'<b style="color:#166534">PAID — KSh 750 covered</b>':(applied>0?'<b style="color:#b45309">PARTIAL — '+money(applied)+' covered</b>':'<span style="color:#b45309">Pending — KSh 750</span>'));
   const lastDate=publishedMonthly?new Date(publishedMonthly.receivedAt).toLocaleDateString('en-GB'):(r.paidAt?new Date(r.paidAt).toLocaleDateString('en-GB'):'—');
   const paymentDate=k.slice(0,8)+String(Number(k.slice(-2))).padStart(2,'0');
-  return '<tr><td>'+(i+1)+'</td><td><b>'+esc(name)+'</b></td><td>'+paidLabel+'<br><small>Cash received this installment: '+money(received)+' · Applied to this installment: '+money(applied)+' · Previous balance (credit + / arrears −): '+money(credit)+' · Amount remaining: '+money(due)+' · Credit forward: '+money(forward)+'</small></td><td>'+esc(lastDate)+'</td><td><span style="font-size:11px;color:#64748b;">Read-only · hardcoded ledger</span>'+(received>0?' <button type="button" onclick="ffMGRDownloadContributionReceipt(\'monthly\',\''+esc(k)+'\',\''+esc(name).replace(/'/g,"\\'")+'\')">⬇ Download receipt</button>':'')+'</td></tr>';
+  return '<tr><td>'+(i+1)+'</td><td><b>'+esc(name)+'</b></td><td>'+paidLabel+'<br><small>Cash received this installment: '+money(received)+' · Applied to this installment: '+money(applied)+' · Previous balance (credit + / arrears −): '+money(credit)+' · Amount remaining: '+money(due)+' · Credit forward: '+money(forward)+'</small></td><td>'+esc(lastDate)+'</td><td><span style="font-size:11px;color:#64748b;">Read-only · hardcoded ledger</span>'+(received>0?' <button type="button" onclick="ffMGRDownloadContributionReceipt(\'monthly\',\''+esc(k)+'\',\''+esc(name).replace(/'/g,"\'")+'\')">⬇ Download receipt</button>':'')+'</td></tr>';
  }).join('');
  const monthlyPaidCount=names.filter(n=>{const c=rec.contributions[n]||{},pub=FF_MGR_PUBLISHED_MONTHLY_RECEIPTS.find(x=>x.cycle===k&&window.ffMGRMemberNameMatches(x.member,n)),received=pub?Number(pub.amount||0):(Array.isArray(c.payments)?c.payments.reduce((a,p)=>a+Number(p.amount||0),0):Number(c.amount||0));return (pub?Number(pub.available??received):ffMGRMonthlyCreditBefore(d,n,k)+received)>=750}).length;const monthlyCoveredThisInstallment=names.reduce((sum,n)=>{const c=rec.contributions[n]||{},pub=FF_MGR_PUBLISHED_MONTHLY_RECEIPTS.find(x=>x.cycle===k&&window.ffMGRMemberNameMatches(x.member,n)),received=pub?Number(pub.amount||0):(Array.isArray(c.payments)?c.payments.reduce((a,p)=>a+Number(p.amount||0),0):Number(c.amount||0)),credit=pub?Number(pub.creditBroughtForward||0):ffMGRMonthlyCreditBefore(d,n,k),available=pub?Number(pub.available??(credit+received)):credit+received;return sum+Math.min(750,Math.max(0,available));},0);
  const monthlyExpected=names.length*750,monthlyPayout=rec.payout,monthlyGross=monthlyPayout&&!monthlyPayout.deleted?Number(monthlyPayout.amount||0):0,monthlyFee=monthlyPayout&&!monthlyPayout.deleted?Number(monthlyPayout.transactionFee??120):0,monthlyNet=monthlyPayout&&!monthlyPayout.deleted?Number(monthlyPayout.netAmount??Math.max(0,monthlyGross-monthlyFee)):0;
@@ -32554,37 +32621,29 @@ window.ffMGRCloseReceiptArchive=function(){const modal=document.getElementById('
 window.ffMGRShowReceiptArchiveCategory=function(type){
  const body=document.getElementById('ffMGRReceiptArchiveBody');if(!body)return;
  const label=type==='weekly'?'Weekly':'Monthly';
- body.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="ffra-back" onclick="ffMGROpenReceiptArchive()">← Categories</button><b style="color:#123d53">'+label+' Receipt Archive</b></div><input id="ffMGRReceiptArchiveSearch" class="ffra-search" type="search" placeholder="Search member name, receipt number, round number or contribution date…" autocomplete="off" oninput="ffMGRFilterReceiptArchive(\''+type+'\')"><div id="ffMGRReceiptArchiveResults" aria-live="polite"></div>';
- window.ffMGRFilterReceiptArchive(type);
+ const records=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member));
+ body.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="ffra-back" onclick="ffMGROpenReceiptArchive()">← Categories</button><b style="color:#123d53">'+label+' Receipt Archive</b></div><input id="ffMGRReceiptArchiveSearch" class="ffra-search" type="search" placeholder="Search member name or receipt number…" autocomplete="off" oninput="ffMGRFilterReceiptArchive(\''+type+'\')">'+ffMGRReceiptFilterControls(type,records,'ffMGRModal')+'<div id="ffMGRReceiptArchiveResults" aria-live="polite"></div>';
+ window.ffMGRReceiptMonthChanged('ffMGRModal',type);
 };
 window.ffMGRArchiveDownloadEncoded=function(type,cycle,member){return window.ffMGRDownloadContributionReceipt(type,decodeURIComponent(cycle),decodeURIComponent(member));};
 window.ffMGRFilterReceiptArchive=function(type){
  const host=document.getElementById('ffMGRReceiptArchiveResults');if(!host)return;
  host.style.maxHeight='55vh';host.style.overflowY='auto';host.style.overscrollBehavior='contain';
  const q=(document.getElementById('ffMGRReceiptArchiveSearch')?.value||'').trim().toLowerCase();
+ const month=document.getElementById('ffMGRModalMonth')?.value||'',day=document.getElementById('ffMGRModalDay')?.value||'';
  const all=ffMGRArchiveRecords(type).filter(x=>window.ffMGRCanAccessReceipt(x.member));
- const matching=all.filter(x=>{
-  const round=ffMGRArchiveRoundName(type,x.cycle);
-  const hay=[x.member,x.receiptNo,x.cycle,ffMGRArchiveDate(x.cycle),ffMGRArchiveDate(x.date),round].join(' ').toLowerCase();
-  return !q||hay.includes(q);
- });
- if(!matching.length){
-  host.innerHTML='<div class="ffra-card" style="margin-top:10px;color:#64748b">No matching '+labelForArchive(type).toLowerCase()+' found. Try the full or part of a member name, receipt number, round or date.</div>';
-  return;
- }
- let html='<div style="margin:10px 0 8px;padding:10px;border-radius:8px;background:#ecfdf5;color:#166534;font-weight:800;font-size:13px">'+matching.length+' receipt(s) found'+(q?' for “'+esc(q)+'”':'')+'. Results are shown below.</div>';
- matching.sort((a,b)=>String(b.cycle||'').localeCompare(String(a.cycle||''))||String(a.member||'').localeCompare(String(b.member||'')));
- matching.forEach(x=>{
-  const cycle=encodeURIComponent(x.cycle||''),member=encodeURIComponent(x.member||'');
-  html+='<article style="margin:8px 0;padding:12px;border:1px solid #dbe5ec;border-radius:10px;background:#fff;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap">'+
-   '<div style="flex:1;min-width:190px;line-height:1.65">'+
-   '<div style="font-weight:800;color:#123d53">'+esc(x.member||'Member name unavailable')+'</div>'+
-   '<div style="font-size:13px;color:#475569">Receipt: '+esc(x.receiptNo||'—')+'</div>'+
-   '<div style="font-size:13px;color:#475569">Amount: '+money(x.amount)+'</div>'+
-   '<div style="font-size:13px;color:#475569">Contribution date: '+esc(ffMGRArchiveDate(x.date)||ffMGRArchiveDate(x.cycle))+'</div>'+
-   '<div style="font-size:12px;color:#64748b">'+esc(ffMGRArchiveRoundName(type,x.cycle))+'</div>'+
-   '</div>'+
-   '<button type="button" class="ffra-btn" onclick="ffMGRArchiveDownloadEncoded(\''+type+'\',\''+cycle+'\',\''+member+'\')">Open / Download PDF</button></article>';
+ const matching=all.filter(x=>{const d=ffMGRReceiptDateParts(x.date||x.receivedAt||x.paidAt);const hay=[x.member,x.receiptNo,x.cycle].join(' ').toLowerCase();return(!month||d.month===month)&&(!day||d.day===day)&&(!q||hay.includes(q));});
+ if(!matching.length){host.innerHTML='<div class="ffra-card" style="margin-top:10px;color:#64748b">No matching '+labelForArchive(type).toLowerCase()+' found for this month or recorded date.</div>';return;}
+ matching.sort((a,b)=>String(b.date||b.receivedAt||'').localeCompare(String(a.date||a.receivedAt||''))||String(a.member||'').localeCompare(String(b.member||'')));
+ const groups={};matching.forEach(x=>{const d=ffMGRReceiptDateParts(x.date||x.receivedAt||x.paidAt);(groups[d.day]||(groups[d.day]=[])).push(x);});
+ let html='<div style="margin:10px 0 8px;padding:10px;border-radius:8px;background:#ecfdf5;color:#166534;font-weight:800;font-size:13px">'+matching.length+' receipt(s) found · arranged by recorded date.</div>';
+ Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0])).forEach(([date,items])=>{
+  html+='<section style="display:block;visibility:visible;opacity:1;margin:10px 0;padding:10px;border:1px solid #dbe5ec;border-radius:10px;background:#f8fafc"><h4 style="margin:0 0 8px;color:#123d53">'+esc(date==='Undated'?'Undated':new Date(date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}))+' · '+items.length+' receipt(s)</h4>';
+  items.forEach(x=>{
+   const cycle=encodeURIComponent(x.cycle||''),member=encodeURIComponent(x.member||'');
+   html+='<article style="display:flex;visibility:visible;opacity:1;margin:8px 0;padding:12px;border:1px solid #dbe5ec;border-radius:10px;background:#fff;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap"><div style="display:block;visibility:visible;opacity:1;flex:1;min-width:190px;line-height:1.65"><div style="font-weight:800;color:#123d53">'+esc(x.member||'Member name unavailable')+'</div><div style="font-size:13px;color:#475569">Receipt: '+esc(x.receiptNo||'—')+'</div><div style="font-size:13px;color:#475569">Amount: '+money(x.amount)+'</div><div style="font-size:12px;color:#64748b">Cycle: '+esc(x.cycle||'—')+'</div></div><button type="button" class="ffra-btn" onclick="ffMGRArchiveDownloadEncoded(\''+type+'\',\''+cycle+'\',\''+member+'\')">Open / Download PDF</button></article>';
+  });
+  html+='</section>';
  });
  host.innerHTML=html;
 };
