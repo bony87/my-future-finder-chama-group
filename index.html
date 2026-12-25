@@ -526,6 +526,44 @@ html, body { overscroll-behavior-y: auto !important; }
 @media(max-width:560px){#ffMGRReceiptArchiveModal{padding:6px}#ffMGRReceiptArchiveModal .ffra-dialog{max-height:96vh;max-height:96dvh;border-radius:12px;padding:13px}#ffMGRReceiptArchiveModal .ffra-card{padding:10px}}
 </style>
 
+
+<style id="ff-christmas-button-sparkle">
+/* Christmas season finish: festive button colours with a subtle moving shine. */
+button, input[type="button"], input[type="submit"], input[type="reset"], .button, [role="button"]{
+  position:relative; overflow:hidden;
+  background-image:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.30) 42%,rgba(255,255,255,0) 58%),linear-gradient(110deg,#b91c1c 0%,#15803d 48%,#b91c1c 100%) !important;
+  background-size:220% 100%,100% 100% !important;
+  background-position:-150% 0,0 0 !important;
+  color:#fff !important; border-color:#d4af37 !important;
+  box-shadow:0 2px 7px rgba(120,30,20,.18),inset 0 1px 0 rgba(255,255,255,.22) !important;
+  transition:filter .2s ease,transform .2s ease,box-shadow .2s ease,background-position .8s ease !important;
+}
+button::after, input[type="button"]::after, input[type="submit"]::after, input[type="reset"]::after, .button::after, [role="button"]::after{
+  content:""; position:absolute; top:-30%; left:-85%; width:45%; height:160%;
+  transform:skewX(-22deg); pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:ffChristmasShine 3.8s ease-in-out infinite;
+}
+button:hover, input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover, .button:hover, [role="button"]:hover{
+  filter:brightness(1.12) saturate(1.12); transform:translateY(-1px);
+  box-shadow:0 5px 14px rgba(120,30,20,.24),0 0 0 2px rgba(212,175,55,.18) !important;
+}
+button:disabled, input:disabled{opacity:.62;cursor:not-allowed;transform:none!important}
+@keyframes ffChristmasShine{0%,58%{left:-85%}82%,100%{left:145%}}
+@media(prefers-reduced-motion:reduce){button::after,input[type="button"]::after,input[type="submit"]::after,input[type="reset"]::after,.button::after,[role="button"]::after{animation:none}}
+</style>
+<style id="ff-christmas-welcome-popup-style">
+#ffChristmasWelcome{display:none;position:fixed;inset:0;z-index:2147483647;align-items:center;justify-content:center;padding:18px;background:rgba(5,25,17,.76);backdrop-filter:blur(5px)}
+#ffChristmasWelcome .ff-xmas-card{position:relative;overflow:hidden;width:min(94vw,510px);padding:30px 24px 24px;border:2px solid #d4af37;border-radius:22px;text-align:center;color:#173b2b;background:radial-gradient(circle at 50% 0%,#fff8d8 0,#fff 48%,#f0fff4 100%);box-shadow:0 22px 70px rgba(0,0,0,.35);animation:ffXmasPop .55s cubic-bezier(.2,.8,.2,1) both}
+#ffChristmasWelcome .ff-xmas-card:before{content:"✦  ❄  ✦  ❄  ✦";display:block;color:#b91c1c;font-size:22px;letter-spacing:9px;margin-bottom:12px}
+#ffChristmasWelcome .ff-xmas-tree{font-size:48px;line-height:1.2}
+#ffChristmasWelcome h2{margin:12px 0;color:#b91c1c;font-size:clamp(23px,5vw,32px)}
+#ffChristmasWelcome p{line-height:1.65;margin:10px 0;color:#24543a}
+#ffChristmasWelcome .ff-xmas-signoff{font-weight:800;color:#a16207;margin:16px 0}
+#ffChristmasWelcome .ff-xmas-close{min-width:150px;margin-top:8px;padding:12px 22px;border:1px solid #d4af37;border-radius:999px;font-weight:800;cursor:pointer}
+@keyframes ffXmasPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+</style>
+
 </head>
 
 <style>
@@ -2511,6 +2549,7 @@ animation:shake .3s;
         setTimeout(()=>{
           document.body.classList.add("ff-ready");
           splash.style.display = "none";
+          setTimeout(()=>{const greeting=document.getElementById("ffChristmasWelcome");if(greeting)greeting.style.display="flex";},450);
         },350);
       }
     },40);
@@ -2687,10 +2726,14 @@ src="https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/
 style="width:150px; height:150px; border-radius:50%; object-fit:cover; box-shadow:0 2px 6px rgba(0,0,0,0.2);"/>
 <p style="margin-top:10px; font-style:italic; color:#555;">Our Identity, Our Strength</p>
 </div>
-<!-- System Update Banner -->
-<div id="systemBanner" style="display:none; background:#1976d2; color:white; text-align:center; padding:10px; font-weight:bold; position:fixed; top:0; left:0; width:100%; z-index:2000;">
-<span id="bannerMessage">🚀 System Update: New features available!</span>
-<button onclick="closeBanner()" style="margin-left:20px; background:#fff; color:#1976d2; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">✖ Close</button>
+<!-- Christmas top notification -->
+<div id="systemBanner" role="status" aria-live="polite" style="display:block;box-sizing:border-box;background:linear-gradient(110deg,#064e3b 0%,#15803d 52%,#9a3412 100%);color:#fff;text-align:center;padding:13px 52px 14px 16px;font-weight:600;position:fixed;top:0;left:0;width:100%;z-index:2147483000;box-shadow:0 4px 18px rgba(0,0,0,.22);border-bottom:2px solid #e7c66b;">
+  <div id="bannerMessage" style="max-width:1050px;margin:0 auto;line-height:1.45;">
+    <div style="font-size:clamp(17px,2.5vw,22px);font-weight:900;color:#fff7d6;">🎄 Merry Christmas! 🎁 <span style="color:#fff;">✨ Season's Greetings ✨</span></div>
+    <div style="font-size:14px;margin-top:4px;">May this season bring joy, peace, good health and renewed hope to every member and family.</div>
+    <div style="font-size:13px;font-weight:800;color:#ffedb0;margin-top:5px;">Merry Christmas from FUTURE FINDERS CHAMA LEADERSHIP</div>
+  </div>
+  <button type="button" onclick="closeBanner()" aria-label="Close Christmas notification" style="position:absolute;right:12px;top:12px;background:#fff;color:#14532d;border:0;padding:7px 10px;border-radius:7px;font-weight:800;cursor:pointer;">✖ Close</button>
 </div>
 <header>
 <h1>🌍 Future Finders Chama Group</h1>
@@ -15015,22 +15058,16 @@ const members = {
         member: "CLAUDIA MORAA",
         type: "Membership Contract Renewal",
         participation: "Monthly merry-go-round plus savings",
-        feeCategory: "Registration fee KSh 200 — PAID IN FULL",
+        feeCategory: "Registration fee pending — KSh 200 payable",
         contractFee: 200,
-        registrationFeePaid: true,
-        registrationFeeAmountPaid: 200,
-        registrationFeeBalance: 0,
-        registrationFeePaymentStatus: "Paid",
-        registrationFeePaidAt: "24 December 2026",
-        registrationFeePaymentMethod: "M-Pesa",
-        registrationFeeReceiptNumber: "FFC-REG-CLAUDIAMORAA-20261224",
+        registrationFeePaid: false,
         signatureName: "CLAUDIA MORAA",
         signedAt: "8 November 2026",
         signedAtISO: "2026-11-08T00:00:00+03:00",
         adminStatus: "Approved / Active",
         startDate: "2027-01-01",
         expiryDate: "2027-12-31",
-        adminNotes: "Contract recorded as ACTIVE for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Participation plan: Monthly merry-go-round plus savings. Registration / renewal fee of KSh 200 PAID IN FULL by M-Pesa on 24 December 2026. Balance: KSh 0.",
+        adminNotes: "Contract recorded as ACTIVE for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Participation plan: Monthly merry-go-round plus savings. Registration fee of KSh 200 remains PENDING and must be recorded upon receipt.",
         version: 3
       }
     ],
@@ -27300,6 +27337,18 @@ async function downloadIndividualSavingsReportsPDF() {
 
 
 
+
+
+<div id="ffChristmasWelcome" role="dialog" aria-modal="true" aria-labelledby="ffChristmasTitle">
+  <div class="ff-xmas-card">
+    <div class="ff-xmas-tree" aria-hidden="true">🎄✨🎁</div>
+    <h2 id="ffChristmasTitle">Merry Christmas!</h2>
+    <p>May this season bring joy, peace, good health and renewed hope to every member and family.</p>
+    <p>Thank you for saving, supporting and growing together. We wish you a blessed Christmas and a prosperous New Year.</p>
+    <div class="ff-xmas-signoff">Merry Christmas from<br>Future Finders Chama Leadership</div>
+    <button type="button" class="ff-xmas-close" onclick="(function(){var p=document.getElementById('ffChristmasWelcome');if(p)p.style.display='none';})()">🎄 Continue to Website</button>
+  </div>
+</div>
 
 </body></html>`;
     const w=window.open('','_blank');
