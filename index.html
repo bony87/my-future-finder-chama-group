@@ -30858,7 +30858,7 @@ img{max-width:100%;height:auto}
 const STORE='ffMerryGoRoundTracker_v1';
 const WEEKLY=['Faith','George','Julius Kebaso','Boniface','Shalik','Kepha','Japheth','Nyarangi','Edinah Nancy','Hannah','Benard','Japhet 2','Esther Obegi','Julias 2','Defters','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
 // Display names for the weekly register; internal short keys remain unchanged so existing payment history and receipts continue to work.
-const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Julias':'Julius Kebaso','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japheth Muli','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vannessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
+const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Julias':'Julius Kebaso','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japhet Muli','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vannessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
 const weeklyDisplayName=name=>WEEKLY_DISPLAY_NAMES[name]||name;
 // Confirmed Monthly Chama roster. The numbered entries distinguish members holding two slots; serial numbers are NOT payout-order assignments.
 const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Julius Kebaso 2','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi','Elvis Kamash'];
@@ -31831,6 +31831,34 @@ const FF_MGR_LEDGER = [
     "scheme": "weekly"
   },
   {
+    "id": "FFC-MGR-C-W-20261227-JAPHETMULI",
+    "member": "Japheth",
+    "receiptName": "Japhet Muli",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 200,
+    "fine": 0,
+    "total": 200,
+    "creditBroughtForward": 0,
+    "available": 200,
+    "applied": 200,
+    "outstanding": 100,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-25T12:00:00+03:00",
+    "receivedTimeNote": "25/12/2026 — exact time not supplied",
+    "payments": [
+      {
+        "amount": 200,
+        "paidAt": "2026-12-25T12:00:00+03:00",
+        "method": "M-Pesa"
+      }
+    ],
+    "method": "M-Pesa",
+    "status": "PARTIAL PAYMENT — KSh 100 BALANCE OUTSTANDING",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
     "id": "FFC-MGR-C-W-20261227-GEORGE",
     "member": "George",
     "cycle": "2026-12-27",
@@ -31978,7 +32006,7 @@ window.ffMGRShowPublishedMemberReceipts=function(){
  const source=[...FF_MGR_PUBLISHED_RECEIPTS.map(x=>({...x,type:'weekly'})),...FF_MGR_PUBLISHED_MONTHLY_RECEIPTS.map(x=>({...x,type:'monthly'}))];
  const rows=source.filter(x=>!deleted.includes(x.id)&&(window.ffMGRIsOwnerSession()||window.ffMGRReceiptNameMatchesCurrentMember(x.member)));
  host.style.display='block';
- host.innerHTML=rows.length?'<h3 style="margin:0 0 8px;color:#123d73">'+(window.ffMGRIsOwnerSession()?'Verified member receipts — owner archive':'Your verified receipts')+'</h3>'+rows.map(x=>'<div style="padding:10px;border-bottom:1px solid #e2e8f0"><b>'+esc(x.member)+'</b> — '+esc(x.category)+'<br>Cycle: '+esc(x.cycle)+' | Total: '+money(x.total)+'<br>Receipt: '+esc(x.id)+'<br>Paid: '+esc(new Date(x.receivedAt).toLocaleDateString('en-GB'))+'<br><button type="button" onclick="ffMGRDownloadContributionReceipt(\''+x.type+'\',\''+esc(x.cycle)+'\',\''+esc(x.member)+'\')">Download official receipt PDF</button></div>').join(''):'<p>No active receipts are recorded under your member account. Contact the administrator if a payment is missing.</p>';
+ host.innerHTML=rows.length?'<h3 style="margin:0 0 8px;color:#123d73">'+(window.ffMGRIsOwnerSession()?'Verified member receipts — owner archive':'Your verified receipts')+'</h3>'+rows.map(x=>'<div style="padding:10px;border-bottom:1px solid #e2e8f0"><b>'+esc(x.receiptName||(x.type==='weekly'&&typeof weeklyDisplayName==='function'?weeklyDisplayName(x.member):x.member))+'</b> — '+esc(x.category)+'<br>Cycle: '+esc(x.cycle)+' | Total: '+money(x.total)+'<br>Receipt: '+esc(x.id)+'<br>Paid: '+esc(new Date(x.receivedAt).toLocaleDateString('en-GB'))+'<br><button type="button" onclick="ffMGRDownloadContributionReceipt(\''+x.type+'\',\''+esc(x.cycle)+'\',\''+esc(x.member)+'\')">Download official receipt PDF</button></div>').join(''):'<p>No active receipts are recorded under your member account. Contact the administrator if a payment is missing.</p>';
 };
 let ffMGRReceiptAdminView='weekly';
 window.ffMGRSetReceiptAdminView=function(view){ffMGRReceiptAdminView=['weekly','monthly','deleted'].includes(view)?view:'weekly';renderFFMGRPublishedAdminReceipts();};
@@ -32260,7 +32288,7 @@ window.ffMGRDownloadContributionReceipt=async function(type,k,name){
  const publishedMonthly=type==='monthly'?window.ffMGRFindPublishedMonthly(k,name):null;
  const published=type==='weekly'?window.ffMGRFindPublishedWeekly(k,name):null;
  if(!publishedMonthly&&!c?.paidAt&&!(Array.isArray(c?.payments)&&c.payments.length))return alert('No contribution payment is recorded for this member and cycle.');
- const displayName=String(name).toLowerCase()==='kamash'?'Simba Kamash':name;
+ const displayName=published?.receiptName||(String(name).toLowerCase()==='kamash'?'Simba Kamash':(typeof weeklyDisplayName==='function'?weeklyDisplayName(name):name));
  const receiptNo=publishedMonthly?.id||published?.id||c?.receiptNo||('FFC-MGR-C-'+(type==='weekly'?'W':'M')+'-'+k.replace(/[^0-9]/g,'')+'-'+name.replace(/[^a-z0-9]/gi,'').slice(0,8).toUpperCase());
  const doc=await pdfBase('MERRY-GO-ROUND CONTRIBUTION RECEIPT',type==='weekly'?'Weekly cycle: '+k:'Monthly installment: '+k);
  let fields=[],payments=[];
@@ -32382,7 +32410,11 @@ window.ffMGRReceiptNameMatchesCurrentMember=function(receiptMember){
   'BONIFACE CHELLUGET':['BONIFACE'],
   'BONIFACE':['BONIFACE CHELLUGET'],
   'JULIUS KEBASO':['JULIUS','JULIAS'],
-  'JULIAS':['JULIUS','JULIUS KEBASO']
+  'JULIAS':['JULIUS','JULIUS KEBASO'],
+  'JAPHETH MULI':['JAPHETH','JAPHET','JAPHET MULI'],
+  'JAPHET MULI':['JAPHETH','JAPHET','JAPHETH MULI'],
+  'JAPHETH':['JAPHETH MULI','JAPHET MULI'],
+  'JAPHET':['JAPHET MULI','JAPHETH MULI']
  };
  return (aliases[current]||[]).includes(target);
 };
