@@ -7332,16 +7332,45 @@ function collectWelfareData() {
 // Keep the exact reference number. Pending records remain editable by Admin in this code;
 // once status is Approved or Rejected, treat the record as final and do not overwrite its history.
 window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
-  // EXAMPLE TEMPLATE — replace with a real verified application; do not publish sample data.
-  // {
-  //   refNo: "FFW-2026-000001", member: "MEMBER FULL NAME",
-  //   welfareType: "Burial Support", applicationDate: "12 November 2026",
-  //   status: "Pending Verification", // Pending Verification / Under Review / Approved / Rejected
-  //   approvedAmount: 0, payoutStatus: "Not Approved",
-  //   adminNotes: "", adminReviewedAt: "",
-  //   applicant: { fullName: "MEMBER FULL NAME", memberNo: "FFC-000", idNo: "", phone: "", county: "", currentPlace: "" },
-  //   newborn: {}, wedding: {}, burial: {}, declarations: { signature: "", signingPlace: "" }
-  // }
+  {
+    refNo: "FFW-20261226-2022",
+    member: "Shamim Isiji",
+    welfareType: "Newborn Baby",
+    applicationDate: "26 December 2026",
+    status: "Under Review",
+    approvedAmount: 0,
+    payoutStatus: "Not Approved",
+    adminNotes: "Application received and placed under review. Supporting documents (National ID copy and relevant birth notification, birth certificate or hospital discharge summary) must be submitted and verified before a committee decision. No welfare payout has been approved.",
+    adminReviewedAt: "26 December 2026",
+    applicant: {
+      fullName: "Shamim Isiji",
+      memberNo: "0725979420",
+      idNo: "38368808",
+      phone: "0725979420",
+      county: "Vihiga",
+      currentPlace: "Kaimosi"
+    },
+    newborn: {
+      babyName: "Leo Millan",
+      babyDob: "2026-12-23",
+      babyHospital: "Jumuia friends hospital kaimosi",
+      babyRelationship: "Mother",
+      babyParentName: "Elvis Kamadi",
+      babyGender: "Male",
+      babyCounty: "Vihiga",
+      babyRemarks: "None"
+    },
+    wedding: {},
+    burial: {},
+    declarations: {
+      eligibilityAgree: "Yes",
+      documentsAgreement: "Yes",
+      welfareDeclaration: "Yes",
+      communicationConsent: "Yes",
+      signature: "Shamim Isiji",
+      signingPlace: "Vihiga"
+    }
+  }
 ];
 
 const FF_MEMBER_WELFARE_STORAGE_KEY = "ff_member_welfare_applications_v1";
