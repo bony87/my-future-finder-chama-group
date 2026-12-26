@@ -30834,12 +30834,12 @@ img{max-width:100%;height:auto}
 (function(){
 'use strict';
 const STORE='ffMerryGoRoundTracker_v1';
-const WEEKLY=['Faith','George','Julius Kebaso','Boniface','Shalik','Kepha','Japheth','Nyarangi','Edinah Nancy','Hannah','Benard','Japhet 2','Esther Obegi','Julias 2','Defters','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
+const WEEKLY=['Faith','George','Julius Kebaso','Boniface','Shalik','Kepha','Japheth','Nyarangi','Edinah Nancy','Hannah','Benard','Japheth Muli 2','Esther Obegi','Julias 2','Defters','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
 // Display names for the weekly register; internal short keys remain unchanged so existing payment history and receipts continue to work.
-const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Julias':'Julius Kebaso','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japhet Muli','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vannessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
+const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Benard':'Bernard Nyatuka','Julias':'Julius Kebaso','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japheth Muli','Japheth Muli 2':'Japheth Muli 2','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vannessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
 const weeklyDisplayName=name=>WEEKLY_DISPLAY_NAMES[name]||name;
 // Confirmed Monthly Chama roster. The numbered entries distinguish members holding two slots; serial numbers are NOT payout-order assignments.
-const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Julius Kebaso 2','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi','Elvis Kamash'];
+const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Julius Kebaso 2','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Esther Obegi'];
 // SINGLE SOURCE OF TRUTH FOR ALL MERRY-GO-ROUND DATA.
 // Add each new weekly/monthly payment or payout ONCE in FF_MGR_LEDGER.
 // Contribution fields: recordType:'contribution', scheme:'weekly'|'monthly', member, cycle,
@@ -31712,8 +31712,9 @@ const FF_MGR_LEDGER = [
     "scheme": "monthly"
   },
   {
-    "id": "FFC-MGR-C-M-20270106-ELVISKAMASH",
-    "member": "Elvis Kamash",
+    "id": "FFC-MGR-C-M-20270106-SIMBAKAMASH",
+    "member": "Simba Kamash",
+    "receiptName": "Simba Kamash",
     "cycle": "2027-01-06",
     "category": "Monthly Merry-Go-Round",
     "amount": 750,
@@ -31802,7 +31803,13 @@ const FF_MGR_LEDGER = [
     "creditCarriedForward": 600,
     "receivedAt": "2026-12-23T12:00:00+03:00",
     "receivedTimeNote": "23/12/2026",
-    "payments": [{"amount": 900, "paidAt": "2026-12-23T12:00:00+03:00", "method": "M-Pesa"}],
+    "payments": [
+      {
+        "amount": 900,
+        "paidAt": "2026-12-23T12:00:00+03:00",
+        "method": "M-Pesa"
+      }
+    ],
     "method": "M-Pesa",
     "status": "OVERPAID — KSh 600 CREDIT CARRIED FORWARD",
     "recordType": "contribution",
@@ -31810,29 +31817,65 @@ const FF_MGR_LEDGER = [
   },
   {
     "id": "FFC-MGR-C-W-20261227-JAPHETMULI",
-    "member": "Japheth",
-    "receiptName": "Japhet Muli",
+    "member": "Japheth Muli",
+    "receiptName": "Japheth Muli",
     "cycle": "2026-12-27",
     "category": "Weekly Merry-Go-Round",
-    "amount": 200,
+    "amount": 300,
     "fine": 0,
-    "total": 200,
+    "total": 300,
     "creditBroughtForward": 0,
-    "available": 200,
-    "applied": 200,
-    "outstanding": 100,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
     "creditCarriedForward": 0,
     "receivedAt": "2026-12-25T12:00:00+03:00",
-    "receivedTimeNote": "25/12/2026 — exact time not supplied",
+    "receivedTimeNote": "25/12/2026 — Slot 1",
     "payments": [
       {
         "amount": 200,
         "paidAt": "2026-12-25T12:00:00+03:00",
-        "method": "M-Pesa"
+        "method": "M-Pesa",
+        "note": "Previous payment"
+      },
+      {
+        "amount": 100,
+        "paidAt": "2026-12-25T12:00:00+03:00",
+        "method": "M-Pesa",
+        "note": "Part of additional KSh 400 received on 25/12/2026"
       }
     ],
     "method": "M-Pesa",
-    "status": "PARTIAL PAYMENT — KSh 100 BALANCE OUTSTANDING",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-JAPHETHMULI2",
+    "member": "Japheth Muli 2",
+    "receiptName": "Japheth Muli 2",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-25T12:00:00+03:00",
+    "receivedTimeNote": "25/12/2026 — Slot 2",
+    "payments": [
+      {
+        "amount": 300,
+        "paidAt": "2026-12-25T12:00:00+03:00",
+        "method": "M-Pesa",
+        "note": "Remaining KSh 300 from additional KSh 400 received on 25/12/2026"
+      }
+    ],
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
     "recordType": "contribution",
     "scheme": "weekly"
   },
@@ -31851,7 +31894,69 @@ const FF_MGR_LEDGER = [
     "creditCarriedForward": 0,
     "receivedAt": "2026-12-23T12:00:00+03:00",
     "receivedTimeNote": "23/12/2026",
-    "payments": [{"amount": 300, "paidAt": "2026-12-23T12:00:00+03:00", "method": "M-Pesa"}],
+    "payments": [
+      {
+        "amount": 300,
+        "paidAt": "2026-12-23T12:00:00+03:00",
+        "method": "M-Pesa"
+      }
+    ],
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-BERNARDNYATUKA",
+    "member": "Benard",
+    "receiptName": "Bernard Nyatuka",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-24T12:00:00+03:00",
+    "receivedTimeNote": "24/12/2026",
+    "payments": [
+      {
+        "amount": 300,
+        "paidAt": "2026-12-24T12:00:00+03:00",
+        "method": "M-Pesa"
+      }
+    ],
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-JULIUSKEBASO",
+    "member": "Julius Kebaso",
+    "receiptName": "Julius Kebaso",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-24T12:00:00+03:00",
+    "receivedTimeNote": "24/12/2026",
+    "payments": [
+      {
+        "amount": 300,
+        "paidAt": "2026-12-24T12:00:00+03:00",
+        "method": "M-Pesa"
+      }
+    ],
     "method": "M-Pesa",
     "status": "PAID — PAYMENT ACKNOWLEDGED",
     "recordType": "contribution",
@@ -31946,7 +32051,7 @@ function ensure(type,k){
  // Keep the confirmed monthly roster in current and future rounds. Add new members without changing earlier historical rounds or existing payment records.
  if(type==='monthly'&&String(k)>=today().slice(0,7)+'-01'){
    d[type][k].participants=Array.isArray(d[type][k].participants)?d[type][k].participants:[];
-   ['Edinah Nancy','Brigit Kadunyi','Cornelius Akolo','Esther Obegi','Julius Kebaso 2'].forEach(name=>{
+   ['Edinah Nancy','Brigit Kadunyi','Esther Obegi','Julius Kebaso 2'].forEach(name=>{
      if(!d[type][k].participants.includes(name))d[type][k].participants.push(name);
      d[type][k].contributions=d[type][k].contributions||{};
      d[type][k].contributions[name]=d[type][k].contributions[name]||{};
