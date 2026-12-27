@@ -14613,7 +14613,7 @@ const members = {
   "JACKIE NYARANGI": {
     phone: "0790206224",
     password: "0790206224",
-    savings: 1510,
+    savings: 1560,
     monthly: [1000, 250, 200, 200, 200, 200, 100],
     note: "Missed several months; check commitment level.",
     fines: "",
@@ -14643,7 +14643,7 @@ const members = {
   "SAMUEL OYUGI": {
     phone: "0796860412",
     password: "0796860412",
-    savings: 2362,
+    savings: 400,
     rewardBack: 0,
     monthly: [1922, 400, 450, 350],
     note: "EXIT COMPLETED — FFC-EXIT-2026-66752312. Membership exit effective 3 December 2026. Financial reconciliation approved: verified eligible personal savings KSh 3,122 less KSh 360 cleared fines and KSh 400 cleared welfare support (total deductions KSh 760). No outstanding loans. Final net settlement of KSh 2,362 was paid by M-Pesa on 12 December 2026. Reference: FFC/0796860412.",
@@ -14700,7 +14700,7 @@ const members = {
   "KEPHA MOMANYI": {
     phone: "0759237482",
     password: "0759237482",
-    savings: 2166,
+    savings: 2316,
     monthly: [960, 250, 500, 350, 400, 350, 170],
     note: "On 4th Nov borrowed 300; 60 outstanding as of 2nd Nov 2025.",
     fines: "",
@@ -14960,7 +14960,7 @@ const members = {
   "SHAMIM ISIJI": {
     phone: "0725979420",
     password: "0725979420",
-    savings: 8070,
+    savings: 8260,
     monthly: [1100, 200, 700, 1215, 505, 3836, 375],
     note: "",
     contracts: [
@@ -15079,7 +15079,7 @@ const members = {
     profileImage: "https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/WhatsApp%20Image%202026-11-24%20at%201.01.05%20PM.jpeg",
     phone: "0741520782",
     password: "0741520782",
-    savings: 3187,
+    savings: 3777,
     monthly: [825, 100, 400, 125, 240, 890, 370],
     note: "",
     contracts: [
@@ -15107,7 +15107,7 @@ const members = {
   "ELIZABETH SHIUNDU": {
     phone: "0745078964",
     password: "0745078964",
-    savings: 1850,
+    savings: 1295,
     monthly: [400, 500, 400, 450, 100],
     note: "",
     contracts: [
@@ -15141,7 +15141,7 @@ const members = {
   "LILIAN KERUBO": {
     phone: "0796476808",
     password: "kerubo",
-    savings: 887,
+    savings: 987,
     monthly: [400, 300, 100, 219, 300, 117, 53],
     note: "",
     contracts: [
@@ -15171,7 +15171,7 @@ const members = {
 "NELLY KARIMI": {
   phone: "0757905172",
   password: "sheryl",
-  savings: 490,
+  savings: 540,
   monthly: [0, 0, 120, 170, 150, 300, 300, 0, 0],
   note: "",
   contracts: [
@@ -15304,7 +15304,7 @@ const members = {
   "CANZEDENA ANYANGO": {
     phone: "0716031999",
     password: "Canze",
-    savings: 978,
+    savings: 1178,
     monthly: [0, 0, 195, 170, 40, 0, 0, 0, 0],
     note: "UPDATED 9 DECEMBER 2026: Member changed her earlier decision and confirmed she will receive her 2026 savings/reward payout with the other eligible members in December 2026. Approved for the normal December payout process.",
     contracts: [{
@@ -15488,7 +15488,7 @@ const members = {
   "Benard Nyatuka": {
     phone: "0788927292",
     password: "Bern93ard94",
-    savings: 1405,
+    savings: 2055,
     monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0],
     note: "",
     contracts: [{
@@ -15543,7 +15543,7 @@ const members = {
  "EDINAH NANCY": {
     phone: "0717684177",
     password: "0717684177",
-    savings: 0,
+    savings: 50,
     monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0],
     note: "",
     contracts: [{
@@ -15802,7 +15802,7 @@ const members = {
     registrationFee: "KSh 500",
     mpesaCode: "",
     password: "tess*1903",
-    savings: 0,
+    savings: 100,
     monthly: [],
     note: "Membership contract approved and active from 11 December 2026. KSh 200 registration fee received; KSh 300 balance outstanding.",
     applicationStatus: "Approved / Active",
@@ -32080,7 +32080,7 @@ function ensureShamimIsijiSupportCase(){
   ['JULIUS KEBASO',380.95],['JACKIE NYARANGI',380.95],['KEPHA MOMANYI',380.95],['FAITH MOKOGI',380.95],['SHAMIM ISIJI',380.95],
   ['CLAUDIA MORAA',380.95],['ELIZABETH SHIUNDU',380.95],['LILIAN KERUBO',380.95],['NELLY KARIMI',380.95],['CANZEDENA ANYANGO',380.95],
   ['JAPHETH MULI',380.95],['DEFTERS PHOLIUS',380.95],['Benard Nyatuka',380.95],['ANN KEMUNTO',380.95],['BOAZ KOKONYA',380.95],
-  ['BENARD NYASIMI',0],['SAMUEL OYUGI',381.00]
+  ['BENARD NYASIMI',0],['SAMUEL OYUGI',0]
  ].map(([name,amount])=>({name,amount,status:amount>0?'Pending':'Top-up Required',method:'',date:'',reference:'',updatedAt:''}));
  const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANNESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
  let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
@@ -33196,11 +33196,11 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 if(window.FF_WELFARE_SUPPORT_REGISTER_V1)return;
 window.FF_WELFARE_SUPPORT_REGISTER_V1=true;
 const STORE='ffWelfareSupportRegister_v1';
-const TARGET=8000;
-const VOLUNTARY_TARGET=2000;
+const TARGET=5000;
+const VOLUNTARY_TARGET=5000;
 const BENEFICIARY_MIN_SAVINGS=1500;
 const targetOf=c=>Number(c?.target|| (c?.beneficiaryEligible===false?VOLUNTARY_TARGET:TARGET));
-const SAVERS=[{"name": "BONIFACE CHELLUGET", "balance": 10864}, {"name": "HILDA ODERO", "balance": 1100}, {"name": "JOEL EGESA", "balance": 17020}, {"name": "SHALIK SHIVERENGE", "balance": 4140}, {"name": "SIMBA KAMASH", "balance": 16351}, {"name": "JULIUS KEBASO", "balance": 6422}, {"name": "JACKIE NYARANGI", "balance": 2600}, {"name": "KEPHA MOMANYI", "balance": 4780}, {"name": "FAITH MOKOGI", "balance": 6535}, {"name": "SHAMIM ISIJI", "balance": 27999}, {"name": "CLAUDIA MORAA", "balance": 8700}, {"name": "ELIZABETH SHIUNDU", "balance": 1850}, {"name": "LILIAN KERUBO", "balance": 2005}, {"name": "NELLY KARIMI", "balance": 2490}, {"name": "CANZEDENA ANYANGO", "balance": 3260}, {"name": "JAPHETH MULI", "balance": 72630}, {"name": "DEFTERS PHOLIUS", "balance": 7006}, {"name": "Benard Nyatuka", "balance": 4649}, {"name": "ANN KEMUNTO", "balance": 3997}, {"name": "BOAZ KOKONYA", "balance": 7000}, {"name": "BENARD NYASIMI", "balance": 100}];
+const SAVERS=[{"name": "BONIFACE CHELLUGET", "balance": 10864}, {"name": "HILDA ODERO", "balance": 1100}, {"name": "JOEL EGESA", "balance": 17020}, {"name": "SHALIK SHIVERENGE", "balance": 4140}, {"name": "SIMBA KAMASH", "balance": 16351}, {"name": "JULIUS KEBASO", "balance": 6422}, {"name": "JACKIE NYARANGI", "balance": 2600}, {"name": "KEPHA MOMANYI", "balance": 4780}, {"name": "FAITH MOKOGI", "balance": 6535}, {"name": "SHAMIM ISIJI", "balance": 27999}, {"name": "CLAUDIA MORAA", "balance": 8700}, {"name": "ELIZABETH SHIUNDU", "balance": 1850}, {"name": "LILIAN KERUBO", "balance": 2005}, {"name": "NELLY KARIMI", "balance": 2490}, {"name": "CANZEDENA ANYANGO", "balance": 3260}, {"name": "JAPHETH MULI", "balance": 72630}, {"name": "DEFTERS PHOLIUS", "balance": 7006}, {"name": "Benard Nyatuka", "balance": 4649}, {"name": "ANN KEMUNTO", "balance": 3997}, {"name": "BOAZ KOKONYA", "balance": 7000}, {"name": "BENARD NYASIMI", "balance": 100}, {"name": "SAMUEL OYUGI", "balance": 400}];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
@@ -33211,23 +33211,23 @@ function ensureShamimIsijiSupportCase(){
  const ref='FW-20261226-2022';
  const applicationRef='FFW-20261226-2022';
  const fixedAllocation=[
-  ['BONIFACE CHELLUGET',380.95],['HILDA ODERO',380.95],['JOEL EGESA',380.95],['SHALIK SHIVERENGE',380.95],['SIMBA KAMASH',380.95],
-  ['JULIUS KEBASO',380.95],['JACKIE NYARANGI',380.95],['KEPHA MOMANYI',380.95],['FAITH MOKOGI',380.95],['SHAMIM ISIJI',380.95],
-  ['CLAUDIA MORAA',380.95],['ELIZABETH SHIUNDU',380.95],['LILIAN KERUBO',380.95],['NELLY KARIMI',380.95],['CANZEDENA ANYANGO',380.95],
-  ['JAPHETH MULI',380.95],['DEFTERS PHOLIUS',380.95],['Benard Nyatuka',380.95],['ANN KEMUNTO',380.95],['BOAZ KOKONYA',380.95],
-  ['BENARD NYASIMI',0],['SAMUEL OYUGI',381.00]
+  ['BONIFACE CHELLUGET',238.10],['HILDA ODERO',238.10],['JOEL EGESA',238.10],['SHALIK SHIVERENGE',238.10],['SIMBA KAMASH',238.10],
+  ['JULIUS KEBASO',238.10],['JACKIE NYARANGI',238.10],['KEPHA MOMANYI',238.10],['FAITH MOKOGI',238.10],['SHAMIM ISIJI',238.10],
+  ['CLAUDIA MORAA',238.10],['ELIZABETH SHIUNDU',238.10],['LILIAN KERUBO',238.10],['NELLY KARIMI',238.10],['CANZEDENA ANYANGO',238.10],
+  ['JAPHETH MULI',238.10],['DEFTERS PHOLIUS',238.10],['Benard Nyatuka',238.10],['ANN KEMUNTO',238.10],['BOAZ KOKONYA',238.10],
+  ['BENARD NYASIMI',0],['SAMUEL OYUGI',238.00]
  ].map(([name,amount])=>({name,amount,status:amount>0?'Pending':'Top-up Required',method:'',date:'',reference:'',updatedAt:''}));
  const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANNESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
  let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
  if(!c){
   c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',
    details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Relationship: Mother. Parent name: Elvis Kamadi. Gender: Male. County: Vihiga. Application reference: FFW-20261226-2022. Documents reviewed: discharge summary and birth notification verified on 27 December 2026. Applicant ID is missing; spouse ID submitted instead and is pending verification. Documents reviewed by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady remarks. No support approved or payment authorised yet.',
-   target:8000,status:'Open',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
+   target:5000,status:'Open',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
    beneficiarySavingsAtReview:Number(state.savers.find(x=>String(x.name).toLowerCase()==='shamim isiji')?.balance||0),beneficiaryEligible:true,supportMode:'STANDARD WELFARE SUPPORT',beneficiaryPhone:'0725979420'};
   state.cases.unshift(c);
  }else{
   c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
-  c.target=8000;c.status=c.status||'Open';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
+  c.target=5000;c.status=c.status||'Open';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
   c.details=c.details||'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. Documents reviewed by Claudia Moraa and Boniface Chelluget; awaiting Chairlady remarks. No support approved or payment authorised.';
   if(!Array.isArray(c.contributions))c.contributions=[];
   const previous=Array.isArray(c.allocation)?c.allocation:[];
@@ -33235,6 +33235,13 @@ function ensureShamimIsijiSupportCase(){
   c.nonSaverOptions=nonSaverOptions.map(row=>{const old=(Array.isArray(c.nonSaverOptions)?c.nonSaverOptions:[]).find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name}:row;});
  }
  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
+}
+
+function migrateWelfarePackageTargets(){
+ state.cases.forEach(c=>{
+  if(!c||c.voluntaryOnly||c.ref==='FFW-VOL-JACKIE-DAD-2026'||c.status==='Completed')return;
+  c.target=TARGET;
+ });
 }
 
 function ffMGRFee(type){return type==='monthly'?120:50;}
@@ -33245,11 +33252,34 @@ function seedVoluntarySupport(){
  state.cases.unshift({id:ref,ref,beneficiary:'Jackie Nyarangi',type:'Bereavement',date:'2026-12-17',details:'Voluntary support towards the late dad of Jackie Nyarangi. M-Pesa: 0758433824. No compulsory savings deductions.',target:3000,status:'Completed',supportMode:'VOLUNTARY COMMUNITY SUPPORT',voluntaryOnly:true,beneficiaryEligible:false,beneficiarySavingsAtReview:0,allocation:[],topUps:[],contributions:entries.map(([name,amount],i)=>({id:ref+'-'+i,name,amount,method:'Cash / M-Pesa',status:'Received',reference:'',date:'',phone:''}))});
  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
 }
-function load(){
- try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&Array.isArray(raw.cases)&&Array.isArray(raw.savers)){state=raw;SAVERS.forEach(s=>{if(!state.savers.some(x=>x.name.toLowerCase()===s.name.toLowerCase()))state.savers.push({...s});});seedVoluntarySupport();ensureShamimIsijiSupportCase();ensureCaseAllocations();return;}}catch(e){}
- state={savers:SAVERS.map(x=>({...x})),cases:[],activeCaseId:''};seedVoluntarySupport();ensureShamimIsijiSupportCase();
+function ensureGeneralWelfareFundRecords(){
+ if(!Array.isArray(state.generalWelfareContributions))state.generalWelfareContributions=[];
+ const id='FFC-GENERAL-WELFARE-SAMUEL-OYUGI-400';
+ if(!state.generalWelfareContributions.some(x=>x.id===id))state.generalWelfareContributions.push({id,name:'SAMUEL OYUGI',amount:400,method:'Savings deduction',status:'Deducted',date:'Exit reconciliation — date not separately specified',reference:'FFC-EXIT-2026-66752312',note:'General welfare fund contribution; not allocated to an individual welfare case.',membershipStatus:'Exited'});
 }
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){alert('Could not save the register in this browser. Please check browser storage settings.');}renderAdmin();renderMember();}
+function syncSaverBalancesFromMembers(){
+ ensureGeneralWelfareFundRecords();
+ // const members is the source of truth for each register savings balance.
+ // Keep confirmed welfare deductions separate so the displayed register balance
+ // remains exact while the available balance reflects deductions already made.
+ const source=(typeof members==='object'&&members)?members:{};
+ const byName=new Map(Object.entries(source).map(([name,member])=>[String(name).trim().toLowerCase(),member]));
+ (state.savers||[]).forEach(saver=>{
+  const member=byName.get(String(saver.name||'').trim().toLowerCase());
+  if(!member||!Number.isFinite(Number(member.savings)))return;
+  const registerBalance=Number(member.savings)||0;
+  const caseDeducted=(state.cases||[]).reduce((sum,c)=>sum+(c.contributions||[]).filter(x=>String(x.name||'').trim().toLowerCase()===String(saver.name||'').trim().toLowerCase()&&x.method==='Savings deduction'&&x.status==='Deducted').reduce((a,x)=>a+Number(x.amount||0),0),0);
+  const generalDeducted=(state.generalWelfareContributions||[]).filter(x=>String(x.name||'').trim().toLowerCase()===String(saver.name||'').trim().toLowerCase()&&x.method==='Savings deduction'&&x.status==='Deducted').reduce((a,x)=>a+Number(x.amount||0),0);
+  const deducted=caseDeducted+generalDeducted;
+  saver.registerBalance=registerBalance;
+  saver.balance=roundMoney(Math.max(0,registerBalance-deducted));
+ });
+}
+function load(){
+ try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&Array.isArray(raw.cases)&&Array.isArray(raw.savers)){state=raw;ensureGeneralWelfareFundRecords();SAVERS.forEach(s=>{if(!state.savers.some(x=>x.name.toLowerCase()===s.name.toLowerCase()))state.savers.push({...s});});seedVoluntarySupport();ensureShamimIsijiSupportCase();migrateWelfarePackageTargets();syncSaverBalancesFromMembers();ensureCaseAllocations();return;}}catch(e){}
+ state={savers:SAVERS.map(x=>({...x})),cases:[],activeCaseId:'',generalWelfareContributions:[]};ensureGeneralWelfareFundRecords();seedVoluntarySupport();ensureShamimIsijiSupportCase();migrateWelfarePackageTargets();syncSaverBalancesFromMembers();
+}
+function save(){syncSaverBalancesFromMembers();try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){alert('Could not save the register in this browser. Please check browser storage settings.');}renderAdmin();renderMember();}
 function activeCase(){return state.cases.find(c=>c.id===(state.activeCaseId||''))||state.cases[0]||null;}
 function raised(c){return (c?.contributions||[]).filter(x=>x.status==='Received'||x.status==='Deducted').reduce((a,x)=>a+Number(x.amount||0),0);}
 function pledged(c){return (c?.contributions||[]).filter(x=>x.status==='Pledged').reduce((a,x)=>a+Number(x.amount||0),0);}
@@ -33601,12 +33631,12 @@ function createShell(){
  mount.insertAdjacentHTML(birthday?'afterend':'beforeend',`
  <section id="ffWelfareSupportLauncher" style="margin:18px 0;padding:18px;border-radius:16px;background:linear-gradient(135deg,#064e3b,#0f8a66 58%,#c2a64b);box-shadow:0 8px 24px rgba(6,78,59,.18);color:#fff;">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
-   <div><div style="font-size:12px;font-weight:900;letter-spacing:1.4px;opacity:.9">FUTURE FINDERS • TOGETHER WE SUPPORT</div><h2 style="margin:5px 0;font-size:23px">🤝 Welfare Support & Contributions Centre</h2><p style="margin:0;font-size:13px;opacity:.95">Manage standard KSh 8,000 support and voluntary KSh 2,000 minimum packages for members below the savings threshold.</p></div>
+   <div><div style="font-size:12px;font-weight:900;letter-spacing:1.4px;opacity:.9">FUTURE FINDERS • TOGETHER WE SUPPORT</div><h2 style="margin:5px 0;font-size:23px">🤝 Welfare Support & Contributions Centre</h2><p style="margin:0;font-size:13px;opacity:.95">Manage the revised KSh 5,000 welfare support package. The same KSh 5,000 target applies to voluntary community support where the beneficiary is below the savings threshold.</p></div>
    <button type="button" onclick="ffWelfareSupportToggle(true)" style="background:#fff;color:#075b45;border:0;border-radius:11px;padding:13px 18px;font-weight:900">🤝 Open Support Register</button>
   </div>
  </section>
  <section id="ffWelfareSupportPanel" style="display:none;margin:16px 0 24px;padding:clamp(14px,2vw,22px);border:1px solid #cce7db;border-top:6px solid #0f8a66;border-radius:16px;background:linear-gradient(180deg,#f0fdf7,#fff 230px);box-shadow:0 8px 24px rgba(6,78,59,.08)">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;letter-spacing:1.4px;color:#0f8a66">ADMINISTRATION MODULE</div><h2 style="margin:4px 0;color:#064e3b">🤝 Official Welfare Support Register</h2><p style="margin:0;color:#64748b;font-size:12px">Eligible standard cases target KSh 8,000; beneficiaries below KSh 1,500 savings receive a voluntary package targeting at least KSh 2,000. The beneficiary needs at least KSh 1,500 savings for standard welfare support; below that, the whole group supports voluntarily with no compulsory savings deductions.</p></div><button type="button" onclick="ffWelfareSupportToggle(false)" style="border:1px solid #cce7db;background:#fff;color:#075b45;border-radius:8px;padding:8px 12px;font-weight:800">✕ Close</button></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;letter-spacing:1.4px;color:#0f8a66">ADMINISTRATION MODULE</div><h2 style="margin:4px 0;color:#064e3b">🤝 Official Welfare Support Register</h2><p style="margin:0;color:#64748b;font-size:12px">The revised welfare support target is KSh 5,000 per case. Beneficiaries with savings below KSh 1,500 are supported through voluntary community contributions only, with no compulsory savings deductions.</p></div><button type="button" onclick="ffWelfareSupportToggle(false)" style="border:1px solid #cce7db;background:#fff;color:#075b45;border-radius:8px;padding:8px 12px;font-weight:800">✕ Close</button></div>
   <div id="ffwsStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:17px 0"></div>
   <div class="ffws-nav" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0">
    <button class="ffws-btn" data-ffws-tab="cases" onclick="ffWelfareSupportSetTab('cases')" style="border:1px solid #cce7db;background:#075b45;color:#fff">📋 Support Cases</button>
@@ -33623,7 +33653,7 @@ function createShell(){
      <label class="ffws-field">Case reference (optional)<input id="ffwsRef" placeholder="Auto-generated if blank"></label>
      <label class="ffws-field" style="grid-column:1/-1">Brief details / Admin remarks<textarea id="ffwsDetails" rows="2" placeholder="Enter a short note about the support case"></textarea></label>
     </div>
-    <p style="font-size:12px;color:#64748b;margin:9px 0">Standard support target: <b>KSh 8,000</b> for beneficiaries with savings of at least KSh 1,500. If savings are below KSh 1,500 or zero, the voluntary package target is <b>KSh 2,000</b>. Open a separate case for each member being supported. The member receiving assistance must have at least KSh 1,500 in savings for standard welfare support. If the beneficiary has less than KSh 1,500 or no savings, the case switches to voluntary community support: no member savings are deducted and the whole group may contribute voluntarily toward a minimum KSh 2,000 package target.</p>
+    <p style="font-size:12px;color:#64748b;margin:9px 0">The revised welfare support package target is <b>KSh 5,000 per case</b>. A beneficiary must have at least KSh 1,500 in savings to qualify for standard saver-based support. If the beneficiary has less than KSh 1,500 or no savings, the case switches to voluntary community support: no member savings are deducted and the whole group may contribute voluntarily toward the same KSh 5,000 target. Open a separate case for each member being supported.</p>
     <button class="ffws-btn" type="button" onclick="ffWelfareSupportCreateCase()" style="background:#075b45;color:#fff">＋ Create Support Case</button>
    </div>
    <div id="ffwsCaseList"></div>
@@ -33738,6 +33768,7 @@ window.ffWelfareSupportDeleteContribution=function(caseId,contributionId){
 };
 window.ffWelfareSupportSelectCase=function(id){const chosen=state.cases.find(c=>c.id===id);if(!chosen){state.activeCaseId=state.cases[0]?.id||'';renderAdmin();return;}state.activeCaseId=chosen.id;try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}renderAdmin();};
 function renderAdmin(){
+ syncSaverBalancesFromMembers();
  ensureCaseAllocations();
  if(!$('ffwsStats'))return;
  const all=state.cases;const totalRaised=all.reduce((a,c)=>a+raised(c),0);const open=all.filter(c=>c.status!=='Completed').length;const pledgedTotal=all.reduce((a,c)=>a+pledged(c),0);
@@ -33750,7 +33781,7 @@ function renderAdmin(){
   const totals=allocationTotals(allocationCase);const nons=nonSaverRoster();
   const topUpHelpers=(allocationCase.allocation||[]).filter(x=>x.status==='Top-up Required');
   allocationHost.insertAdjacentHTML('beforeend',`<section style="margin:16px 0;padding:16px;border:2px solid #b8dfcf;border-radius:14px;background:#f0fdf7">
-   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0;color:#064e3b">💚 Automatic Saver Contribution Distribution</h3><p style="margin:5px 0;color:#42665a;font-size:12px">For eligible beneficiaries, KSh 8,000 is shared across the saver roster. For beneficiaries below the savings threshold, the voluntary package target is KSh 2,000. Before any savings deduction, the system checks that each member has enough available savings to cover their full share. Members with insufficient balances are moved to the Welfare Helper Top-up List.</p></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="ffws-btn" onclick="ffWelfareSupportRecalculateShares('${esc(allocationCase.id)}')" style="background:#d1fae5;color:#065f46">↻ Recalculate shares</button><button type="button" class="ffws-btn" onclick="ffWelfareSupportDownloadAllocationPDF('${esc(allocationCase.id)}')" style="background:#075b45;color:#fff">📄 PDF Saver & Top-up List</button></div></div>
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0;color:#064e3b">💚 Automatic Saver Contribution Distribution</h3><p style="margin:5px 0;color:#42665a;font-size:12px">The revised KSh 5,000 package is shared across the saver roster for eligible beneficiaries. For beneficiaries below the savings threshold, the same KSh 5,000 target is met through voluntary contributions only. Before any savings deduction, the system checks that each member has enough available savings to cover their full share. Members with insufficient balances are moved to the Welfare Helper Top-up List.</p></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="ffws-btn" onclick="ffWelfareSupportRecalculateShares('${esc(allocationCase.id)}')" style="background:#d1fae5;color:#065f46">↻ Recalculate shares</button><button type="button" class="ffws-btn" onclick="ffWelfareSupportDownloadAllocationPDF('${esc(allocationCase.id)}')" style="background:#075b45;color:#fff">📄 PDF Saver & Top-up List</button></div></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:12px"><b>Allocated: ${money(totals.assigned)}</b><b>Confirmed: ${money(totals.completed)}</b><b>Pending: ${money(totals.pending)}</b></div>
    <div style="overflow-x:auto;background:#fff;border:1px solid #dbece5;border-radius:10px"><table class="ffws-table"><thead><tr><th>#</th><th>Saving member</th><th>Auto share (editable)</th><th>Method</th><th>Status</th><th>Action</th></tr></thead><tbody>${allocationCase.allocation.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td><input aria-label="Contribution for ${esc(x.name)}" type="number" min="0" step="0.01" value="${Number(x.amount).toFixed(2)}" onchange="ffWelfareSupportSetAllocationAmount('${esc(allocationCase.id)}',${i},this.value)" style="width:105px;padding:7px;border:1px solid #cbd5e1;border-radius:7px"></td><td><select onchange="ffWelfareSupportSetAllocationMethod('${esc(allocationCase.id)}',${i},this.value)" style="max-width:150px;padding:7px;border:1px solid #cbd5e1;border-radius:7px"><option value="Savings deduction" ${x.method!=='Cash / M-Pesa'?'selected':''}>Deduct savings</option><option value="Cash / M-Pesa" ${x.method==='Cash / M-Pesa'?'selected':''}>Cash / M-Pesa</option></select></td><td>${x.status==='Pending'?'<b style="color:#a16207">Pending</b>':x.status==='Top-up Required'?'<b style="color:#b91c1c">Top-up required</b>':x.status==='Deducted'?'<b style="color:#0f766e">Deducted</b>':'<b style="color:#15803d">Received</b>'}</td><td>${x.status==='Pending'?`<button class="ffws-btn" onclick="ffWelfareSupportConfirmAllocation('${esc(allocationCase.id)}',${i})" style="background:#0f8a66;color:#fff">Confirm</button>`:x.status==='Top-up Required'?'<small style="color:#b91c1c;font-weight:700">No savings deduction</small>':'—'}</td></tr>`).join('')}</tbody></table></div>
    <div style="margin-top:18px;padding:14px;background:#fff;border:1px solid #dbece5;border-radius:10px"><h3 style="margin:0 0 5px;color:#075b45">🤝 Welfare Helper & Top-up List</h3><p style="font-size:12px;color:#64748b;margin:0 0 10px">Members whose available savings are below their assigned share are not deducted and are not marked as qualified savings contributors. They appear here with the shortfall and may voluntarily top up by cash/M-Pesa or be helped by willing members. Non-savers may also volunteer.</p>
@@ -33768,8 +33799,8 @@ function renderAdmin(){
  }
  if($('ffwsContributionDate')&&!$('ffwsContributionDate').value)$('ffwsContributionDate').value=today();
  if($('ffwsDate')&&!$('ffwsDate').value)$('ffwsDate').value=today();
- if($('ffwsSaverRoster'))$('ffwsSaverRoster').innerHTML=`<h4 style="margin:0 0 8px;color:#075b45">📋 Saver Support List (${state.savers.length} members)</h4><div style="overflow-x:auto;border:1px solid #dbece5;border-radius:9px"><table class="ffws-table"><thead><tr><th>#</th><th>Member saver</th><th>Register savings balance</th><th>Contribution in selected case</th></tr></thead><tbody>${state.savers.map((x,i)=>{const used=(c?.contributions||[]).filter(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.method==='Savings deduction').reduce((a,y)=>a+y.amount,0);const paid=(c?.contributions||[]).filter(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.status!=='Pledged').reduce((a,y)=>a+y.amount,0);return `<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${money(x.balance)}</td><td>${money(paid)} ${used?'(includes savings deduction)':''}</td></tr>`}).join('')}</tbody></table></div>`;
- if($('ffwsContributionLedger'))$('ffwsContributionLedger').innerHTML=c?`<h3 style="color:#075b45">📒 Contribution Ledger — ${esc(c.beneficiary)}</h3><div style="overflow-x:auto;border:1px solid #dbece5;border-radius:9px;background:#fff"><table class="ffws-table"><thead><tr><th>#</th><th>Contributor</th><th>Method</th><th>Amount</th><th>Status</th><th>Date / Reference</th><th>Action</th></tr></thead><tbody>${c.contributions.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b><br>${esc(x.phone||'')}</td><td>${esc(x.method)}</td><td>${money(x.amount)}</td><td>${x.status==='Received'?'<b style="color:#15803d">Received</b>':x.status==='Deducted'?'<b style="color:#0f766e">Deducted</b>':'<b style="color:#b45309">Pledged</b>'}</td><td>${esc(x.date)}<br>${esc(x.reference||'—')}</td><td>${x.status==='Pledged'?`<button class="ffws-btn" onclick="ffWelfareSupportConfirmCash('${esc(c.id)}','${esc(x.id)}')" style="background:#dcfce7;color:#166534;margin-bottom:4px">Confirm receipt</button><br>`:''}<button class="ffws-btn" onclick="ffWelfareSupportDeleteContribution('${esc(c.id)}','${esc(x.id)}')" style="background:#fee2e2;color:#991b1b">Remove</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:#64748b">No contributions recorded for this case yet.</td></tr>'}</tbody></table></div>`:'<p>Select or create a support case to view its contribution ledger.</p>';
+ if($('ffwsSaverRoster'))$('ffwsSaverRoster').innerHTML=`<h4 style="margin:0 0 8px;color:#075b45">📋 Saver Support List (${state.savers.length} members)</h4><div style="overflow-x:auto;border:1px solid #dbece5;border-radius:9px"><table class="ffws-table"><thead><tr><th>#</th><th>Member saver</th><th>Register savings balance</th><th>Welfare contribution / deduction</th></tr></thead><tbody>${state.savers.map((x,i)=>{const used=(c?.contributions||[]).filter(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.method==='Savings deduction').reduce((a,y)=>a+y.amount,0);const paid=(c?.contributions||[]).filter(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.status!=='Pledged').reduce((a,y)=>a+y.amount,0);const general=(state.generalWelfareContributions||[]).filter(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.status==='Deducted').reduce((a,y)=>a+Number(y.amount||0),0);const detail=general?`${money(general)} — general welfare fund (Deducted)${paid?`; ${money(paid)} in selected case`:''}`:money(paid)+(used?' (includes savings deduction)':'');return `<tr><td>${i+1}</td><td><b>${esc(x.name)}</b>${x.name.toLowerCase()==='samuel oyugi'?'<br><small>Membership exited</small>':''}</td><td>${money(x.registerBalance??x.balance)}</td><td>${esc(detail)}</td></tr>`}).join('')}</tbody></table></div>`;
+ if($('ffwsContributionLedger'))$('ffwsContributionLedger').innerHTML=`<div style="margin:0 0 12px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc"><b>General welfare fund deductions (not assigned to an individual case)</b><div style="overflow-x:auto"><table class="ffws-table"><thead><tr><th>Member</th><th>Amount</th><th>Method / status</th><th>Reference / note</th></tr></thead><tbody>${(state.generalWelfareContributions||[]).map(x=>`<tr><td>${esc(x.name)} <small>(${esc(x.membershipStatus||'')})</small></td><td>${money(x.amount)}</td><td>${esc(x.method)} — ${esc(x.status)}</td><td>${esc(x.reference||'—')}<br>${esc(x.note||x.date||'')}</td></tr>`).join('')}</tbody></table></div></div>`+(c?`<h3 style="color:#075b45">📒 Contribution Ledger — ${esc(c.beneficiary)}</h3><div style="overflow-x:auto;border:1px solid #dbece5;border-radius:9px;background:#fff"><table class="ffws-table"><thead><tr><th>#</th><th>Contributor</th><th>Method</th><th>Amount</th><th>Status</th><th>Date / Reference</th><th>Action</th></tr></thead><tbody>${c.contributions.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b><br>${esc(x.phone||'')}</td><td>${esc(x.method)}</td><td>${money(x.amount)}</td><td>${x.status==='Received'?'<b style="color:#15803d">Received</b>':x.status==='Deducted'?'<b style="color:#0f766e">Deducted</b>':'<b style="color:#b45309">Pledged</b>'}</td><td>${esc(x.date)}<br>${esc(x.reference||'—')}</td><td>${x.status==='Pledged'?`<button class="ffws-btn" onclick="ffWelfareSupportConfirmCash('${esc(c.id)}','${esc(x.id)}')" style="background:#dcfce7;color:#166534;margin-bottom:4px">Confirm receipt</button><br>`:''}<button class="ffws-btn" onclick="ffWelfareSupportDeleteContribution('${esc(c.id)}','${esc(x.id)}')" style="background:#fee2e2;color:#991b1b">Remove</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:#64748b">No contributions recorded for this case yet.</td></tr>'}</tbody></table></div>`:'<p>Select or create a support case to view its contribution ledger.</p>');
  if($('ffwsReportSummary'))$('ffwsReportSummary').innerHTML=`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:10px 0 16px">
   <div style="padding:11px;border:1px solid #dbece5;border-radius:9px;background:#f8fffb"><small>Support cases</small><br><b>${all.length}</b></div>
@@ -33786,7 +33817,7 @@ function renderAdmin(){
    </div>
    <h5 style="margin:8px 0;color:#075b45">All savers — automatic allocation</h5>
    <div style="overflow-x:auto"><table class="ffws-table"><thead><tr><th>#</th><th>Saver name</th><th>Allocated amount</th><th>Payment method</th><th>Payment status</th></tr></thead><tbody>
-    ${(c.allocation||[]).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${money(x.amount)}</td><td>${esc(x.method||'Not selected')}</td><td>${esc(x.status==='Top-up Required'?'Top-up Required — no deduction':ffwsStatusForSaver(x))}</td></tr>`).join('')||'<tr><td colspan="5">No saver allocations recorded.</td></tr>'}
+    ${(c.allocation||[]).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${money(x.amount)}</td><td>${esc(x.method||'Not selected')}</td><td>${esc(x.name==='SAMUEL OYUGI'?'Exited — KSh 400 deducted to general welfare fund (not this case)':x.status==='Top-up Required'?'Top-up Required — no deduction':ffwsStatusForSaver(x))}</td></tr>`).join('')||'<tr><td colspan="5">No saver allocations recorded.</td></tr>'}
    </tbody></table></div>
    <h5 style="margin:14px 0 6px;color:#0e7490">Non-qualified members & voluntary top-up options</h5>
    <div style="overflow-x:auto"><table class="ffws-table"><thead><tr><th>#</th><th>Non-saver / helper</th><th>Voluntary top-up options</th><th>Recorded amount</th><th>Payment status</th></tr></thead><tbody>
@@ -33820,7 +33851,7 @@ function renderAdmin(){
 function renderMember(){
  const body=$('ffwsMemberViewBody');if(!body)return;
  const cases=state.cases;
- body.innerHTML=`<div style="padding:13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:11px;line-height:1.7;color:#285247"><b>🤝 Welfare Support Packages</b><br>For standard welfare support, the beneficiary must have at least KSh 1,500 savings. If the beneficiary has less than KSh 1,500 or zero savings, the whole group contributes voluntarily toward a minimum KSh 2,000 package target. Members may voluntarily contribute more than KSh 2,000; it is a minimum, not a cap. No compulsory savings deductions are made. For eligible cases, members with insufficient savings or zero savings are not deducted. They are listed as not qualified and may voluntarily help through cash/M-Pesa top-ups. Cash contributions are counted only after Admin confirms receipt.</div>`+(cases.length?cases.map(c=>{const helpers=(c.allocation||[]).filter(x=>x.status==='Top-up Required');return `<article style="margin:13px 0;padding:14px;border:1px solid #dbece5;border-radius:12px"><div style="font-size:11px;color:#0f8a66;font-weight:900">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div><div style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:13px"><b>${money(raised(c))} confirmed</b><b>${money(remaining(c))} to target</b></div><div class="ffws-progress"><span style="width:${Math.min(100,raised(c)/targetOf(c)*100)}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">${c.contributions.filter(x=>x.status!=='Pledged').length} confirmed contribution(s) • Pledges are not included until received.</div>${helpers.length?`<div style="margin-top:12px;padding:10px;border:1px solid #f3c4c4;border-radius:9px;background:#fff7f7"><b style="color:#991b1b">Members requiring voluntary welfare top-up</b><div style="font-size:12px;color:#7f1d1d;margin-top:5px">${helpers.map(x=>`${esc(x.name)} — top-up shortfall ${money(x.shortfall||0)}`).join('<br>')}</div><p style="font-size:11px;color:#7f1d1d;margin:7px 0 0">No savings have been deducted from these members. Helpers may volunteer to cover the shortfall.</p></div>`:''}</article>`}).join(''):'<p style="padding:18px;text-align:center;color:#64748b;border:1px dashed #cce7db;border-radius:10px">There are currently no published open welfare support cases.</p>')+`<div style="padding:14px;background:#fffbeb;border:1px solid #f4d58b;border-radius:11px;margin-top:14px"><b style="color:#854d0e">Would you like to help?</b><p style="font-size:13px;line-height:1.6;color:#854d0e">You can send a voluntary cash/M-Pesa top-up to Admin for an active welfare case. Please contact Admin first so your contribution is assigned to the correct member and recorded properly.</p><button type="button" onclick="ffWelfareSupportWhatsAppHelp()" style="border:0;border-radius:9px;background:#16834b;color:#fff;padding:11px 14px;font-weight:900">💬 Contact Admin to Offer a Top-up</button></div><p style="font-size:10px;color:#94a3b8;line-height:1.5;margin-top:12px">This member view reflects the register stored in this browser. The published website must be updated by Admin for members on other devices to see new records.</p>`;
+ body.innerHTML=`<div style="padding:13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:11px;line-height:1.7;color:#285247"><b>🤝 Welfare Support Packages</b><br>The welfare support target is KSh 5,000 per case. For standard saver-based support, the beneficiary must have at least KSh 1,500 savings. If the beneficiary has less than KSh 1,500 or zero savings, the whole group contributes voluntarily toward the same KSh 5,000 package target. Members may voluntarily contribute any amount toward this target. No compulsory savings deductions are made. For eligible cases, members with insufficient savings or zero savings are not deducted. They are listed as not qualified and may voluntarily help through cash/M-Pesa top-ups. Cash contributions are counted only after Admin confirms receipt.</div>`+(cases.length?cases.map(c=>{const helpers=(c.allocation||[]).filter(x=>x.status==='Top-up Required');return `<article style="margin:13px 0;padding:14px;border:1px solid #dbece5;border-radius:12px"><div style="font-size:11px;color:#0f8a66;font-weight:900">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div><div style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:13px"><b>${money(raised(c))} confirmed</b><b>${money(remaining(c))} to target</b></div><div class="ffws-progress"><span style="width:${Math.min(100,raised(c)/targetOf(c)*100)}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">${c.contributions.filter(x=>x.status!=='Pledged').length} confirmed contribution(s) • Pledges are not included until received.</div>${helpers.length?`<div style="margin-top:12px;padding:10px;border:1px solid #f3c4c4;border-radius:9px;background:#fff7f7"><b style="color:#991b1b">Members requiring voluntary welfare top-up</b><div style="font-size:12px;color:#7f1d1d;margin-top:5px">${helpers.map(x=>`${esc(x.name)} — top-up shortfall ${money(x.shortfall||0)}`).join('<br>')}</div><p style="font-size:11px;color:#7f1d1d;margin:7px 0 0">No savings have been deducted from these members. Helpers may volunteer to cover the shortfall.</p></div>`:''}</article>`}).join(''):'<p style="padding:18px;text-align:center;color:#64748b;border:1px dashed #cce7db;border-radius:10px">There are currently no published open welfare support cases.</p>')+`<div style="padding:14px;background:#fffbeb;border:1px solid #f4d58b;border-radius:11px;margin-top:14px"><b style="color:#854d0e">Would you like to help?</b><p style="font-size:13px;line-height:1.6;color:#854d0e">You can send a voluntary cash/M-Pesa top-up to Admin for an active welfare case. Please contact Admin first so your contribution is assigned to the correct member and recorded properly.</p><button type="button" onclick="ffWelfareSupportWhatsAppHelp()" style="border:0;border-radius:9px;background:#16834b;color:#fff;padding:11px 14px;font-weight:900">💬 Contact Admin to Offer a Top-up</button></div><p style="font-size:10px;color:#94a3b8;line-height:1.5;margin-top:12px">This member view reflects the register stored in this browser. The published website must be updated by Admin for members on other devices to see new records.</p>`;
 }
 window.ffWelfareSupportOpenMemberView=function(){const m=$('ffWelfareSupportMemberModal');if(m){renderMember();m.style.display='block';}};
 window.ffWelfareSupportCloseMemberView=function(){const m=$('ffWelfareSupportMemberModal');if(m)m.style.display='none';};
@@ -33838,7 +33869,7 @@ window.ffWelfareSupportDownloadCSV=function(){
 window.ffWelfareSupportDownloadPDF=async function(){
  if(!window.jspdf?.jsPDF){alert('PDF service is not available. Refresh while connected to the internet.');return;}
  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
- ffwsPdfHeader(doc,'WELFARE SUPPORT REGISTER','Standard target KSh 8,000 • Voluntary package minimum KSh 2,000');
+ ffwsPdfHeader(doc,'WELFARE SUPPORT REGISTER','Welfare support package target KSh 5,000 • Voluntary community support only below KSh 1,500 savings');
  const rows=[];state.cases.forEach(c=>{if(!c.contributions.length)rows.push([c.ref,c.beneficiary,c.type,'—','—','—',c.status]);c.contributions.forEach(x=>rows.push([c.ref,c.beneficiary,x.name,x.method,'KSh '+Number(x.amount).toLocaleString('en-KE'),x.status,x.date]));});
  doc.autoTable({startY:34,head:[['Case Ref','Beneficiary / Contributor','Contributor','Method','Amount','Status','Date']],body:rows,styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[6,78,59]},theme:'grid',margin:{left:8,right:8}});
  doc.save('Future_Finders_Welfare_Support_Register.pdf');
