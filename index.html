@@ -7337,13 +7337,29 @@ window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
     member: "Shamim Isiji",
     welfareType: "Newborn Baby",
     applicationDate: "26 December 2026",
-    status: "Awaiting Final Review by Committee",
+    status: "Documents Reviewed — Awaiting Chairlady Remarks",
     approvedAmount: 0,
     payoutStatus: "Not Approved",
-    reviewedBy: "Claudia Moraa",
-    reviewerRole: "Head of Welfare",
-    adminNotes: "Awaiting final review by the Welfare Committee. Claudia Moraa, Head of Welfare, is the designated reviewer. No welfare payout has been approved; any support remains subject to the committee's final decision.",
-    adminReviewedAt: "26 December 2026",
+    reviewedBy: "Claudia Moraa & Boniface Chelluget",
+    reviewerRole: "Head of Welfare & Admin",
+    adminNotes: "Discharge summary and birth notification were verified on 27 December 2026. The applicant's own National ID is missing; a spouse's ID was submitted instead and remains pending verification. The submitted documents have been reviewed and verified by Claudia Moraa and Boniface Chelluget. The application is now awaiting the Chairlady's remarks. No welfare support has been approved and no payment is authorised at this stage.",
+    adminReviewedAt: "27 December 2026",
+    lastUpdated: "2026-12-27T12:00:00+03:00",
+    statusHistory: [
+      {
+        date: "26 December 2026",
+        status: "Awaiting Final Review by Committee",
+        reviewer: "Claudia Moraa",
+        note: "Application received and referred for final committee review."
+      },
+      {
+        date: "27 December 2026",
+        status: "Documents Reviewed — Awaiting Chairlady Remarks",
+        reviewer: "Claudia Moraa & Boniface Chelluget",
+        reviewerRole: "Head of Welfare & Admin",
+        note: "Discharge summary and birth notification verified. Applicant's own National ID is missing; spouse's ID was submitted instead and remains pending verification. Documents reviewed and verified by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady's remarks. No welfare support has been approved and no payment is authorised."
+      }
+    ],
     applicant: {
       fullName: "Shamim Isiji",
       memberNo: "0725979420",
@@ -26884,6 +26900,8 @@ async function downloadIndividualSavingsReportsPDF() {
           if(typeof window.ffRenderBirthdayAdmin==='function')window.ffRenderBirthdayAdmin();
         }
         if(v.key==='welfare-support'){
+          // Ensure the register shell exists before moving it into the selected Admin pane.
+          if(typeof window.ffWelfareSupportEnsureShell==='function')window.ffWelfareSupportEnsureShell();
           const launcher=document.getElementById('ffWelfareSupportLauncher');
           const supportPanel=document.getElementById('ffWelfareSupportPanel');
           if(launcher){
@@ -26902,7 +26920,7 @@ async function downloadIndividualSavingsReportsPDF() {
             supportPanel.style.setProperty('width','100%','important');
             if(typeof window.ffWelfareSupportSetTab==='function')window.ffWelfareSupportSetTab('cases');
           }else{
-            pane.insertAdjacentHTML('beforeend','<p style="padding:14px;color:#b91c1c;font-weight:700;">The Welfare Support Register could not be found. Please refresh the page and try again.</p>');
+            pane.insertAdjacentHTML('beforeend','<p style="padding:14px;color:#b91c1c;font-weight:700;">The Welfare Support Register could not be initialized. Please reopen Admin or republish the latest website file.</p>');
           }
         }
         if(v.key==='financial-position'){
@@ -32054,6 +32072,35 @@ const weeklyCutoff=k=>new Date(new Date(k+'T00:00:00+03:00').getTime()+32*60*60*
 const weeklyLateFine=(k,paidAt)=>paidAt&&new Date(paidAt)>weeklyCutoff(k)?30:0;
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 function ffMGRFee(type){return type==='monthly'?120:50;}
+function ensureShamimIsijiSupportCase(){
+ const ref='FW-20261226-2022';
+ const applicationRef='FFW-20261226-2022';
+ const fixedAllocation=[
+  ['BONIFACE CHELLUGET',380.95],['HILDA ODERO',380.95],['JOEL EGESA',380.95],['SHALIK SHIVERENGE',380.95],['SIMBA KAMASH',380.95],
+  ['JULIUS KEBASO',380.95],['JACKIE NYARANGI',380.95],['KEPHA MOMANYI',380.95],['FAITH MOKOGI',380.95],['SHAMIM ISIJI',380.95],
+  ['CLAUDIA MORAA',380.95],['ELIZABETH SHIUNDU',380.95],['LILIAN KERUBO',380.95],['NELLY KARIMI',380.95],['CANZEDENA ANYANGO',380.95],
+  ['JAPHETH MULI',380.95],['DEFTERS PHOLIUS',380.95],['Benard Nyatuka',380.95],['ANN KEMUNTO',380.95],['BOAZ KOKONYA',380.95],
+  ['BENARD NYASIMI',0],['SAMUEL OYUGI',381.00]
+ ].map(([name,amount])=>({name,amount,status:amount>0?'Pending':'Top-up Required',method:'',date:'',reference:'',updatedAt:''}));
+ const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANNESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
+ let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
+ if(!c){
+  c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',
+   details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Relationship: Mother. Parent name: Elvis Kamadi. Gender: Male. County: Vihiga. Application reference: FFW-20261226-2022. Documents reviewed: discharge summary and birth notification verified on 27 December 2026. Applicant ID is missing; spouse ID submitted instead and is pending verification. Documents reviewed by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady remarks. No support approved or payment authorised yet.',
+   target:8000,status:'Open',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
+   beneficiarySavingsAtReview:Number(state.savers.find(x=>String(x.name).toLowerCase()==='shamim isiji')?.balance||0),beneficiaryEligible:true,supportMode:'STANDARD WELFARE SUPPORT',beneficiaryPhone:'0725979420'};
+  state.cases.unshift(c);
+ }else{
+  c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
+  c.target=8000;c.status=c.status||'Open';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
+  c.details=c.details||'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. Documents reviewed by Claudia Moraa and Boniface Chelluget; awaiting Chairlady remarks. No support approved or payment authorised.';
+  if(!Array.isArray(c.contributions))c.contributions=[];
+  const previous=Array.isArray(c.allocation)?c.allocation:[];
+  c.allocation=fixedAllocation.map(row=>{const old=previous.find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name,amount:row.amount}:row;});
+  c.nonSaverOptions=nonSaverOptions.map(row=>{const old=(Array.isArray(c.nonSaverOptions)?c.nonSaverOptions:[]).find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name}:row;});
+ }
+ try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
+}
 function load(){
  let d;try{d=JSON.parse(localStorage.getItem(STORE)||'{"weekly":{},"monthly":{},"payoutHistory":[]}')}catch(e){d={weekly:{},monthly:{},payoutHistory:[]}}
  d.weekly=d.weekly||{};d.monthly=d.monthly||{};d.payoutHistory=Array.isArray(d.payoutHistory)?d.payoutHistory:[];
@@ -33160,6 +33207,36 @@ const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 const uid=()=>('FFWS-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)).toUpperCase();
 let state;
+function ensureShamimIsijiSupportCase(){
+ const ref='FW-20261226-2022';
+ const applicationRef='FFW-20261226-2022';
+ const fixedAllocation=[
+  ['BONIFACE CHELLUGET',380.95],['HILDA ODERO',380.95],['JOEL EGESA',380.95],['SHALIK SHIVERENGE',380.95],['SIMBA KAMASH',380.95],
+  ['JULIUS KEBASO',380.95],['JACKIE NYARANGI',380.95],['KEPHA MOMANYI',380.95],['FAITH MOKOGI',380.95],['SHAMIM ISIJI',380.95],
+  ['CLAUDIA MORAA',380.95],['ELIZABETH SHIUNDU',380.95],['LILIAN KERUBO',380.95],['NELLY KARIMI',380.95],['CANZEDENA ANYANGO',380.95],
+  ['JAPHETH MULI',380.95],['DEFTERS PHOLIUS',380.95],['Benard Nyatuka',380.95],['ANN KEMUNTO',380.95],['BOAZ KOKONYA',380.95],
+  ['BENARD NYASIMI',0],['SAMUEL OYUGI',381.00]
+ ].map(([name,amount])=>({name,amount,status:amount>0?'Pending':'Top-up Required',method:'',date:'',reference:'',updatedAt:''}));
+ const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANNESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
+ let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
+ if(!c){
+  c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',
+   details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Relationship: Mother. Parent name: Elvis Kamadi. Gender: Male. County: Vihiga. Application reference: FFW-20261226-2022. Documents reviewed: discharge summary and birth notification verified on 27 December 2026. Applicant ID is missing; spouse ID submitted instead and is pending verification. Documents reviewed by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady remarks. No support approved or payment authorised yet.',
+   target:8000,status:'Open',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
+   beneficiarySavingsAtReview:Number(state.savers.find(x=>String(x.name).toLowerCase()==='shamim isiji')?.balance||0),beneficiaryEligible:true,supportMode:'STANDARD WELFARE SUPPORT',beneficiaryPhone:'0725979420'};
+  state.cases.unshift(c);
+ }else{
+  c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
+  c.target=8000;c.status=c.status||'Open';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
+  c.details=c.details||'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. Documents reviewed by Claudia Moraa and Boniface Chelluget; awaiting Chairlady remarks. No support approved or payment authorised.';
+  if(!Array.isArray(c.contributions))c.contributions=[];
+  const previous=Array.isArray(c.allocation)?c.allocation:[];
+  c.allocation=fixedAllocation.map(row=>{const old=previous.find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name,amount:row.amount}:row;});
+  c.nonSaverOptions=nonSaverOptions.map(row=>{const old=(Array.isArray(c.nonSaverOptions)?c.nonSaverOptions:[]).find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name}:row;});
+ }
+ try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
+}
+
 function ffMGRFee(type){return type==='monthly'?120:50;}
 function seedVoluntarySupport(){
  const ref='FFW-VOL-JACKIE-DAD-2026';
@@ -33169,8 +33246,8 @@ function seedVoluntarySupport(){
  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
 }
 function load(){
- try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&Array.isArray(raw.cases)&&Array.isArray(raw.savers)){state=raw;SAVERS.forEach(s=>{if(!state.savers.some(x=>x.name.toLowerCase()===s.name.toLowerCase()))state.savers.push({...s});});seedVoluntarySupport();ensureCaseAllocations();return;}}catch(e){}
- state={savers:SAVERS.map(x=>({...x})),cases:[],activeCaseId:''};seedVoluntarySupport();
+ try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&Array.isArray(raw.cases)&&Array.isArray(raw.savers)){state=raw;SAVERS.forEach(s=>{if(!state.savers.some(x=>x.name.toLowerCase()===s.name.toLowerCase()))state.savers.push({...s});});seedVoluntarySupport();ensureShamimIsijiSupportCase();ensureCaseAllocations();return;}}catch(e){}
+ state={savers:SAVERS.map(x=>({...x})),cases:[],activeCaseId:''};seedVoluntarySupport();ensureShamimIsijiSupportCase();
 }
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){alert('Could not save the register in this browser. Please check browser storage settings.');}renderAdmin();renderMember();}
 function activeCase(){return state.cases.find(c=>c.id===(state.activeCaseId||''))||state.cases[0]||null;}
@@ -33518,8 +33595,10 @@ window.ffWelfareSupportToggle=function(show){
 window.ffWelfareSupportSetTab=setTab;
 function createShell(){
  const birthday=$('ffBirthdayAdminPanel');
- if(birthday&&!$('ffWelfareSupportLauncher')){
- birthday.insertAdjacentHTML('afterend',`
+ // Do not make welfare-register creation depend on the Birthday panel being present.
+ const mount=birthday||document.body||document.documentElement;
+ if(mount&&!$('ffWelfareSupportLauncher')){
+ mount.insertAdjacentHTML(birthday?'afterend':'beforeend',`
  <section id="ffWelfareSupportLauncher" style="margin:18px 0;padding:18px;border-radius:16px;background:linear-gradient(135deg,#064e3b,#0f8a66 58%,#c2a64b);box-shadow:0 8px 24px rgba(6,78,59,.18);color:#fff;">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
    <div><div style="font-size:12px;font-weight:900;letter-spacing:1.4px;opacity:.9">FUTURE FINDERS • TOGETHER WE SUPPORT</div><h2 style="margin:5px 0;font-size:23px">🤝 Welfare Support & Contributions Centre</h2><p style="margin:0;font-size:13px;opacity:.95">Manage standard KSh 8,000 support and voluntary KSh 2,000 minimum packages for members below the savings threshold.</p></div>
@@ -33601,6 +33680,7 @@ function createShell(){
  </div>`);
  }
 }
+window.ffWelfareSupportEnsureShell=createShell;
 window.ffWelfareSupportCreateCase=function(){
  const beneficiary=$('ffwsBeneficiary')?.value.trim();if(!beneficiary){alert('Enter the member receiving support.');return;}
  const ref=$('ffwsRef')?.value.trim()||('FFW-SUP-'+new Date().getFullYear()+'-'+String(state.cases.length+1).padStart(4,'0'));
@@ -33663,7 +33743,7 @@ function renderAdmin(){
  const all=state.cases;const totalRaised=all.reduce((a,c)=>a+raised(c),0);const open=all.filter(c=>c.status!=='Completed').length;const pledgedTotal=all.reduce((a,c)=>a+pledged(c),0);
  $('ffwsStats').innerHTML=[['Support cases',all.length],['Open cases',open],['Verified support raised',money(totalRaised)],['Pledges awaiting receipt',money(pledgedTotal)]].map(x=>`<div class="ffws-stat"><span style="font-size:12px;color:#64748b;font-weight:700">${x[0]}</span><b>${x[1]}</b></div>`).join('');
  const list=$('ffwsCaseList');
- if(list)list.innerHTML=all.length?all.map(c=>{const r=raised(c),goal=targetOf(c),pct=Math.min(100,r/goal*100);return `<article style="margin:12px 0;padding:14px;border:1px solid #dbece5;border-radius:12px;background:#fff"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;color:#0f8a66">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div></div><button type="button" class="ffws-btn" onclick="ffWelfareSupportSelectCase('${esc(c.id)}')" style="background:#e6f4ee;color:#075b45">Manage this case</button></div><div style="display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:13px"><b>${money(r)} raised</b><b>${money(Math.max(0,goal-r))} remaining</b></div><div class="ffws-progress"><span style="width:${pct}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">Target ${money(goal)} • Pledges awaiting receipt ${money(pledged(c))} • ${c.contributions.length} contribution record(s)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadSupporters('${esc(c.id)}')">Download supporters only (PDF)</button>${c.ref==='FFW-VOL-JACKIE-DAD-2026'?'<button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadJackieReceipt()">Download payment receipt (PDF)</button>':''}</div></article>`}).join(''):'<p style="padding:16px;text-align:center;background:#fff;border:1px dashed #b7d8ca;border-radius:10px;color:#64748b">No support cases have been opened yet. Create the first case above when a member requires support.</p>';
+ if(list)list.innerHTML=all.length?all.map(c=>{const r=raised(c),goal=targetOf(c),pct=Math.min(100,r/goal*100);return `<article style="margin:12px 0;padding:14px;border:1px solid #dbece5;border-radius:12px;background:#fff"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;color:#0f8a66">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div></div><button type="button" class="ffws-btn" onclick="ffWelfareSupportSelectCase('${esc(c.id)}')" style="background:#e6f4ee;color:#075b45">Manage this case</button>${(c.ref==='FW-20261226-2022'||c.ref==='FFW-20261226-2022')?`<a class="ffws-btn" href="https://wa.me/254725979420?text=${encodeURIComponent('Hello Shamim Isiji, this is Future Finders Chama regarding your welfare support application FFW-20261226-2022. We will update you after the Chairlady’s remarks.')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;background:#dcfce7;color:#166534">💬 WhatsApp Shamim</a>`:''}</div><div style="display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:13px"><b>${money(r)} raised</b><b>${money(Math.max(0,goal-r))} remaining</b></div><div class="ffws-progress"><span style="width:${pct}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">Target ${money(goal)} • Pledges awaiting receipt ${money(pledged(c))} • ${c.contributions.length} contribution record(s)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadSupporters('${esc(c.id)}')">Download supporters only (PDF)</button>${c.ref==='FFW-VOL-JACKIE-DAD-2026'?'<button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadJackieReceipt()">Download payment receipt (PDF)</button>':''}</div></article>`}).join(''):'<p style="padding:16px;text-align:center;background:#fff;border:1px dashed #b7d8ca;border-radius:10px;color:#64748b">No support cases have been opened yet. Create the first case above when a member requires support.</p>';
  const allocationHost=$('ffwsCaseList');
  const allocationCase=activeCase();
  if(allocationHost&&allocationCase){
