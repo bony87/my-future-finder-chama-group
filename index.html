@@ -30890,7 +30890,7 @@ img{max-width:100%;height:auto}
 const STORE='ffMerryGoRoundTracker_v1';
 const WEEKLY=['Faith','George','Julius Kebaso','Boniface','Shalik','Kepha','Japheth','Nyarangi','Edinah Nancy','Hannah','Benard','Japheth Muli 2','Esther Obegi','Julias 2','Defters','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
 // Display names for the weekly register; internal short keys remain unchanged so existing payment history and receipts continue to work.
-const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Benard':'Bernard Nyatuka','Julias':'Julius Kebaso','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japheth Muli','Japheth Muli 2':'Japheth Muli 2','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vannessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
+const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Benard':'Bernard Nyatuka','Julias':'Julius Kebaso','Julias 2':'Julius Kebaso 2','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japheth Muli','Japheth Muli 2':'Japheth Muli 2','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vannessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
 const weeklyDisplayName=name=>WEEKLY_DISPLAY_NAMES[name]||name;
 // Confirmed Monthly Chama roster. The numbered entries distinguish members holding two slots; serial numbers are NOT payout-order assignments.
 const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Julius Kebaso 2','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Esther Obegi'];
@@ -32049,14 +32049,128 @@ const FF_MGR_LEDGER = [
       {
         "amount": 300,
         "paidAt": "2026-12-26T12:00:00+03:00",
-        "method": "M-Pesa"
+        "method": "M-PESA"
       }
     ],
-    "method": "M-Pesa",
+    "method": "M-PESA",
     "status": "PAID — PAYMENT ACKNOWLEDGED",
     "recordType": "contribution",
     "scheme": "weekly"
   },
+  {
+    "id": "FFC-MGR-C-W-20261227-TESS",
+    "member": "Tess",
+    "receiptName": "Teleza Ayilo",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 1200,
+    "fine": 0,
+    "total": 1200,
+    "receivedAt": "2026-12-27T12:00:00+03:00",
+    "receivedTimeNote": "27/12/2026 — M-PESA",
+    "payments": [{"amount":1200,"paidAt":"2026-12-27T12:00:00+03:00","method":"M-PESA"}],
+    "method": "M-PESA",
+    "paymentMethod": "M-PESA",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-M-20270106-TELEZAAYILO",
+    "member": "Teleza Ayilo",
+    "cycle": "2027-01-06",
+    "category": "Monthly Merry-Go-Round",
+    "amount": 1500,
+    "fine": 0,
+    "total": 1500,
+    "creditBroughtForward": 0,
+    "available": 1500,
+    "applied": 1500,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-27T12:00:00+03:00",
+    "receivedTimeNote": "27/12/2026",
+    "paymentMethod": "M-PESA",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "monthly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-JULIUS-KEBASO-2",
+    "member": "Julias 2",
+    "receiptName": "Julius Kebaso 2",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-22T12:00:00+03:00",
+    "receivedTimeNote": "22/12/2026",
+    "payments": [
+      {
+        "amount": 300,
+        "paidAt": "2026-12-22T12:00:00+03:00",
+        "method": "M-PESA"
+      }
+    ],
+    "method": "M-PESA",
+    "paymentMethod": "M-PESA",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-FAITH",
+    "member": "Faith",
+    "receiptName": "Faith Mokogi",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "receivedAt": "2026-12-27T12:00:00+03:00",
+    "receivedTimeNote": "27/12/2026",
+    "payments": [{"amount":300,"paidAt":"2026-12-27T12:00:00+03:00","method":"M-PESA"}],
+    "method": "M-PESA",
+    "paymentMethod": "M-PESA",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20261227-KEPHA-MOMANYI",
+    "member": "Kepha",
+    "receiptName": "Kepha Momanyi",
+    "cycle": "2026-12-27",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-24T12:00:00+03:00",
+    "receivedTimeNote": "24/12/2026",
+    "payments": [
+      {
+        "amount": 300,
+        "paidAt": "2026-12-24T12:00:00+03:00",
+        "method": "M-PESA"
+      }
+    ],
+    "method": "M-PESA",
+    "paymentMethod": "M-PESA",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  }
 ];
 const FF_MGR_PUBLISHED_RECEIPTS = FF_MGR_LEDGER.filter(x=>x.recordType==='contribution'&&x.scheme==='weekly').map(({recordType,scheme,...x})=>x);
 const FF_MGR_PUBLISHED_MONTHLY_RECEIPTS = FF_MGR_LEDGER.filter(x=>x.recordType==='contribution'&&x.scheme==='monthly').map(({recordType,scheme,...x})=>x);
