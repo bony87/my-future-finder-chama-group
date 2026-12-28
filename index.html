@@ -3635,12 +3635,14 @@ function closeSystemUpdatePopup(){
   <div style="font-size:11px;font-weight:900;letter-spacing:1px;color:#0f766e;">OFFICIAL SAVINGS RECONCILIATION • ADMIN APPROVED</div>
   <h3 style="margin:5px 0 9px;font-size:18px;">Boaz Kokonya — Savings Reconciliation</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;">
-    <div style="padding:10px;background:#fff;border-radius:9px;"><small>Revised savings reconciliation</small><div style="font-size:20px;font-weight:900;">KSh 5,000</div></div>
-    <div style="padding:10px;background:#fff;border-radius:9px;"><small>Approved amount to receive</small><div style="font-size:20px;font-weight:900;">KSh 3,000</div></div>
+    <div style="padding:10px;background:#fff;border-radius:9px;"><small>Previous amount</small><div style="font-size:20px;font-weight:900;">KSh 2,100</div></div>
+    <div style="padding:10px;background:#fff;border-radius:9px;"><small>Amount reconciled</small><div style="font-size:20px;font-weight:900;">KSh 3,000</div></div>
+    <div style="padding:10px;background:#fff;border-radius:9px;"><small>Total reconciled / received</small><div style="font-size:20px;font-weight:900;">KSh 5,100</div></div>
+    <div style="padding:10px;background:#fff;border-radius:9px;"><small>2027 opening savings balance</small><div style="font-size:20px;font-weight:900;">KSh 1,900</div></div>
     <div style="padding:10px;background:#fff;border-radius:9px;"><small>Payment due date</small><div style="font-size:17px;font-weight:900;">16 December 2026</div></div>
     <div style="padding:10px;background:#fff;border-radius:9px;"><small>Approval status</small><div style="font-size:17px;font-weight:900;color:#047857;">APPROVED</div></div>
   </div>
-  <p style="margin:10px 0 0;font-size:12px;line-height:1.6;">The savings reconciliation request has been revised from KSh 2,100 to KSh 5,000 and approved. KSh 3,000 is scheduled for payment on 16 December 2026. Boaz Kokonya’s 2026 Reward Back was reconciled and corrected to KSh 5,100 (from KSh 2,100) in the Reward Back payment and receipt records.</p>
+  <p style="margin:10px 0 0;font-size:12px;line-height:1.6;">Boaz Kokonya’s reconciliation is KSh 2,100 previous amount plus KSh 3,000 reconciled amount, giving a total of KSh 5,100 received into his account and recorded as PAID. His separate 2027 opening savings balance is KSh 1,900.</p>
 </section>
   <!-- FUTURE FINDERS: BIRTHDAY MANAGEMENT BUTTON -->
   <section id="ffBirthdayAdminLauncher" style="margin:18px 0;padding:18px;border-radius:16px;background:linear-gradient(135deg,#4c1d95,#9333ea 58%,#ec4899);box-shadow:0 8px 24px rgba(88,28,135,.18);color:#fff;">
@@ -12316,13 +12318,16 @@ function calculate2026() {
     let reward = Math.round(rewardBase * rewardRate);
 
     // Verified individual Reward Back reconciliation.
-    // These four reconciled rewards are approved but still awaiting payment.
-    // Their net retained 2026 savings automatically flow into the 2027 opening balance.
+    // Reconciled reward amounts override the normal reward formula.
+    // Boaz's KSh 5,100 is PAID; his KSh 1,900 retained savings flow into the 2027 opening balance.
     const reconciledRewardBack = {
       "JAPHET MULI": 65000,
       "DEFTERS PHOLIUS": 5000,
       "NELLY KARIMI": 2000,
-      "SHALIK SHIVERENGE": 3000
+      "SHALIK SHIVERENGE": 3000,
+      // Boaz: KSh 2,100 previous amount + KSh 3,000 reconciliation
+      // = KSh 5,100 total reward received. KSh 1,900 remains as 2027 opening savings.
+      "BOAZ KOKONYA": 5100
     };
     if (Object.prototype.hasOwnProperty.call(reconciledRewardBack, memberName)) {
       reward = reconciledRewardBack[memberName];
@@ -33259,11 +33264,13 @@ document.addEventListener('DOMContentLoaded',function(){ffMGRRenderPayoutLedger(
 window.FF_SAVINGS_RECONCILIATIONS = window.FF_SAVINGS_RECONCILIATIONS || {};
 window.FF_SAVINGS_RECONCILIATIONS['BOAZ KOKONYA'] = {
   member: 'BOAZ KOKONYA', requestType: 'Savings reconciliation',
-  previousRequestedAmount: 2100, revisedReconciliationAmount: 5000,
-  approvedAmountToReceive: 3000, status: 'Approved',
+  previousRequestedAmount: 2100, revisedReconciliationAmount: 3000,
+  totalReconciledAmount: 5100, approvedAmountToReceive: 5100, status: 'Approved',
   approvedDate: '15 December 2026', dueDate: '16 December 2026',
-  paymentStatus: 'Pending payment — do not mark as paid until receipt is verified',
-  note: 'Boaz Kokonya’s 2026 Reward Back was reconciled and corrected to KSh 5,100 from KSh 2,100; the Reward Back receipt and payout ledger reflect the corrected amount.'
+  rewardBackAmount: 5100, rewardBackPaymentStatus: 'Paid — received into member account',
+  rewardBackReceivedAmount: 5100, openingBalance2027: 1900,
+  paymentStatus: 'Paid — total reconciliation of KSh 5,100 received (KSh 2,100 previous amount + KSh 3,000 reconciled amount)',
+  note: 'Total reconciled and received: KSh 5,100, made up of KSh 2,100 previous amount plus KSh 3,000 reconciled amount. Confirmed 2027 opening savings balance remains KSh 1,900.'
 };
 </script>
 
