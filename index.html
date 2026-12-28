@@ -33280,17 +33280,7 @@ const seed=[
 {name:'Julius Kebaso',date:'2002-12-18',phone:'0705296154',notes:'Phone matched to the member contract.'},
 {name:'Fanuna Muhavi',date:'2002-09-15',phone:'0719804828',notes:'Added to the official birthday register by Admin. Date of birth: 15 September 2002.'},
 {name:'Esther Obegi',date:'1998-06-07',phone:'',notes:'Date of birth added by Admin: 7 June 1998.'},
-// Existing member accounts without a verified date of birth are included so their
-// personal birthday profiles open; Admin can complete the missing DOB later.
-{name:'Everline Maina',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Christine Pius',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Samuel Oyugi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Ann Kemunto',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Elizabeth Shiundu',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Defters Pholius',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Benard Nyasimi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Sharon Orina',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
-{name:'Bridget Kadunyi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+// Only members with a confirmed date of birth are included in the official birthday register.
 ];
 let selectedId=null;
 function read(){
@@ -33312,6 +33302,9 @@ function read(){
      if(m.id&&primary.id&&m.id!==primary.id)idRedirect.set(m.id,primary.id);
    });
    x.members=uniqueMembers;
+   // Keep the published birthday register limited to members with confirmed dates of birth.
+   // This also removes older blank-DOB profiles saved in browser storage.
+   x.members=x.members.filter(m=>/^\d{4}-\d{2}-\d{2}$/.test(String(m.date||'').trim()));
    // Admin removal: permanently exclude the withdrawn birthday-register member.
    // Also remove any birthday award records linked to her old member ID/name.
    const removedBirthdayIds=new Set(x.members
