@@ -9957,27 +9957,57 @@ function openIndividualContributionTable(year){
   const host=document.getElementById('individualContributionTableHost');
   const popup=document.getElementById('individualContributionPopup');
   const title=document.getElementById('individualContributionTitle');
-  if(!source||!host||!popup){alert('The savings table for '+year+' is not available yet.');return;}
-  const member=(typeof loggedInUser!=='undefined'?String(loggedInUser||''):'').trim().replace(/\s+/g,' ').toUpperCase();
-  if(!member){alert('Please log in to your member account first.');return;}
-  const clone=source.cloneNode(true);
-  clone.removeAttribute('id');
-  const body=clone.querySelector('tbody');
-  let matched=0;
-  if(body){
-    Array.from(body.rows).forEach(row=>{
-      const name=(row.cells[0]?.textContent||'').trim().replace(/\s+/g,' ').toUpperCase();
-      if(name!==member){row.remove();return;}
-      matched++;
-      row.querySelectorAll('input').forEach(input=>{input.readOnly=true;input.disabled=true;});
-    });
-  }
-  if(!matched){alert('No '+year+' savings record was found for '+member+'.');return;}
-  clone.querySelectorAll('button').forEach(button=>button.remove());
+  if(!source||!host||!popup){alert('The savings records for '+year+' are not available yet.');return;}
+  const rows=Array.from(source.querySelectorAll('tbody tr')).filter(r=>r.cells&&r.cells.length>1 && !/GRAND TOTAL/i.test(r.cells[0].textContent));
+  if(!rows.length){alert('No member savings records were found for '+year+'.');return;}
+  const normalise=v=>String(v||'').trim().replace(/\s+/g,' ').toUpperCase();
+  const logged=(typeof loggedInUser!=='undefined'?normalise(loggedInUser):'');
   host.innerHTML='';
-  host.appendChild(clone);
-  if(title)title.textContent='👤 '+member+' — '+year+' Individual Savings Table';
+  const panel=document.createElement('div');
+  panel.style.cssText='max-width:820px;margin:0 auto;color:#183247;';
+  const intro=document.createElement('p');
+  intro.textContent='Select a member to open a personal savings profile. All figures are read directly from the existing hardcoded contribution table.';
+  intro.style.cssText='color:#64748b;text-align:center;margin:0 0 16px;';
+  const controls=document.createElement('div');
+  controls.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding:14px;background:#f1f7f8;border:1px solid #d8e7e9;border-radius:12px;';
+  const select=document.createElement('select');
+  select.id='individualContributionMemberSelect';
+  select.setAttribute('aria-label','Select member');
+  select.style.cssText='flex:1;min-width:220px;max-width:420px;padding:12px;border:1px solid #b8cbd0;border-radius:9px;background:#fff;font-size:15px;';
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='-- Select a member --';select.appendChild(placeholder);
+  rows.forEach(row=>{const name=(row.cells[0]?.textContent||'').trim().replace(/\s+/g,' ');if(!name)return;const opt=document.createElement('option');opt.value=name;opt.textContent=name;if(logged&&normalise(name)===logged)opt.selected=true;select.appendChild(opt);});
+  const view=document.createElement('button');view.type='button';view.textContent='👤 View Member Savings';
+  view.style.cssText='padding:12px 18px;border:0;border-radius:9px;background:#087f8c;color:#fff;font-weight:700;cursor:pointer;';
+  const profile=document.createElement('div');profile.id='individualContributionProfile';profile.style.cssText='margin-top:18px;';
+  view.addEventListener('click',()=>{
+    const chosen=select.value;
+    if(!chosen){alert('Please select a member first.');return;}
+    const row=rows.find(r=>normalise(r.cells[0]?.textContent)===normalise(chosen));
+    if(!row){alert('The selected member record could not be found.');return;}
+    profile.innerHTML='';
+    const heading=document.createElement('div');heading.style.cssText='padding:18px;border-radius:14px;background:linear-gradient(135deg,#0b5260,#087f8c);color:#fff;';
+    const h=document.createElement('h3');h.textContent='👤 '+chosen;h.style.cssText='margin:0 0 5px;font-size:21px;';
+    const sub=document.createElement('div');sub.textContent=year+' Personal Savings Profile';sub.style.cssText='opacity:.9;font-size:13px;';heading.append(h,sub);profile.appendChild(heading);
+    const headers=Array.from(source.querySelectorAll('thead th')).map(th=>(th.textContent||'').trim().replace(/\s+/g,' '));
+    const values=Array.from(row.cells).map(cell=>{const input=cell.querySelector('input');return input?input.value:(cell.textContent||'').trim();});
+    const money=v=>{const n=Number(String(v??'').replace(/[^0-9.-]/g,''));return Number.isFinite(n)?'KSh '+n.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}):String(v||'—');};
+    const monthNames=['JAN','FEB','MAR','APR','MAY','JUNE','JULY','AUG','SEPT','OCT','NOV','DEC'];
+    const monthIndexes=[];
+    headers.forEach((label,i)=>{const upper=label.toUpperCase();if(monthNames.some(m=>upper===m||upper.startsWith(m+' '))){monthIndexes.push(i);}});
+    const stats=document.createElement('div');stats.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0;';
+    const statIndexes=headers.map((label,i)=>({label,i})).filter(x=>x.i>0&&!monthIndexes.includes(x.i)&&!/^(NAME|MEMBER)$/i.test(x.label));
+    statIndexes.forEach(x=>{const card=document.createElement('div');card.style.cssText='padding:13px;border:1px solid #dbe5eb;border-radius:11px;background:#fff;';const l=document.createElement('div');l.textContent=x.label||'Record';l.style.cssText='font-size:11px;color:#64748b;font-weight:700;margin-bottom:7px;';const v=document.createElement('div');v.textContent=/STATUS/i.test(x.label)?(values[x.i]||'—'):money(values[x.i]);v.style.cssText='font-size:16px;font-weight:800;color:#123f4a;overflow-wrap:anywhere;';card.append(l,v);stats.appendChild(card);});
+    if(stats.children.length)profile.appendChild(stats);
+    const monthTitle=document.createElement('h4');monthTitle.textContent='📅 Monthly Contribution Breakdown';monthTitle.style.cssText='margin:18px 0 10px;color:#123f4a;';profile.appendChild(monthTitle);
+    const months=document.createElement('div');months.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;';
+    monthIndexes.forEach(i=>{const card=document.createElement('div');card.style.cssText='padding:12px 10px;border-radius:10px;background:#f5f9fb;border:1px solid #e1eaf0;';const l=document.createElement('div');l.textContent=headers[i]||'Month';l.style.cssText='font-size:11px;color:#64748b;font-weight:700;';const v=document.createElement('div');v.textContent=money(values[i]);v.style.cssText='font-weight:800;color:#164e63;margin-top:5px;';card.append(l,v);months.appendChild(card);});
+    if(months.children.length)profile.appendChild(months);
+    const note=document.createElement('p');note.textContent='This profile is a read-only view of the published hardcoded records. To change a contribution, update the relevant hardcoded table in the HTML and republish the website.';note.style.cssText='font-size:12px;color:#64748b;margin:16px 0 0;';profile.appendChild(note);
+  });
+  controls.append(select,view);panel.append(intro,controls,profile);host.appendChild(panel);
+  if(title)title.textContent='👤 '+year+' Individual Savings Profile';
   popup.style.display='block';
+  if(logged){select.value=rows.some(r=>normalise(r.cells[0]?.textContent)===logged)?rows.find(r=>normalise(r.cells[0]?.textContent)===logged).cells[0].textContent.trim():'';}
 }
 function closeIndividualContributionPopup(){const el=document.getElementById('individualContributionPopup');if(el)el.style.display='none';}
 </script>
@@ -33250,6 +33280,17 @@ const seed=[
 {name:'Julius Kebaso',date:'2002-12-18',phone:'0705296154',notes:'Phone matched to the member contract.'},
 {name:'Fanuna Muhavi',date:'2002-09-15',phone:'0719804828',notes:'Added to the official birthday register by Admin. Date of birth: 15 September 2002.'},
 {name:'Esther Obegi',date:'1998-06-07',phone:'',notes:'Date of birth added by Admin: 7 June 1998.'},
+// Existing member accounts without a verified date of birth are included so their
+// personal birthday profiles open; Admin can complete the missing DOB later.
+{name:'Everline Maina',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Christine Pius',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Samuel Oyugi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Ann Kemunto',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Elizabeth Shiundu',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Defters Pholius',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Benard Nyasimi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Sharon Orina',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Bridget Kadunyi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
 ];
 let selectedId=null;
 function read(){
@@ -35190,11 +35231,23 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 function api(){return window.FFBirthdayAPI||null;}
 function loggedName(){return ($('memberDisplay')?.textContent||'').trim()||($('memberName')?.value||'').trim();}
+function birthdayNameKey(value){
+ return String(value||'').replace(/View[- ]?Only/ig,'').replace(/[🔒🔐]/g,'')
+  .replace(/\s+/g,' ').trim().toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+}
 function memberForLogin(){
- const A=api();if(!A)return null;const raw=loggedName().toLowerCase().replace(/\s+/g,' ').trim();
- const aliases={'faith mokogi':'faith kwamboka','faith kwamboka':'faith kwamboka','teleza ayiro':'teleza ayilo','jackie nyarangi':'jacky nyarangi','japheth muli':'japheth muli','kepha angwenyi':'kepha momanyi','bernard nyatuka':'bernard nyatuka','benard nyatuka':'bernard nyatuka'};
+ const A=api();if(!A)return null;
+ const raw=birthdayNameKey(loggedName());
+ const aliases={
+  'faith mokogi':'faith kwamboka','faith kwamboka':'faith kwamboka',
+  'teleza ayiro':'teleza ayilo','jackie nyarangi':'jacky nyarangi',
+  'japheth muli':'japheth muli','kepha angwenyi':'kepha momanyi',
+  'bernard nyatuka':'bernard nyatuka','benard nyatuka':'bernard nyatuka',
+  'vannessa muhonja':'vanessa muhonja','simba kamash':'simba kamash'
+ };
  const name=aliases[raw]||raw;
- return A.getMemberByName(name);
+ const members=A.getMembers();
+ return A.getMemberByName(name)||members.find(m=>birthdayNameKey(m.name)===name)||null;
 }
 function addMemberModal(){
  if(!$('ffBirthdayMemberModal'))document.body.insertAdjacentHTML('beforeend',`
