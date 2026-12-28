@@ -17017,6 +17017,12 @@ if (bonifacePaidPenalty) {
   bonifacePaidPenalty.paidDate = '25 November 2026';
   bonifacePaidPenalty.notes = 'Weekly Chama penalty recorded by Admin; KSh 30 payment confirmed on 25 November 2026.';
 }
+// Official Admin entry: Esther Obegi's unpaid weekly Merry-Go-Round late penalty for 28 December 2026.
+[
+  {id:'FF-MGR-PEN-20261228-ESTHER-OBEGI-WEEKLY', member:'ESTHER OBEGI', penaltyType:'Weekly', penaltyCount:1, amountPerPenalty:30, penaltyDates:['28 December 2026'], penaltiesPaid:0, paidAmount:0, paymentStatus:'Unpaid', notes:'KSh 30 late weekly Merry-Go-Round penalty. Esther Obegi paid the KSh 300 weekly contribution on 28 December 2026; the penalty remains unpaid and is recorded separately.'}
+].forEach(record => {
+  if (!window.FF_MGR_PENALTY_RECORDS.some(r => String(r.id || '') === record.id)) window.FF_MGR_PENALTY_RECORDS.push(record);
+});
 // Official Admin entries: weekly merry-go-round fines for 15 November 2026.
 [
   {id:'FF-MGR-PEN-20261115-SHARON-ORINA', member:'SHARON ORINA', penaltyType:'Weekly', penaltyCount:1, amountPerPenalty:30, penaltyDates:['15 November 2026'], penaltiesPaid:0, paidAmount:0, notes:'Weekly Merry-Go-Round fine recorded by Admin for 15 November 2026.'},
@@ -32323,12 +32329,12 @@ const FF_MGR_LEDGER = [
     "cycle": "2026-12-27",
     "category": "Weekly Merry-Go-Round",
     "amount": 300,
-    "fine": 30,
-    "total": 330,
+    "fine": 0,
+    "total": 300,
     "creditBroughtForward": 0,
     "available": 300,
     "applied": 300,
-    "outstanding": 30,
+    "outstanding": 0,
     "creditCarriedForward": 0,
     "receivedAt": "2026-12-28T08:01:00+03:00",
     "receivedTimeNote": "28/12/2026 — after 8:00 a.m. cutoff; exact time not supplied",
@@ -33409,8 +33415,13 @@ function read(){
      benardBirthday.contributionDate='2026-12-25';
      benardBirthday.notes='Birthday fund contributions: KSh 200 plus an additional KSh 100 received on 25 December 2026 via M-Pesa (total KSh 300).';
    }
+   // Admin instruction (28 December 2026): show only confirmed birthday members.
+   // Remove profiles whose date of birth is still unconfirmed from this published register.
+   x.members=x.members.filter(m=>String(m.date||'').trim()!=='');
+   const confirmedBirthdayIds=new Set(x.members.map(m=>String(m.id||'')));
+   x.awards=x.awards.filter(a=>confirmedBirthdayIds.has(String(a.memberId||'')));
    return x;
- }}catch(e){}return {members:seed.map((m,i)=>({...m,id:'seed-'+i})),awards:[]};
+ }}catch(e){}return {members:seed.filter(m=>String(m.date||'').trim()!=='').map((m,i)=>({...m,id:'seed-'+i})),awards:[]};
 }
 let data=read();if(!Number.isFinite(Number(data.targetPerAward)))data.targetPerAward=5000;data.targetPerAward=5000;
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
