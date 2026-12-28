@@ -7337,14 +7337,16 @@ window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
     member: "Shamim Isiji",
     welfareType: "Newborn Baby",
     applicationDate: "26 December 2026",
-    status: "Documents Reviewed — Awaiting Chairlady Remarks",
-    approvedAmount: 0,
-    payoutStatus: "Not Approved",
-    reviewedBy: "Claudia Moraa & Boniface Chelluget",
-    reviewerRole: "Head of Welfare & Admin",
-    adminNotes: "Discharge summary and birth notification were verified on 27 December 2026. The applicant's own National ID is missing; a spouse's ID was submitted instead and remains pending verification. The submitted documents have been reviewed and verified by Claudia Moraa and Boniface Chelluget. The application is now awaiting the Chairlady's remarks. No welfare support has been approved and no payment is authorised at this stage.",
-    adminReviewedAt: "27 December 2026",
-    lastUpdated: "2026-12-27T12:00:00+03:00",
+    status: "Approved — Payment Scheduled",
+    approvedAmount: 5000,
+    payoutStatus: "Approved — Awaiting Disbursement",
+    reviewedBy: "Future Finders Chama Leadership",
+    reviewerRole: "Welfare Committee / Leadership",
+    adminNotes: "The welfare contribution allocation has been completed: 21 members × KSh 240 = KSh 5,040 collected/deducted. KSh 5,000 is approved for Shamim Isiji's newborn baby welfare support and KSh 40 is reserved for transaction charges. Approval recorded on 28 December 2026. Payment is scheduled to be received on 29 December 2026. This is an approved payment notice, not confirmation that disbursement has already occurred.",
+    adminReviewedAt: "28 December 2026",
+    approvalDate: "28 December 2026",
+    expectedPaymentDate: "29 December 2026",
+    lastUpdated: "2026-12-28T17:15:00+03:00",
     statusHistory: [
       {
         date: "26 December 2026",
@@ -7357,7 +7359,14 @@ window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
         status: "Documents Reviewed — Awaiting Chairlady Remarks",
         reviewer: "Claudia Moraa & Boniface Chelluget",
         reviewerRole: "Head of Welfare & Admin",
-        note: "Discharge summary and birth notification verified. Applicant's own National ID is missing; spouse's ID was submitted instead and remains pending verification. Documents reviewed and verified by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady's remarks. No welfare support has been approved and no payment is authorised."
+        note: "Discharge summary and birth notification verified. Applicant's own National ID was missing; spouse's ID was submitted instead. Documents reviewed by Claudia Moraa and Boniface Chelluget."
+      },
+      {
+        date: "28 December 2026",
+        status: "Approved — Payment Scheduled",
+        reviewer: "Future Finders Chama Leadership",
+        reviewerRole: "Welfare Committee / Leadership",
+        note: "21 members were deducted KSh 240 each, totalling KSh 5,040. KSh 5,000 approved for newborn welfare support and KSh 40 reserved for transaction charges. Payment scheduled for 29 December 2026; disbursement is not yet confirmed."
       }
     ],
     applicant: {
@@ -32396,24 +32405,23 @@ function ensureShamimIsijiSupportCase(){
  const ref='FW-20261226-2022';
  const applicationRef='FFW-20261226-2022';
  const fixedAllocation=[
-  ['BONIFACE CHELLUGET',380.95],['HILDA ODERO',380.95],['JOEL EGESA',380.95],['SHALIK SHIVERENGE',380.95],['SIMBA KAMASH',380.95],
-  ['JULIUS KEBASO',380.95],['JACKIE NYARANGI',380.95],['KEPHA MOMANYI',380.95],['FAITH MOKOGI',380.95],['SHAMIM ISIJI',380.95],
-  ['CLAUDIA MORAA',380.95],['ELIZABETH SHIUNDU',380.95],['LILIAN KERUBO',380.95],['NELLY KARIMI',380.95],['CANZEDENA ANYANGO',380.95],
-  ['JAPHETH MULI',380.95],['DEFTERS PHOLIUS',380.95],['Benard Nyatuka',380.95],['ANN KEMUNTO',380.95],['BOAZ KOKONYA',380.95],
-  ['BENARD NYASIMI',0],['SAMUEL OYUGI',0]
- ].map(([name,amount])=>({name,amount,status:amount>0?'Pending':'Top-up Required',method:'',date:'',reference:'',updatedAt:''}));
+  ['Boniface Chelluget',240],['Hilda Odero',240],['Joel Egesa',240],['Shalik Shiverenge',240],['Simba Kamash',240],
+  ['Julius Kebaso',240],['Jackie Nyarangi',240],['Kepha Momanyi',240],['Faith Mokogi',240],['Shamim Isiji',240],
+  ['Claudia Moraa',240],['Elizabeth Shiundu',240],['Lilian Kerubo',240],['Nelly Karimi',240],['Canzedena Anyango',240],
+  ['Japheth Muli',240],['Defters Pholius',240],['Benard Nyatuka',240],['Ann Kemunto',240],['Boaz Kokonya',240],['Samuel Oyugi',240]
+ ].map(([name,amount])=>({name,amount,status:'Deducted',method:'Savings deduction',date:'2026-12-28',reference:'SHAMIM-WELFARE-20261228',updatedAt:'2026-12-28T17:15:00+03:00'}));
  const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
  let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
  if(!c){
   c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',
-   details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Relationship: Mother. Parent name: Elvis Kamadi. Gender: Male. County: Vihiga. Application reference: FFW-20261226-2022. Documents reviewed: discharge summary and birth notification verified on 27 December 2026. Applicant ID is missing; spouse ID submitted instead and is pending verification. Documents reviewed by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady remarks. No support approved or payment authorised yet.',
-   target:8000,status:'Open',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
+   details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. On 28 December 2026, 21 members were deducted KSh 240 each (KSh 5,040 total). KSh 5,000 approved for the beneficiary and KSh 40 reserved for transaction charges. Payment scheduled for 29 December 2026; awaiting disbursement.',
+   target:5040,approvedAmount:5000,transactionCharges:40,status:'Approved — Payment Scheduled',approvalDate:'2026-12-28',expectedPaymentDate:'2026-12-29',payoutStatus:'Awaiting Disbursement',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
    beneficiarySavingsAtReview:Number(state.savers.find(x=>String(x.name).toLowerCase()==='shamim isiji')?.balance||0),beneficiaryEligible:true,supportMode:'STANDARD WELFARE SUPPORT',beneficiaryPhone:'0725979420'};
   state.cases.unshift(c);
  }else{
   c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
-  c.target=8000;c.status=c.status||'Open';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
-  c.details=c.details||'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. Documents reviewed by Claudia Moraa and Boniface Chelluget; awaiting Chairlady remarks. No support approved or payment authorised.';
+  c.target=5040;c.approvedAmount=5000;c.transactionCharges=40;c.status='Approved — Payment Scheduled';c.approvalDate='2026-12-28';c.expectedPaymentDate='2026-12-29';c.payoutStatus='Awaiting Disbursement';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
+  c.details='Welfare support for the birth of newborn baby Leo Millan. Application reference: FFW-20261226-2022. On 28 December 2026, 21 members were deducted KSh 240 each (KSh 5,040 total). KSh 5,000 approved for the beneficiary and KSh 40 reserved for transaction charges. Payment scheduled for 29 December 2026; awaiting disbursement.';
   if(!Array.isArray(c.contributions))c.contributions=[];
   const previous=Array.isArray(c.allocation)?c.allocation:[];
   c.allocation=fixedAllocation.map(row=>{const old=previous.find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name,amount:row.amount}:row;});
@@ -33280,7 +33288,17 @@ const seed=[
 {name:'Julius Kebaso',date:'2002-12-18',phone:'0705296154',notes:'Phone matched to the member contract.'},
 {name:'Fanuna Muhavi',date:'2002-09-15',phone:'0719804828',notes:'Added to the official birthday register by Admin. Date of birth: 15 September 2002.'},
 {name:'Esther Obegi',date:'1998-06-07',phone:'',notes:'Date of birth added by Admin: 7 June 1998.'},
-// Only members with a confirmed date of birth are included in the official birthday register.
+// Existing member accounts without a verified date of birth are included so their
+// personal birthday profiles open; Admin can complete the missing DOB later.
+{name:'Everline Maina',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Christine Pius',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Samuel Oyugi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Ann Kemunto',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Elizabeth Shiundu',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Defters Pholius',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Benard Nyasimi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Sharon Orina',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
+{name:'Bridget Kadunyi',date:'',phone:'',notes:'Birthday profile created for an existing member. Date of birth awaiting Admin verification.'},
 ];
 let selectedId=null;
 function read(){
@@ -33302,9 +33320,6 @@ function read(){
      if(m.id&&primary.id&&m.id!==primary.id)idRedirect.set(m.id,primary.id);
    });
    x.members=uniqueMembers;
-   // Keep the published birthday register limited to members with confirmed dates of birth.
-   // This also removes older blank-DOB profiles saved in browser storage.
-   x.members=x.members.filter(m=>/^\d{4}-\d{2}-\d{2}$/.test(String(m.date||'').trim()));
    // Admin removal: permanently exclude the withdrawn birthday-register member.
    // Also remove any birthday award records linked to her old member ID/name.
    const removedBirthdayIds=new Set(x.members
