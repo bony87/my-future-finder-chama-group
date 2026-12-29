@@ -7339,16 +7339,50 @@ window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
     member: "Shamim Isiji",
     welfareType: "Newborn Baby",
     applicationDate: "26 December 2026",
-    status: "Approved — Payment Scheduled",
+    status: "Approved — PAID / Disbursed",
     approvedAmount: 5000,
-    payoutStatus: "Approved — Awaiting Disbursement",
+    payoutStatus: "PAID — M-PESA DISBURSED",
+    paymentDate: "29 December 2026",
+    paymentTime: "9:57 AM EAT",
+    paymentMethod: "M-PESA App",
+    paymentReference: "ULTI884GNC",
+    paymentRecipient: "SHAMIM ISIJI",
+    paymentPhoneMasked: "254725***420",
+    transactionChargesReserved: 40,
+    allocatedMembers: 21,
+    allocatedPerMember: 240,
+    allocatedTotal: 5040,
+    allocationRegister: [
+      { member: "Boniface Chelluget", amount: 240, status: "Deducted — confirmed" },
+      { member: "Hilda Odero", amount: 240, status: "Deducted — confirmed" },
+      { member: "Joel Egesa", amount: 240, status: "Deducted — confirmed" },
+      { member: "Shalik Shiverenge", amount: 240, status: "Deducted — confirmed" },
+      { member: "Simba Kamash", amount: 240, status: "Deducted — confirmed" },
+      { member: "Julius Kebaso", amount: 240, status: "Deducted — confirmed" },
+      { member: "Jackie Nyarangi", amount: 240, status: "Deducted — confirmed" },
+      { member: "Kepha Momanyi", amount: 240, status: "Deducted — confirmed" },
+      { member: "Faith Mokogi", amount: 240, status: "Deducted — confirmed" },
+      { member: "Shamim Isiji", amount: 240, status: "Deducted — confirmed" },
+      { member: "Claudia Moraa", amount: 240, status: "Deducted — confirmed" },
+      { member: "Elizabeth Shiundu", amount: 240, status: "Deducted — confirmed" },
+      { member: "Lilian Kerubo", amount: 240, status: "Deducted — confirmed" },
+      { member: "Nelly Karimi", amount: 240, status: "Deducted — confirmed" },
+      { member: "Canzedena Anyango", amount: 240, status: "Deducted — confirmed" },
+      { member: "Japheth Muli", amount: 240, status: "Deducted — confirmed" },
+      { member: "Defters Pholius", amount: 240, status: "Deducted — confirmed" },
+      { member: "Benard Nyatuka", amount: 240, status: "Deducted — confirmed" },
+      { member: "Ann Kemunto", amount: 240, status: "Deducted — confirmed" },
+      { member: "Boaz Kokonya", amount: 240, status: "Deducted — confirmed" },
+      { member: "Samuel Oyugi", amount: 240, status: "Deducted — confirmed" }
+    ],
+    voluntarySupporters: ["Bridget Kadunyi", "Damian Onyango", "Devis Mokaya", "Esther Obegi", "Fanuna Muhavi", "Purity Momanyi", "Ruth Anyanzwa", "Sarah Moraa", "Sharon Orina", "Vannessa Muhonja"],
     reviewedBy: "Future Finders Chama Leadership",
     reviewerRole: "Welfare Committee / Leadership",
-    adminNotes: "The welfare contribution allocation has been completed: 21 members × KSh 240 = KSh 5,040 collected/deducted. KSh 5,000 is approved for Shamim Isiji's newborn baby welfare support and KSh 40 is reserved for transaction charges. Approval recorded on 28 December 2026. Payment is scheduled to be received on 29 December 2026. This is an approved payment notice, not confirmation that disbursement has already occurred.",
-    adminReviewedAt: "28 December 2026",
+    adminNotes: "The KSh 5,000 newborn welfare support was successfully disbursed to SHAMIM ISIJI on 29 December 2026 at 9:57 AM EAT through the M-PESA App. M-PESA confirmation: ULTI884GNC; recipient number shown as 254725***420. The final allocation register lists 21 saver members at KSh 240 each (KSh 5,040 total allocation), with KSh 40 reserved for transaction charges. All 21 saver deductions of KSh 240 each were confirmed by Admin on 29 December 2026 (KSh 5,040 total). The KSh 5,000 beneficiary payout was separately disbursed through M-PESA; KSh 40 was reserved for transaction charges.",
+    adminReviewedAt: "29 December 2026",
     approvalDate: "28 December 2026",
     expectedPaymentDate: "29 December 2026",
-    lastUpdated: "2026-12-28T17:15:00+03:00",
+    lastUpdated: "2026-12-29T09:57:00+03:00",
     statusHistory: [
       {
         date: "26 December 2026",
@@ -7368,7 +7402,21 @@ window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
         status: "Approved — Payment Scheduled",
         reviewer: "Future Finders Chama Leadership",
         reviewerRole: "Welfare Committee / Leadership",
-        note: "21 members were deducted KSh 240 each, totalling KSh 5,040. KSh 5,000 approved for newborn welfare support and KSh 40 reserved for transaction charges. Payment scheduled for 29 December 2026; disbursement is not yet confirmed."
+        note: "Final allocation register prepared for 21 saver members at KSh 240 each (KSh 5,040 total allocation). KSh 5,000 approved for newborn welfare support and KSh 40 reserved for transaction charges. Individual savings deductions were not confirmed by the allocation list."
+      },
+      {
+        date: "29 December 2026",
+        status: "ALL 21 SAVINGS DEDUCTIONS CONFIRMED — KSh 5,040",
+        reviewer: "Future Finders Chama Admin",
+        reviewerRole: "Savings deduction confirmation",
+        note: "KSh 240 was deducted from each of the 21 allocated saver members, confirming the full KSh 5,040 allocation. Outstanding allocation balance: KSh 0."
+      },
+      {
+        date: "29 December 2026",
+        status: "PAID — M-PESA DISBURSED",
+        reviewer: "Future Finders Chama Leadership",
+        reviewerRole: "Payment confirmation recorded by Admin",
+        note: "KSh 5,000 successfully paid to SHAMIM ISIJI through the M-PESA App at 9:57 AM EAT. Confirmation reference ULTI884GNC; recipient number 254725***420."
       }
     ],
     applicant: {
@@ -7477,7 +7525,7 @@ function renderMemberWelfareHistory(toggleVisibility = true) {
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;">
           <button type="button" onclick="ffDownloadWelfareProgressDocument('${welfareEscape(app.refNo)}')" style="padding:8px 11px;border:0;border-radius:7px;background:#166534;color:#fff;font-weight:700;cursor:pointer;">⬇ Download Progress Document</button>
           <button type="button" onclick="ffShareWelfareProgressDocument('${welfareEscape(app.refNo)}')" style="padding:8px 11px;border:0;border-radius:7px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">↗ Share Progress</button>
-          ${/approv/i.test(status)&&!/reject/i.test(status)?`<button type="button" onclick="ffDownloadWelfarePaymentNotice('${welfareEscape(app.refNo)}')" style="padding:8px 11px;border:0;border-radius:7px;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer;">⬇ Download Payment Notice</button>`:''}
+          ${/approv/i.test(status)&&!/reject/i.test(status)?`<button type="button" onclick="ffDownloadWelfarePaymentNotice('${welfareEscape(app.refNo)}')" style="padding:8px 11px;border:0;border-radius:7px;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer;">⬇ Download Payment Notice</button>`:''}${app.payoutStatus&&/paid/i.test(app.payoutStatus)?`<button type="button" onclick="ffWelfareSupportDownloadShamimReceipt()" style="padding:8px 11px;border:0;border-radius:7px;background:#075b45;color:#fff;font-weight:700;cursor:pointer;">⬇ Download Disbursement Receipt</button>`:''}
         </div>
         <p style="margin:7px 0;color:#475569;line-height:1.6;">
           <b>Type:</b> ${welfareEscape(app.welfareType || "Not recorded")}<br>
@@ -32419,23 +32467,30 @@ function ensureShamimIsijiSupportCase(){
   ['Boniface Chelluget',240],['Hilda Odero',240],['Joel Egesa',240],['Shalik Shiverenge',240],['Simba Kamash',240],
   ['Julius Kebaso',240],['Jackie Nyarangi',240],['Kepha Momanyi',240],['Faith Mokogi',240],['Shamim Isiji',240],
   ['Claudia Moraa',240],['Elizabeth Shiundu',240],['Lilian Kerubo',240],['Nelly Karimi',240],['Canzedena Anyango',240],
-  ['Japheth Muli',240],['Defters Pholius',240],['Benard Nyatuka',240],['Ann Kemunto',240],['Boaz Kokonya',240],['Samuel Oyugi',240]
- ].map(([name,amount])=>({name,amount,status:'Deducted',method:'Savings deduction',date:'2026-12-28',reference:'SHAMIM-WELFARE-20261228',updatedAt:'2026-12-28T17:15:00+03:00'}));
- const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
+  ['Japheth Muli',240],['Defters Pholius',240],['Benard Nyatuka',240],['Ann Kemunto',240],['Boaz Kokonya',240],
+  ['Samuel Oyugi',240]
+ ].map(([name,amount])=>({name,amount,status:'Deducted',method:'Savings deduction',date:'29 December 2026',reference:'FFW-20261226-2022 — confirmed savings deduction',updatedAt:'2026-12-29T10:00:00+03:00',eligibilityNote:'KSh 240 savings deduction confirmed by Admin on 29 December 2026.'}));
+ const confirmedDeductionContributions=fixedAllocation.map((row,i)=>({id:'FFW-20261226-2022-DEDUCTION-'+String(i+1).padStart(2,'0'),name:row.name,amount:240,method:'Savings deduction',status:'Deducted',reference:'FFW-20261226-2022 — confirmed savings deduction',date:'29 December 2026',phone:'',allocation:true}));
+ const nonSaverOptions=['Bridget Kadunyi','Damian Onyango','Devis Mokaya','Esther Obegi','Fanuna Muhavi','Purity Momanyi','Ruth Anyanzwa','Sarah Moraa','Sharon Orina','Vannessa Muhonja'].map(name=>({name,options:[100,200,500,1000],status:'Welcome to contribute — no amount recorded',amount:0}));
  let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
  if(!c){
   c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',
-   details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. On 28 December 2026, 21 members were deducted KSh 240 each (KSh 5,040 total). KSh 5,000 approved for the beneficiary and KSh 40 reserved for transaction charges. Payment scheduled for 29 December 2026; awaiting disbursement.',
-   target:5040,approvedAmount:5000,transactionCharges:40,status:'Approved — Payment Scheduled',approvalDate:'2026-12-28',expectedPaymentDate:'2026-12-29',payoutStatus:'Awaiting Disbursement',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
+   details:'Welfare support for the birth of newborn baby Leo Millan. Application reference: FFW-20261226-2022. The KSh 5,000 welfare payout was disbursed to Shamim Isiji on 29 December 2026 at 9:57 AM EAT through the M-PESA App, confirmation ULTI884GNC. All 21 saver members had KSh 240 each deducted from savings and confirmed by Admin on 29 December 2026 (KSh 5,040 total). The KSh 5,000 beneficiary payout was disbursed through M-PESA; KSh 40 was reserved for transaction charges.',
+   target:5040,approvedAmount:5000,transactionCharges:40,status:'Completed — FULLY ALLOCATED, DEDUCTED & DISBURSED',approvalDate:'2026-12-28',expectedPaymentDate:'2026-12-29',payoutStatus:'PAID — M-PESA DISBURSED',paymentDate:'29 December 2026',paymentTime:'9:57 AM EAT',paymentMethod:'M-PESA App',paymentReference:'ULTI884GNC',disbursement:{status:'PAID',amount:5000,date:'2026-12-29',time:'09:57',method:'M-PESA App',reference:'ULTI884GNC',recipient:'SHAMIM ISIJI',recipientPhoneMasked:'254725***420',transactionChargesReserved:40,allocationCount:21,allocationPerMember:240,allocationTotal:5040,individualDeductionsConfirmed:true},createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
    beneficiarySavingsAtReview:Number(state.savers.find(x=>String(x.name).toLowerCase()==='shamim isiji')?.balance||0),beneficiaryEligible:true,supportMode:'STANDARD WELFARE SUPPORT',beneficiaryPhone:'0725979420'};
+  c.contributions=confirmedDeductionContributions.slice();
+  c.disbursement.individualDeductionsConfirmed=true;c.disbursement.deductionsConfirmedAt='29 December 2026';c.disbursement.deductionsConfirmedBy='Future Finders Chama Admin';
   state.cases.unshift(c);
  }else{
   c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
-  c.target=5040;c.approvedAmount=5000;c.transactionCharges=40;c.status='Approved — Payment Scheduled';c.approvalDate='2026-12-28';c.expectedPaymentDate='2026-12-29';c.payoutStatus='Awaiting Disbursement';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
-  c.details='Welfare support for the birth of newborn baby Leo Millan. Application reference: FFW-20261226-2022. On 28 December 2026, 21 members were deducted KSh 240 each (KSh 5,040 total). KSh 5,000 approved for the beneficiary and KSh 40 reserved for transaction charges. Payment scheduled for 29 December 2026; awaiting disbursement.';
+  c.target=5040;c.approvedAmount=5000;c.transactionCharges=40;c.status='Completed — FULLY ALLOCATED, DEDUCTED & DISBURSED';c.approvalDate='2026-12-28';c.expectedPaymentDate='2026-12-29';c.payoutStatus='PAID — M-PESA DISBURSED';c.paymentDate='29 December 2026';c.paymentTime='9:57 AM EAT';c.paymentMethod='M-PESA App';c.paymentReference='ULTI884GNC';c.disbursement={status:'PAID',amount:5000,date:'2026-12-29',time:'09:57',method:'M-PESA App',reference:'ULTI884GNC',recipient:'SHAMIM ISIJI',recipientPhoneMasked:'254725***420',transactionChargesReserved:40,allocationCount:21,allocationPerMember:240,allocationTotal:5040,individualDeductionsConfirmed:true};c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
+  c.details='Welfare support for the birth of newborn baby Leo Millan. Application reference: FFW-20261226-2022. The KSh 5,000 welfare payout was disbursed to Shamim Isiji on 29 December 2026 at 9:57 AM EAT through the M-PESA App, confirmation ULTI884GNC. All 21 saver members had KSh 240 each deducted from savings and confirmed by Admin on 29 December 2026 (KSh 5,040 total). The KSh 5,000 beneficiary payout was disbursed through M-PESA; KSh 40 was reserved for transaction charges.';
   if(!Array.isArray(c.contributions))c.contributions=[];
-  const previous=Array.isArray(c.allocation)?c.allocation:[];
-  c.allocation=fixedAllocation.map(row=>{const old=previous.find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name,amount:row.amount}:row;});
+  const confirmedNames=new Set(fixedAllocation.map(row=>row.name.toLowerCase()));
+  c.contributions=c.contributions.filter(x=>!(x.method==='Savings deduction'&&confirmedNames.has(String(x.name||'').trim().toLowerCase())));
+  c.contributions.push(...confirmedDeductionContributions);
+  c.allocation=fixedAllocation.map(row=>({...row,name:row.name,amount:240,status:'Deducted',method:'Savings deduction',date:'29 December 2026',reference:'FFW-20261226-2022 — confirmed savings deduction',updatedAt:'2026-12-29T10:00:00+03:00',eligibilityNote:'KSh 240 savings deduction confirmed by Admin on 29 December 2026.'}));
+  c.disbursement=c.disbursement||{};c.disbursement.individualDeductionsConfirmed=true;c.disbursement.deductionsConfirmedAt='29 December 2026';c.disbursement.deductionsConfirmedBy='Future Finders Chama Admin';
   c.nonSaverOptions=nonSaverOptions.map(row=>{const old=(Array.isArray(c.nonSaverOptions)?c.nonSaverOptions:[]).find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name}:row;});
  }
  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
@@ -33568,30 +33623,27 @@ let state;
 function ensureShamimIsijiSupportCase(){
  const ref='FW-20261226-2022';
  const applicationRef='FFW-20261226-2022';
- const fixedAllocation=[
-  ['BONIFACE CHELLUGET',238.10],['HILDA ODERO',238.10],['JOEL EGESA',238.10],['SHALIK SHIVERENGE',238.10],['SIMBA KAMASH',238.10],
-  ['JULIUS KEBASO',238.10],['JACKIE NYARANGI',238.10],['KEPHA MOMANYI',238.10],['FAITH MOKOGI',238.10],['SHAMIM ISIJI',238.10],
-  ['CLAUDIA MORAA',238.10],['ELIZABETH SHIUNDU',238.10],['LILIAN KERUBO',238.10],['NELLY KARIMI',238.10],['CANZEDENA ANYANGO',238.10],
-  ['JAPHETH MULI',238.10],['DEFTERS PHOLIUS',238.10],['Benard Nyatuka',238.10],['ANN KEMUNTO',238.10],['BOAZ KOKONYA',238.10],
-  ['BENARD NYASIMI',0],['SAMUEL OYUGI',238.00]
- ].map(([name,amount])=>({name,amount,status:amount>0?'Pending':'Top-up Required',method:'',date:'',reference:'',updatedAt:''}));
- const nonSaverOptions=['BRIDGET KADUNYI','DAMIAN ONYANGO','DEVIS MOKAYA','EDINAH NANCY','ESTHER OBEGI','FANUNA MUHAVI','PURITY MOMANYI','RUTH ANYANZWA','SARAH MORAA','SHARON ORINA','TELEZA AYILO','VANESSA MUHONJA'].map(name=>({name,options:[100,200,500,1000],status:'Not yet pledged',amount:0}));
+ const names=['Boniface Chelluget','Hilda Odero','Joel Egesa','Shalik Shiverenge','Simba Kamash','Julius Kebaso','Jackie Nyarangi','Kepha Momanyi','Faith Mokogi','Shamim Isiji','Claudia Moraa','Elizabeth Shiundu','Lilian Kerubo','Nelly Karimi','Canzedena Anyango','Japheth Muli','Defters Pholius','Benard Nyatuka','Ann Kemunto','Boaz Kokonya','Samuel Oyugi'];
+ const fixedAllocation=names.map(name=>({name,amount:240,status:'Deducted',method:'Savings deduction',date:'29 December 2026',reference:'FFW-20261226-2022 — confirmed savings deduction',updatedAt:'2026-12-29T10:00:00+03:00',eligibilityNote:'KSh 240 savings deduction confirmed by Admin on 29 December 2026.'}));
+ const confirmedDeductionContributions=fixedAllocation.map((row,i)=>({id:'FFW-20261226-2022-DEDUCTION-'+String(i+1).padStart(2,'0'),name:row.name,amount:240,method:'Savings deduction',status:'Deducted',reference:'FFW-20261226-2022 — confirmed savings deduction',date:'29 December 2026',phone:'',allocation:true}));
+ const nonSaverOptions=['Bridget Kadunyi','Damian Onyango','Devis Mokaya','Esther Obegi','Fanuna Muhavi','Purity Momanyi','Ruth Anyanzwa','Sarah Moraa','Sharon Orina','Vannessa Muhonja'].map(name=>({name,options:[100,200,500,1000],status:'Welcome to contribute — no amount recorded',amount:0}));
  let c=state.cases.find(x=>x.ref===ref||x.id===ref||x.ref===applicationRef||x.id===applicationRef);
  if(!c){
-  c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',
-   details:'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Relationship: Mother. Parent name: Elvis Kamadi. Gender: Male. County: Vihiga. Application reference: FFW-20261226-2022. Documents reviewed: discharge summary and birth notification verified on 27 December 2026. Applicant ID is missing; spouse ID submitted instead and is pending verification. Documents reviewed by Claudia Moraa and Boniface Chelluget. Awaiting Chairlady remarks. No support approved or payment authorised yet.',
-   target:5000,status:'Open',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:fixedAllocation,topUps:[],nonSaverOptions,
-   beneficiarySavingsAtReview:Number(state.savers.find(x=>String(x.name).toLowerCase()==='shamim isiji')?.balance||0),beneficiaryEligible:true,supportMode:'STANDARD WELFARE SUPPORT',beneficiaryPhone:'0725979420'};
+  c={id:ref,ref,applicationRef,beneficiary:'Shamim Isiji',type:'Birth of a Newborn Baby',date:'2026-12-27',createdAt:'2026-12-27T10:00:00+03:00',contributions:[],allocation:[],topUps:[],nonSaverOptions};
   state.cases.unshift(c);
- }else{
-  c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
-  c.target=5000;c.status=c.status||'Open';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
-  c.details=c.details||'Welfare support for the birth of newborn baby Leo Millan. Baby DOB: 23 December 2026. Hospital: Jumuia Friends Hospital, Kaimosi. Application reference: FFW-20261226-2022. Documents reviewed by Claudia Moraa and Boniface Chelluget; awaiting Chairlady remarks. No support approved or payment authorised.';
-  if(!Array.isArray(c.contributions))c.contributions=[];
-  const previous=Array.isArray(c.allocation)?c.allocation:[];
-  c.allocation=fixedAllocation.map(row=>{const old=previous.find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name,amount:row.amount}:row;});
-  c.nonSaverOptions=nonSaverOptions.map(row=>{const old=(Array.isArray(c.nonSaverOptions)?c.nonSaverOptions:[]).find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name}:row;});
  }
+ c.ref=ref;c.id=c.id||ref;c.applicationRef=applicationRef;c.beneficiary='Shamim Isiji';c.type='Birth of a Newborn Baby';c.date='2026-12-27';
+ c.details='Welfare support for the birth of newborn baby Leo Millan. Application reference: FFW-20261226-2022. All 21 saver members had KSh 240 each deducted from savings and confirmed by Admin on 29 December 2026 (KSh 5,040 total). KSh 5,000 was disbursed to Shamim Isiji on 29 December 2026 at 9:57 AM EAT through the M-PESA App, confirmation ULTI884GNC. KSh 40 was reserved for transaction charges.';
+ c.target=5040;c.approvedAmount=5000;c.transactionCharges=40;c.status='Completed — FULLY ALLOCATED, DEDUCTED & DISBURSED';c.approvalDate='2026-12-28';c.expectedPaymentDate='2026-12-29';c.payoutStatus='PAID — M-PESA DISBURSED';c.paymentDate='29 December 2026';c.paymentTime='9:57 AM EAT';c.paymentMethod='M-PESA App';c.paymentReference='ULTI884GNC';
+ c.disbursement={status:'PAID',amount:5000,date:'2026-12-29',time:'09:57',method:'M-PESA App',reference:'ULTI884GNC',recipient:'SHAMIM ISIJI',recipientPhoneMasked:'254725***420',transactionChargesReserved:40,allocationCount:21,allocationPerMember:240,allocationTotal:5040,individualDeductionsConfirmed:true,deductionsConfirmedAt:'29 December 2026',deductionsConfirmedBy:'Future Finders Chama Admin'};
+ c.allocation=fixedAllocation;
+ if(!Array.isArray(c.contributions))c.contributions=[];
+ const deductionNames=new Set(names.map(x=>x.toLowerCase()));
+ c.contributions=c.contributions.filter(x=>!(x.method==='Savings deduction'&&deductionNames.has(String(x.name||'').trim().toLowerCase())));
+ c.contributions.push(...confirmedDeductionContributions);
+ c.topUps=Array.isArray(c.topUps)?c.topUps:[];
+ c.nonSaverOptions=nonSaverOptions.map(row=>{const old=(Array.isArray(c.nonSaverOptions)?c.nonSaverOptions:[]).find(x=>String(x.name||'').trim().toLowerCase()===row.name.toLowerCase());return old?{...row,...old,name:row.name}:row;});
+ c.beneficiarySavingsAtReview=Number(c.beneficiarySavingsAtReview||0);c.beneficiaryEligible=true;c.supportMode='STANDARD WELFARE SUPPORT';c.beneficiaryPhone=c.beneficiaryPhone||'0725979420';
  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
 }
 
@@ -33670,6 +33722,7 @@ function nonSaverRoster(){
 function rebalancePendingWelfareShares(c){
  if(c && c.voluntaryOnly)return;
  if(!c||!Array.isArray(c.allocation))return;
+ if(c.disbursement && c.disbursement.individualDeductionsConfirmed===false)return;
  const beneficiarySaver=state.savers.find(x=>String(x.name).toLowerCase()===String(c.beneficiary||'').toLowerCase());
  const beneficiarySavings=Number(beneficiarySaver?.balance||0);
  c.beneficiarySavingsAtReview=beneficiarySavings;
@@ -34129,10 +34182,10 @@ function renderAdmin(){
  syncSaverBalancesFromMembers();
  ensureCaseAllocations();
  if(!$('ffwsStats'))return;
- const all=state.cases;const totalRaised=all.reduce((a,c)=>a+raised(c),0);const open=all.filter(c=>c.status!=='Completed').length;const pledgedTotal=all.reduce((a,c)=>a+pledged(c),0);
+ const all=state.cases;const totalRaised=all.reduce((a,c)=>a+raised(c),0);const open=all.filter(c=>!/^Completed\b/i.test(String(c.status||''))).length;const pledgedTotal=all.reduce((a,c)=>a+pledged(c),0);
  $('ffwsStats').innerHTML=[['Support cases',all.length],['Open cases',open],['Verified support raised',money(totalRaised)],['Pledges awaiting receipt',money(pledgedTotal)]].map(x=>`<div class="ffws-stat"><span style="font-size:12px;color:#64748b;font-weight:700">${x[0]}</span><b>${x[1]}</b></div>`).join('');
  const list=$('ffwsCaseList');
- if(list)list.innerHTML=all.length?all.map(c=>{const r=raised(c),goal=targetOf(c),pct=Math.min(100,r/goal*100);return `<article style="margin:12px 0;padding:14px;border:1px solid #dbece5;border-radius:12px;background:#fff"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;color:#0f8a66">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div></div><button type="button" class="ffws-btn" onclick="ffWelfareSupportSelectCase('${esc(c.id)}')" style="background:#e6f4ee;color:#075b45">Manage this case</button>${(c.ref==='FW-20261226-2022'||c.ref==='FFW-20261226-2022')?`<a class="ffws-btn" href="https://wa.me/254725979420?text=${encodeURIComponent('Hello Shamim Isiji, this is Future Finders Chama regarding your welfare support application FFW-20261226-2022. We will update you after the Chairlady’s remarks.')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;background:#dcfce7;color:#166534">💬 WhatsApp Shamim</a>`:''}</div><div style="display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:13px"><b>${money(r)} raised</b><b>${money(Math.max(0,goal-r))} remaining</b></div><div class="ffws-progress"><span style="width:${pct}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">Target ${money(goal)} • Pledges awaiting receipt ${money(pledged(c))} • ${c.contributions.length} contribution record(s)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadSupporters('${esc(c.id)}')">Download supporters only (PDF)</button>${c.ref==='FFW-VOL-JACKIE-DAD-2026'?'<button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadJackieReceipt()">Download payment receipt (PDF)</button>':''}</div></article>`}).join(''):'<p style="padding:16px;text-align:center;background:#fff;border:1px dashed #b7d8ca;border-radius:10px;color:#64748b">No support cases have been opened yet. Create the first case above when a member requires support.</p>';
+ if(list)list.innerHTML=all.length?all.map(c=>{const r=raised(c),goal=targetOf(c),pct=Math.min(100,r/goal*100);return `<article style="margin:12px 0;padding:14px;border:1px solid #dbece5;border-radius:12px;background:#fff"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;color:#0f8a66">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div></div><button type="button" class="ffws-btn" onclick="ffWelfareSupportSelectCase('${esc(c.id)}')" style="background:#e6f4ee;color:#075b45">Manage this case</button>${(c.ref==='FW-20261226-2022'||c.ref==='FFW-20261226-2022')?`<a class="ffws-btn" href="https://wa.me/254725979420?text=${encodeURIComponent('Hello Shamim Isiji, this is Future Finders Chama regarding your welfare support application FFW-20261226-2022. We will update you after the Chairlady’s remarks.')}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;background:#dcfce7;color:#166534">💬 WhatsApp Shamim</a>`:''}</div><div style="display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:13px"><b>${c.disbursement?`Payout disbursed ${money(c.disbursement.amount)}`:`${money(r)} raised`}</b><b>${c.disbursement?'Beneficiary paid':`${money(Math.max(0,goal-r))} remaining`}</b></div><div class="ffws-progress"><span style="width:${c.disbursement?100:pct}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">Target ${money(goal)} • Pledges awaiting receipt ${money(pledged(c))} • ${c.contributions.length} contribution record(s)</div>${c.disbursement?`<div style="margin-top:10px;padding:10px;border:1px solid #86efac;border-radius:9px;background:#f0fdf4;color:#14532d;font-size:12px"><b>PAID / DISBURSED: ${money(c.disbursement.amount)}</b><br>${esc(c.disbursement.date)} at ${esc(c.disbursement.time)} EAT • ${esc(c.disbursement.method)} • Ref: ${esc(c.disbursement.reference)}<br>21 savings deductions × KSh 240 = KSh 5,040; all deductions confirmed and outstanding balance KSh 0.</div>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadSupporters('${esc(c.id)}')">Download supporters only (PDF)</button>${c.disbursement?'<button type="button" class="ffws-btn" style="background:#1d4ed8;color:white" onclick="ffWelfareSupportDownloadShamimReceipt()">Download Shamim disbursement receipt (PDF)</button>':''}${c.ref==='FFW-VOL-JACKIE-DAD-2026'?'<button type="button" class="ffws-btn" style="background:#075b45;color:white" onclick="ffWelfareDownloadJackieReceipt()">Download payment receipt (PDF)</button>':''}</div></article>`}).join(''):'<p style="padding:16px;text-align:center;background:#fff;border:1px dashed #b7d8ca;border-radius:10px;color:#64748b">No support cases have been opened yet. Create the first case above when a member requires support.</p>';
  const allocationHost=$('ffwsCaseList');
  const allocationCase=activeCase();
  if(allocationHost&&allocationCase){
@@ -34141,7 +34194,7 @@ function renderAdmin(){
   allocationHost.insertAdjacentHTML('beforeend',`<section style="margin:16px 0;padding:16px;border:2px solid #b8dfcf;border-radius:14px;background:#f0fdf7">
    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0;color:#064e3b">💚 Automatic Saver Contribution Distribution</h3><p style="margin:5px 0;color:#42665a;font-size:12px">The revised KSh 5,000 package is shared across the saver roster for eligible beneficiaries. For beneficiaries below the savings threshold, the same KSh 5,000 target is met through voluntary contributions only. Before any savings deduction, the system checks that each member has enough available savings to cover their full share. Members with insufficient balances are moved to the Welfare Helper Top-up List.</p></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="ffws-btn" onclick="ffWelfareSupportRecalculateShares('${esc(allocationCase.id)}')" style="background:#d1fae5;color:#065f46">↻ Recalculate shares</button><button type="button" class="ffws-btn" onclick="ffWelfareSupportDownloadAllocationPDF('${esc(allocationCase.id)}')" style="background:#075b45;color:#fff">📄 PDF Saver & Top-up List</button></div></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:12px"><b>Allocated: ${money(totals.assigned)}</b><b>Confirmed: ${money(totals.completed)}</b><b>Pending: ${money(totals.pending)}</b></div>
-   <div style="overflow-x:auto;background:#fff;border:1px solid #dbece5;border-radius:10px"><table class="ffws-table"><thead><tr><th>#</th><th>Saving member</th><th>Auto share (editable)</th><th>Method</th><th>Status</th><th>Action</th></tr></thead><tbody>${allocationCase.allocation.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td><input aria-label="Contribution for ${esc(x.name)}" type="number" min="0" step="0.01" value="${Number(x.amount).toFixed(2)}" onchange="ffWelfareSupportSetAllocationAmount('${esc(allocationCase.id)}',${i},this.value)" style="width:105px;padding:7px;border:1px solid #cbd5e1;border-radius:7px"></td><td><select onchange="ffWelfareSupportSetAllocationMethod('${esc(allocationCase.id)}',${i},this.value)" style="max-width:150px;padding:7px;border:1px solid #cbd5e1;border-radius:7px"><option value="Savings deduction" ${x.method!=='Cash / M-Pesa'?'selected':''}>Deduct savings</option><option value="Cash / M-Pesa" ${x.method==='Cash / M-Pesa'?'selected':''}>Cash / M-Pesa</option></select></td><td>${x.status==='Pending'?'<b style="color:#a16207">Pending</b>':x.status==='Top-up Required'?'<b style="color:#b91c1c">Top-up required</b>':x.status==='Deducted'?'<b style="color:#0f766e">Deducted</b>':'<b style="color:#15803d">Received</b>'}</td><td>${x.status==='Pending'?`<button class="ffws-btn" onclick="ffWelfareSupportConfirmAllocation('${esc(allocationCase.id)}',${i})" style="background:#0f8a66;color:#fff">Confirm</button>`:x.status==='Top-up Required'?'<small style="color:#b91c1c;font-weight:700">No savings deduction</small>':'—'}</td></tr>`).join('')}</tbody></table></div>
+   <div style="overflow-x:auto;background:#fff;border:1px solid #dbece5;border-radius:10px"><table class="ffws-table"><thead><tr><th>#</th><th>Saving member</th><th>Auto share (editable)</th><th>Method</th><th>Status</th><th>Action</th></tr></thead><tbody>${allocationCase.allocation.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td><input aria-label="Contribution for ${esc(x.name)}" type="number" min="0" step="0.01" value="${Number(x.amount).toFixed(2)}" onchange="ffWelfareSupportSetAllocationAmount('${esc(allocationCase.id)}',${i},this.value)" style="width:105px;padding:7px;border:1px solid #cbd5e1;border-radius:7px"></td><td><select onchange="ffWelfareSupportSetAllocationMethod('${esc(allocationCase.id)}',${i},this.value)" style="max-width:150px;padding:7px;border:1px solid #cbd5e1;border-radius:7px"><option value="Savings deduction" ${x.method!=='Cash / M-Pesa'?'selected':''}>Deduct savings</option><option value="Cash / M-Pesa" ${x.method==='Cash / M-Pesa'?'selected':''}>Cash / M-Pesa</option></select></td><td>${x.status==='Allocated'?'<b style="color:#1d4ed8">Allocated — deduction unconfirmed</b>':x.status==='Pending'?'<b style="color:#a16207">Pending</b>':x.status==='Top-up Required'?'<b style="color:#b91c1c">Top-up required</b>':x.status==='Deducted'?'<b style="color:#0f766e">Deducted</b>':'<b style="color:#15803d">Received</b>'}</td><td>${x.status==='Allocated'?'<small>Allocation only</small>':x.status==='Pending'?`<button class="ffws-btn" onclick="ffWelfareSupportConfirmAllocation('${esc(allocationCase.id)}',${i})" style="background:#0f8a66;color:#fff">Confirm</button>`:x.status==='Top-up Required'?'<small style="color:#b91c1c;font-weight:700">No savings deduction</small>':'—'}</td></tr>`).join('')}</tbody></table></div>
    <div style="margin-top:18px;padding:14px;background:#fff;border:1px solid #dbece5;border-radius:10px"><h3 style="margin:0 0 5px;color:#075b45">🤝 Welfare Helper & Top-up List</h3><p style="font-size:12px;color:#64748b;margin:0 0 10px">Members whose available savings are below their assigned share are not deducted and are not marked as qualified savings contributors. They appear here with the shortfall and may voluntarily top up by cash/M-Pesa or be helped by willing members. Non-savers may also volunteer.</p>
    ${topUpHelpers.length?`<h4 style="color:#b91c1c;margin:8px 0">Members needing a top-up</h4><div style="overflow-x:auto;margin-bottom:10px"><table class="ffws-table"><thead><tr><th>#</th><th>Member</th><th>Required share</th><th>Available savings</th><th>Shortfall</th><th>Status</th></tr></thead><tbody>${topUpHelpers.map((x,i)=>{const sv=state.savers.find(z=>z.name.toLowerCase()===x.name.toLowerCase());return `<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td>${money(x.requestedShare||x.shortfall||x.amount||0)}</td><td>${money(sv?.balance||0)}</td><td><b>${money(x.shortfall||x.requestedShare||0)}</b></td><td>Not qualified — no deduction</td></tr>`}).join('')}</tbody></table></div>`:'<p style="font-size:12px;color:#166534">All listed saver members currently have enough savings for their assigned share.</p>'}
    ${nons.length?`<div style="overflow-x:auto;margin-bottom:10px"><table class="ffws-table"><thead><tr><th>#</th><th>Non-saver in member register</th><th>Savings</th><th>Participation</th></tr></thead><tbody>${nons.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${money(x.savings)}</td><td>Voluntary only</td></tr>`).join('')}</tbody></table></div>`:'<p style="font-size:12px;color:#64748b">No zero-savings members were identified in the current hardcoded member data. Add willing helpers below when they volunteer.</p>'}
@@ -34209,7 +34262,7 @@ function renderAdmin(){
 function renderMember(){
  const body=$('ffwsMemberViewBody');if(!body)return;
  const cases=state.cases;
- body.innerHTML=`<div style="padding:13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:11px;line-height:1.7;color:#285247"><b>🤝 Welfare Support Packages</b><br>The welfare support target is KSh 5,000 per case. For standard saver-based support, the beneficiary must have at least KSh 1,500 savings. If the beneficiary has less than KSh 1,500 or zero savings, the whole group contributes voluntarily toward the same KSh 5,000 package target. Members may voluntarily contribute any amount toward this target. No compulsory savings deductions are made. For eligible cases, members with insufficient savings or zero savings are not deducted. They are listed as not qualified and may voluntarily help through cash/M-Pesa top-ups. Cash contributions are counted only after Admin confirms receipt.</div>`+(cases.length?cases.map(c=>{const helpers=(c.allocation||[]).filter(x=>x.status==='Top-up Required');return `<article style="margin:13px 0;padding:14px;border:1px solid #dbece5;border-radius:12px"><div style="font-size:11px;color:#0f8a66;font-weight:900">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div><div style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:13px"><b>${money(raised(c))} confirmed</b><b>${money(remaining(c))} to target</b></div><div class="ffws-progress"><span style="width:${Math.min(100,raised(c)/targetOf(c)*100)}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">${c.contributions.filter(x=>x.status!=='Pledged').length} confirmed contribution(s) • Pledges are not included until received.</div>${helpers.length?`<div style="margin-top:12px;padding:10px;border:1px solid #f3c4c4;border-radius:9px;background:#fff7f7"><b style="color:#991b1b">Members requiring voluntary welfare top-up</b><div style="font-size:12px;color:#7f1d1d;margin-top:5px">${helpers.map(x=>`${esc(x.name)} — top-up shortfall ${money(x.shortfall||0)}`).join('<br>')}</div><p style="font-size:11px;color:#7f1d1d;margin:7px 0 0">No savings have been deducted from these members. Helpers may volunteer to cover the shortfall.</p></div>`:''}</article>`}).join(''):'<p style="padding:18px;text-align:center;color:#64748b;border:1px dashed #cce7db;border-radius:10px">There are currently no published open welfare support cases.</p>')+`<div style="padding:14px;background:#fffbeb;border:1px solid #f4d58b;border-radius:11px;margin-top:14px"><b style="color:#854d0e">Would you like to help?</b><p style="font-size:13px;line-height:1.6;color:#854d0e">You can send a voluntary cash/M-Pesa top-up to Admin for an active welfare case. Please contact Admin first so your contribution is assigned to the correct member and recorded properly.</p><button type="button" onclick="ffWelfareSupportWhatsAppHelp()" style="border:0;border-radius:9px;background:#16834b;color:#fff;padding:11px 14px;font-weight:900">💬 Contact Admin to Offer a Top-up</button></div><p style="font-size:10px;color:#94a3b8;line-height:1.5;margin-top:12px">This member view reflects the register stored in this browser. The published website must be updated by Admin for members on other devices to see new records.</p>`;
+ body.innerHTML=`<div style="padding:13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:11px;line-height:1.7;color:#285247"><b>🤝 Welfare Support Packages</b><br>The welfare support target is KSh 5,000 per case. For standard saver-based support, the beneficiary must have at least KSh 1,500 savings. If the beneficiary has less than KSh 1,500 or zero savings, the whole group contributes voluntarily toward the same KSh 5,000 package target. Members may voluntarily contribute any amount toward this target. No compulsory savings deductions are made. For eligible cases, members with insufficient savings or zero savings are not deducted. They are listed as not qualified and may voluntarily help through cash/M-Pesa top-ups. Cash contributions are counted only after Admin confirms receipt.</div>`+(cases.length?cases.map(c=>{const helpers=(c.allocation||[]).filter(x=>x.status==='Top-up Required');return `<article style="margin:13px 0;padding:14px;border:1px solid #dbece5;border-radius:12px"><div style="font-size:11px;color:#0f8a66;font-weight:900">${esc(c.ref)} • ${esc(c.type)}</div><h3 style="margin:4px 0;color:#064e3b">${esc(c.beneficiary)}</h3><div style="font-size:12px;color:#64748b">${esc(c.date)} • ${esc(c.status)}</div><div style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:13px"><b>${c.disbursement?`Payout ${money(c.disbursement.amount)} disbursed`:`${money(raised(c))} confirmed`}</b><b>${c.disbursement?'Beneficiary paid':`${money(remaining(c))} to target`}</b></div><div class="ffws-progress"><span style="width:${c.disbursement?100:Math.min(100,raised(c)/targetOf(c)*100)}%"></span></div><div style="font-size:11px;color:#64748b;margin-top:7px">${c.contributions.filter(x=>x.status!=='Pledged').length} confirmed contribution(s) • Pledges are not included until received.</div>${c.disbursement?`<div style="margin-top:10px;padding:10px;border:1px solid #86efac;border-radius:9px;background:#f0fdf4;color:#14532d;font-size:12px"><b>Welfare payout completed: ${money(c.disbursement.amount)}</b><br>Paid to ${esc(c.disbursement.recipient)} on ${esc(c.disbursement.date)} at ${esc(c.disbursement.time)} EAT via ${esc(c.disbursement.method)}. M-PESA reference: ${esc(c.disbursement.reference)}.<br>The 21-member KSh 240 allocation register is recorded separately; individual savings deductions are not marked as confirmed.</div><button type="button" onclick="ffWelfareSupportDownloadShamimReceipt()" style="margin-top:8px;padding:9px 12px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:800">⬇ Download disbursement receipt (PDF)</button>`:''}${helpers.length?`<div style="margin-top:12px;padding:10px;border:1px solid #f3c4c4;border-radius:9px;background:#fff7f7"><b style="color:#991b1b">Members requiring voluntary welfare top-up</b><div style="font-size:12px;color:#7f1d1d;margin-top:5px">${helpers.map(x=>`${esc(x.name)} — top-up shortfall ${money(x.shortfall||0)}`).join('<br>')}</div><p style="font-size:11px;color:#7f1d1d;margin:7px 0 0">No savings have been deducted from these members. Helpers may volunteer to cover the shortfall.</p></div>`:''}</article>`}).join(''):'<p style="padding:18px;text-align:center;color:#64748b;border:1px dashed #cce7db;border-radius:10px">There are currently no published open welfare support cases.</p>')+`<div style="padding:14px;background:#fffbeb;border:1px solid #f4d58b;border-radius:11px;margin-top:14px"><b style="color:#854d0e">Would you like to help?</b><p style="font-size:13px;line-height:1.6;color:#854d0e">You can send a voluntary cash/M-Pesa top-up to Admin for an active welfare case. Please contact Admin first so your contribution is assigned to the correct member and recorded properly.</p><button type="button" onclick="ffWelfareSupportWhatsAppHelp()" style="border:0;border-radius:9px;background:#16834b;color:#fff;padding:11px 14px;font-weight:900">💬 Contact Admin to Offer a Top-up</button></div><p style="font-size:10px;color:#94a3b8;line-height:1.5;margin-top:12px">This member view reflects the register stored in this browser. The published website must be updated by Admin for members on other devices to see new records.</p>`;
 }
 window.ffWelfareSupportOpenMemberView=function(){const m=$('ffWelfareSupportMemberModal');if(m){renderMember();m.style.display='block';}};
 window.ffWelfareSupportCloseMemberView=function(){const m=$('ffWelfareSupportMemberModal');if(m)m.style.display='none';};
@@ -34260,6 +34313,56 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else{createShell();renderAdmin();}
 window.addEventListener('load',()=>{createShell();renderAdmin();});
 })();
+window.ffWelfareSupportDownloadShamimReceipt=function(){
+ const J=window.jspdf&&window.jspdf.jsPDF;
+ if(!J){alert('The PDF receipt library is not available. Please reload the page and try again.');return;}
+ const doc=new J({orientation:'portrait',unit:'mm',format:'a4'});
+ const navy=[20,48,74],green=[15,118,84],muted=[91,105,120],line=[210,222,230];
+ let y=18;
+ doc.setFillColor(240,253,244);doc.rect(0,0,210,297,'F');
+ doc.setFillColor(...green);doc.rect(0,0,210,43,'F');
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(16);
+ doc.text('FUTURE FINDERS CHAMA',105,17,{align:'center'});
+ doc.setFontSize(11);doc.text('OFFICIAL WELFARE DISBURSEMENT RECEIPT',105,27,{align:'center'});
+ doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Our Identity, Our Strength',105,35,{align:'center'});
+ y=56;doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(12);
+ doc.text('PAYMENT CONFIRMATION',14,y);y+=10;
+ const rows=[
+  ['Receipt reference','FFC-WELFARE-20261229-ULTI884GNC'],
+  ['Beneficiary','SHAMIM ISIJI'],
+  ['Purpose','Birth of a Newborn Baby'],
+  ['Amount disbursed','KSh 5,000.00'],
+  ['Payment date','29 December 2026'],
+  ['Payment time','9:57 AM EAT'],
+  ['Payment method','M-PESA App'],
+  ['M-PESA confirmation','ULTI884GNC'],
+  ['Recipient number','254725***420'],
+  ['Welfare application','FFW-20261226-2022']
+ ];
+ rows.forEach(([k,v])=>{
+  doc.setDrawColor(...line);doc.setFillColor(255,255,255);doc.roundedRect(13,y-5,184,11,1.5,1.5,'FD');
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...muted);doc.text(k,18,y+1.8);
+  doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.text(v,82,y+1.8);
+  y+=13;
+ });
+ y+=6;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...green);doc.text('WELFARE ALLOCATION SUMMARY',14,y);y+=8;
+ const summary=[
+  ['Allocated saver members','21'],
+  ['Allocation per member','KSh 240.00'],
+  ['Total allocated','KSh 5,040.00'],
+  ['Welfare support disbursed','KSh 5,000.00'],
+  ['Transaction charges reserved','KSh 40.00']
+ ];
+ summary.forEach(([k,v])=>{doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...muted);doc.text(k,17,y);doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.text(v,190,y,{align:'right'});y+=7;});
+ y+=7;doc.setDrawColor(...line);doc.line(14,y,196,y);y+=8;
+ doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...navy);doc.text('IMPORTANT ACCOUNTING NOTE',14,y);y+=6;
+ doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...muted);
+ const note='This receipt confirms the KSh 5,000 welfare payout to Shamim Isiji as shown by the M-PESA confirmation reference above. The 21-member register records an allocation of KSh 240 per member (KSh 5,040 total); allocation does not by itself prove that each member’s savings deduction was completed. Individual deduction processing remains separately unconfirmed.';
+ const lines=doc.splitTextToSize(note,180);doc.text(lines,14,y);y+=lines.length*4.2+10;
+ doc.setFont('helvetica','italic');doc.setFontSize(8);doc.text('Issued by Future Finders Chama Leadership • 29 December 2026',105,276,{align:'center'});
+ doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('This receipt is generated from the Chama’s hardcoded welfare record and should be retained with the M-PESA confirmation.',105,283,{align:'center',maxWidth:180});
+ doc.save('Future_Finders_Welfare_Disbursement_Shamim_Isiji_2026-12-29.pdf');
+};
 </script>
 
 <div id="ffMGRReceiptArchiveModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ffMGRReceiptArchiveTitle" onclick="if(event.target===this)ffMGRCloseReceiptArchive()">
@@ -35417,7 +35520,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(app.approvedAmount!=null)row('Approved support amount',money(app.approvedAmount));
     if(app.payoutStatus)row('Payout status',app.payoutStatus);
     if(app.paymentDate)row('Payment date',app.paymentDate);
+    if(app.paymentTime)row('Payment time',app.paymentTime);
+    if(app.paymentMethod)row('Payment method',app.paymentMethod);
     if(app.paymentReference)row('Payment reference',app.paymentReference);
+    if(app.allocatedMembers)row('Allocated saver members',app.allocatedMembers);
+    if(app.allocatedPerMember)row('Allocation per member',money(app.allocatedPerMember));
+    if(app.allocatedTotal)row('Total allocated',money(app.allocatedTotal));
+    if(app.transactionChargesReserved!=null)row('Transaction charges reserved',money(app.transactionChargesReserved));
 
     section('2. APPLICATION PROGRESS & REVIEW HISTORY');
     const history=Array.isArray(app.statusHistory)?app.statusHistory:Array.isArray(app.progressHistory)?app.progressHistory:[];
@@ -35474,9 +35583,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(y>265){d.addPage();y=25;}
     d.setFillColor(239,246,255);d.setDrawColor(147,197,253);d.roundedRect(14,y,182,43,3,3,'FD');
     d.setTextColor(30,64,175);d.setFont('helvetica','bold');d.setFontSize(10.5);
-    d.text('PAYMENT AUTHORISED / AWAITING DISBURSEMENT',19,y+9);
+    d.text(/paid/i.test(String(a.payoutStatus||''))?'PAYMENT COMPLETED / DISBURSED':'PAYMENT AUTHORISED / AWAITING DISBURSEMENT',19,y+9);
     d.setFont('helvetica','normal');d.setFontSize(8.7);d.setTextColor(51,65,85);
-    const msg='This notice confirms that the welfare application has been approved for '+money(a.approvedAmount||0)+'. It does not confirm that funds have already been transferred or received. An official payment acknowledgement/receipt should be issued after the actual disbursement is recorded.';
+    const msg=/paid/i.test(String(a.payoutStatus||''))?'This notice confirms that '+money(a.approvedAmount||0)+' was disbursed to '+String(a.paymentRecipient||a.member||'the beneficiary')+' on '+String(a.paymentDate||'the recorded payment date')+' at '+String(a.paymentTime||'the recorded payment time')+' through '+String(a.paymentMethod||'the recorded payment method')+'. M-PESA confirmation: '+String(a.paymentReference||'not recorded')+'.':'This notice confirms that the welfare application has been approved for '+money(a.approvedAmount||0)+'. It does not confirm that funds have already been transferred or received. An official payment acknowledgement/receipt should be issued after the actual disbursement is recorded.';
     d.text(d.splitTextToSize(msg,170),19,y+17);
     d.save('Future_Finders_Welfare_Payment_Notice_'+String(a.refNo||'Application').replace(/[^A-Za-z0-9_-]/g,'_')+'.pdf');
   };
