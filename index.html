@@ -8335,7 +8335,7 @@ y += 38;
     <summary><span class="ff-menu-icon">💰</span><span>Savings & Contributions</span></summary>
     <div class="ff-menu-items" data-menu="savings">
       <div class="ff-menu-hint">View your savings and contribution options.</div>
-      <button type="button" class="ff-admin-action action-btn" onclick="showSavingsPopup()">💰 Open Savings Dashboard <span id="totalSavings" aria-label="Savings amount hidden">••••••</span></button>
+      <button type="button" class="ff-admin-action action-btn" onclick="showSavingsPopup()">💰 Open Savings Dashboard <span id="totalSavings" aria-label="Select a year to view savings">Select year</span></button>
       <button type="button" class="ff-admin-action action-btn" onclick="showTopSavers()">🥇 View Top Savers List</button>
       <button type="button" class="ff-admin-action action-btn" onclick="openFFDownloads()">🧾 Receipts &amp; Downloads</button>
       <button type="button" class="ff-menu-close" onclick="confirmCloseFFMemberSection(this)">Close section −</button>
@@ -13596,7 +13596,18 @@ calculate2026();
       font-weight:bold;
       letter-spacing:1px;
     ">
-      💰 Savings Dashboard 2026
+      💰 Savings Dashboard
+    </div>
+
+    <!-- YEAR SELECTOR -->
+    <div style="padding:14px 20px 0;background:#fff;">
+      <label for="ffSavingsYearSelect" style="display:block;font-weight:700;color:#24534d;margin-bottom:7px;">📅 Choose savings year</label>
+      <select id="ffSavingsYearSelect" onchange="changeSavingsDashboardYear(this.value)" style="width:100%;padding:12px;border:1px solid #b7d8d1;border-radius:10px;font-size:16px;background:#f7fffd;">
+        <option value="" selected disabled>-- Select a year to view savings --</option>
+        <option value="2025">2025 Savings</option>
+        <option value="2026">2026 Savings</option>
+        <option value="2027">2027 Savings</option>
+      </select>
     </div>
 
     <!-- BODY -->
@@ -13613,11 +13624,9 @@ calculate2026();
         margin-bottom:15px;
         border-left:4px solid #00796b;
       ">
-        <b>📊 Our 2026 Savings Overview</b><br><br>
+        <b id="ffSavingsOverviewHeading">📊 Our 2026 Savings Overview</b><br><br>
 
-        This dashboard shows a clear summary of all members’ savings for the year 2026. 
-        It helps track total contributions, individual progress, and overall group growth. 
-        Stay consistent in saving to maximize rewards, eligibility, and financial benefits by the end of the year.
+        Select 2025, 2026 or 2027 to view that year's recorded monthly savings. The total counts up from the selected year's contribution table.
       </div>
 
       <!-- MAIN SAVINGS DISPLAY -->
@@ -13891,54 +13900,75 @@ window.speechSynthesis.onvoiceschanged = () => {
    SHOW SAVINGS POPUP
 ========================= */
 
+function getSavingsDashboardYearTotal(year) {
+    const tableId = year === "2025" ? "table2025" : year === "2027" ? "table2027" : "table2026";
+    if (year === "2027" && typeof initialize2027Table === "function") initialize2027Table();
+    const table = document.getElementById(tableId);
+    if (!table) return 0;
+    let total = 0;
+    table.querySelectorAll("tbody tr").forEach(row => {
+        const nameCell = row.cells && row.cells[0];
+        if (!nameCell) return;
+        const name = nameCell.textContent.trim();
+        if (!name || /grand total|total|summary/i.test(name)) return;
+        const inputs = Array.from(row.querySelectorAll("input[type='number']"));
+        const firstMonthIndex = year === "2025" ? 0 : 1;
+        total += inputs.slice(firstMonthIndex, firstMonthIndex + 12)
+            .reduce((sum, input) => sum + Math.max(0, Number(input.value) || 0), 0);
+    });
+    return total;
+}
+
+function renderSavingsDashboardYear(year, animate = true) {
+    year = ["2025", "2026", "2027"].includes(String(year)) ? String(year) : "2026";
+    const heading = document.getElementById("ffSavingsOverviewHeading");
+    const popupHeading = document.querySelector("#savingsPopup .popup-content > div");
+    const total = getSavingsDashboardYearTotal(year);
+    if (heading) heading.textContent = "📊 Our " + year + " Savings Overview";
+    if (popupHeading) popupHeading.textContent = "💰 Savings Dashboard " + year;
+    const display = document.getElementById("savingsList");
+    if (display) display.textContent = animate ? "💰 Ksh 0" : "💰 Ksh " + total.toLocaleString("en-KE");
+    if (animate && display) {
+        let current = 0;
+        const step = Math.max(1, Math.ceil(total / 80));
+        const timer = setInterval(() => {
+            current = Math.min(total, current + step);
+            display.textContent = "💰 Ksh " + current.toLocaleString("en-KE");
+            if (current >= total) clearInterval(timer);
+        }, 4000 / 60);
+    }
+    const buttonAmount = document.getElementById("totalSavings");
+    if (buttonAmount) buttonAmount.textContent = "Ksh " + total.toLocaleString("en-KE");
+}
+
+function changeSavingsDashboardYear(year) {
+    renderSavingsDashboardYear(year, true);
+}
+
 function showSavingsPopup() {
     const popup = document.getElementById("savingsPopup");
     if (popup) popup.style.display = "flex";
-
-    // Reveal the savings figure only after the member opens the dashboard.
     window.ffSavingsAmountRevealed = true;
+    const selector = document.getElementById("ffSavingsYearSelect");
+    if (selector) selector.value = "";
+    const heading = document.getElementById("ffSavingsOverviewHeading");
+    const popupHeading = document.querySelector("#savingsPopup .popup-content > div");
+    const display = document.getElementById("savingsList");
     const buttonAmount = document.getElementById("totalSavings");
-    if (buttonAmount) buttonAmount.textContent = "Ksh 0";
-
+    if (heading) heading.textContent = "📊 Select a year to view the savings overview";
+    if (popupHeading) popupHeading.textContent = "💰 Savings Dashboard";
+    if (display) display.textContent = "Choose a savings year above to view the total.";
+    if (buttonAmount) buttonAmount.textContent = "Select year";
     if ("speechSynthesis" in window) {
         speechSynthesis.cancel();
-        const speech = new SpeechSynthesisUtterance(
-            "Dear member, your total group savings are now being displayed."
-        );
+        const speech = new SpeechSynthesisUtterance("Select a year to view the group's savings.");
         speech.rate = 0.95;
         speech.pitch = 1.2;
         speech.volume = 1;
-        const voices = speechSynthesis.getVoices();
-        speech.voice =
-            voices.find(v => v.name.includes("Female")) ||
-            voices.find(v => v.name.includes("Jenny")) ||
-            voices.find(v => v.name.includes("Zira")) ||
-            voices.find(v => v.name.includes("Samantha")) ||
-            voices.find(v => v.name.includes("Moira")) ||
-            voices.find(v => v.name.includes("Tessa")) ||
-            voices[0];
         speechSynthesis.speak(speech);
     }
-
-    moneyBoom();
-    const total = 194846;
-    animateSavings(total);
-
-    // Count the amount on the menu button as well.
-    let current = 0;
-    const step = Math.max(1, Math.ceil(total / 80));
-    const displayDuration = 4000;
-    const timer = setInterval(() => {
-        current = Math.min(total, current + step);
-        if (buttonAmount) buttonAmount.textContent = "Ksh " + current.toLocaleString();
-        if (current >= total) clearInterval(timer);
-    }, displayDuration / 60);
+    if (typeof moneyBoom === "function") moneyBoom();
 }
-
-
-/* =========================
-   MONEY EXPLOSION
-========================= */
 
 function moneyBoom(){
 
@@ -30988,7 +31018,7 @@ img{max-width:100%;height:auto}
 const STORE='ffMerryGoRoundTracker_v1';
 const WEEKLY=['Faith','George','Julius Kebaso','Boniface','Shalik','Kepha','Japheth','Nyarangi','Edinah Nancy','Hannah','Benard','Japheth Muli 2','Esther Obegi','Julias 2','Defters','Damian','Tess','Sarah','Vannessa','Kamash','Kerubo'];
 // Display names for the weekly register; internal short keys remain unchanged so existing payment history and receipts continue to work.
-const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Benard':'Bernard Nyatuka','Julias':'Julius Kebaso','Julias 2':'Julius Kebaso 2','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japheth Muli','Japheth Muli 2':'Japheth Muli 2','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vanessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
+const WEEKLY_DISPLAY_NAMES={'Faith':'Faith Mokogi','Benard':'Benard Nyatuka','Julias':'Julius Kebaso','Julias 2':'Julius Kebaso 2','Tess':'Teleza Ayilo','Boniface':'Boniface Chelluget','Shalik':'Shalik Shiverenge','Kepha':'Kepha Momanyi','Japheth':'Japheth Muli','Japheth Muli 2':'Japheth Muli 2','Nyarangi':'Jackie Nyarangi','Edinah Nancy':'Edinah Nancy','Esther Obegi':'Esther Obegi','Damian':'Damian Onyango','Sarah':'Sarah Moraa','Vannessa':'Vanessa Muhonja','Kamash':'Simba Kamash','Kerubo':'Lilian Kerubo'};
 const weeklyDisplayName=name=>WEEKLY_DISPLAY_NAMES[name]||name;
 // Confirmed Monthly Chama roster. The numbered entries distinguish members holding two slots; serial numbers are NOT payout-order assignments.
 const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chelluget 2','Joel Egesa 1','Joel Egesa 2','Shalik Shiverenge 1','Shalik Shiverenge 2','Simba Kamash','Julius Kebaso','Julius Kebaso 2','Kepha Momanyi','Faith Mokogi','Claudia Moraa','Elizabeth Shiundu','Nelly Karimi','Canzedena Anyango','Japheth Muli','Purity Momanyi','Boaz Kokonya','Sarah Moraa','Teleza Ayilo','Shamim Isiji','Edinah Nancy','Brigit Kadunyi','Esther Obegi'];
@@ -31000,6 +31030,20 @@ const MONTHLY_PARTICIPANTS=['Devis Mokaya','Boniface Chelluget 1','Boniface Chel
 // Keep issued receipt IDs unchanged. Corrections should be added as audited entries.
 // Existing browser balances and payout history remain in the same localStorage store.
 const FF_MGR_LEDGER = [
+  {
+    "id": "FFC-MGR-C-W-20270103-BENARDNYATUKA",
+    "member": "Benard",
+    "cycle": "2027-01-03",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "receivedAt": "2026-12-29T13:39:00+03:00",
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
   {
     "id": "FFC-MGR-C-W-20261210-BONIFACE",
     "member": "BONIFACE",
