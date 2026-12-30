@@ -34362,8 +34362,7 @@ function createShell(){
  if(supportMenu&&!$('ffwsMemberOpenBtn')){
  const close=supportMenu.querySelector('.ff-menu-close');
  const html=`<button id="ffwsMemberOpenBtn" type="button" class="ff-admin-action action-btn" onclick="ffWelfareSupportOpenMemberView()" style="background:#0f766e;color:#fff">🤝 View Welfare Support Register / Offer Help</button>
- <button id="ffToggleMySavingsSummaryBtn" type="button" class="ff-admin-action action-btn" aria-expanded="false" aria-controls="ffMySavingsSummaryHost" onclick="ffWelfareToggleMySavingsSummary()" style="background:#eff6ff;color:#1e40af;border:1px solid #93c5fd">💳 My Savings Deduction Summary <span style="float:right">＋</span></button>
- <div id="ffMySavingsSummaryHost" style="display:none;margin:8px 0;padding:12px;border:1px solid #bfdbfe;border-radius:10px;background:#fff" aria-hidden="true"></div>`;
+ <button id="ffFreshMemberWelfareStatementBtn" type="button" class="ff-admin-action action-btn" aria-expanded="false" aria-haspopup="dialog" onclick="ffFreshOpenMemberWelfareStatement()" style="background:#eff6ff;color:#1e40af;border:1px solid #93c5fd">💳 My Savings &amp; Welfare Statement <span style="float:right">＋</span></button>`;
  if(close)close.insertAdjacentHTML('beforebegin',html);else supportMenu.insertAdjacentHTML('beforeend',html);
  }
  if(!$('ffWelfareSupportMemberModal')){
@@ -34636,13 +34635,13 @@ window.ffWelfareToggleMySavingsSummary=function(){
   modal.querySelector('#ffSavingsTabDed').onclick=function(){modal.querySelector('#ffSavingsDedPanel').style.display='block';modal.querySelector('#ffSavingsVolPanel').style.display='none';this.style.background='#087f5b';this.style.color='#fff';modal.querySelector('#ffSavingsTabVol').style.background='#e5eee9';modal.querySelector('#ffSavingsTabVol').style.color='#075b45';};
   modal.querySelector('#ffSavingsTabVol').onclick=function(){modal.querySelector('#ffSavingsDedPanel').style.display='none';modal.querySelector('#ffSavingsVolPanel').style.display='block';this.style.background='#087f5b';this.style.color='#fff';modal.querySelector('#ffSavingsTabDed').style.background='#e5eee9';modal.querySelector('#ffSavingsTabDed').style.color='#075b45';};
  }catch(err){console.error('Personal welfare dashboard failed:',err);body.innerHTML='<div style="padding:14px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:10px"><b>Dashboard loading error:</b> '+String(err&&err.message||err)+'</div>';}
- button.setAttribute('aria-expanded','true');button.innerHTML='💳 My Savings Deduction Summary <span style="float:right">−</span>';
+ button.setAttribute('aria-expanded','true');button.innerHTML='💳 My Savings & Welfare Statement <span style="float:right">−</span>';
 };
 window.ffWelfareCloseMySavingsSummary=function(){
  const host=document.getElementById('ffMySavingsSummaryHost'),button=document.getElementById('ffToggleMySavingsSummaryBtn'),modal=document.getElementById('ffMySavingsSummaryModal');
  if(host){host.style.display='none';host.setAttribute('aria-hidden','true');}
  if(modal)modal.style.display='none';
- if(button){button.setAttribute('aria-expanded','false');button.innerHTML='💳 My Savings Deduction Summary <span style="float:right">＋</span>';button.focus();}
+ if(button){button.setAttribute('aria-expanded','false');button.innerHTML='💳 My Savings & Welfare Statement <span style="float:right">＋</span>';button.focus();}
  document.body.style.overflow='';
 };
 document.addEventListener('keydown',function(event){if(event.key==='Escape'){const modal=document.getElementById('ffMySavingsSummaryModal');if(modal&&modal.style.display!=='none')window.ffWelfareCloseMySavingsSummary();}});
@@ -35985,73 +35984,155 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   };
 })();
 </script>
-<script id="ff-welfare-personal-statement-renderer-fix-v2">
-/* Independent, defensive renderer for the member's personal welfare statement.
-   It deliberately runs after the welfare register scripts so a partial/failed
-   earlier renderer cannot leave the modal header with an empty body. */
+<script id="ff-member-welfare-statement-fresh-v1">
+/* Fresh, isolated member statement. Uses new DOM IDs and a new entry point so
+   stale legacy modal instances and handlers cannot intercept this view. */
 (function(){
  'use strict';
  const norm=v=>String(v??'').replace(/\s*(view[- ]?only|read[- ]?only|locked)\s*[🔒🔐]*/ig,'').replace(/[🔒🔐]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const aliases={bonifacekaiserchelluget:'bonifacechelluget',faithkwambokamokogi:'faithmokogi',onyangodamian:'damianonyango',damianonyango:'damianonyango'};
- const canonical=v=>aliases[norm(v)]||norm(v);
+ const canon=v=>aliases[norm(v)]||norm(v);
  const esc=v=>String(v??'Not recorded').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const money=v=>'KSh '+Number(v||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
- const getMember=()=>{
+ const money=v=>'KSh '+Number(v||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+ function memberName(){
   let v='';
   try{if(typeof loggedInUser!=='undefined'&&loggedInUser)v=String(loggedInUser);}catch(e){}
-  if(!v){const el=document.getElementById('memberDisplay');v=el?el.textContent:'';}
+  if(!v&&window.loggedInUser)v=String(window.loggedInUser);
+  if(!v){const el=document.getElementById('memberDisplay');if(el)v=el.textContent||'';}
+  if(!v){const el=document.querySelector('[data-logged-in-member], [data-member-name]');if(el)v=el.getAttribute('data-logged-in-member')||el.getAttribute('data-member-name')||el.textContent||'';}
   return String(v||'').replace(/\s*(view[- ]?only|read[- ]?only|locked)\s*[🔒🔐]*/ig,'').replace(/[🔒🔐]/g,'').trim();
- };
- const matching=(candidate,member)=>{
-  const a=canonical(candidate),b=canonical(member);
-  return !!a&&!!b&&(a===b || (a.length>=8&&b.length>=8&&(a.includes(b)||b.includes(a))));
- };
- function build(){
-  const member=getMember();
-  const records=Array.isArray(window.FF_WELFARE_RECORDS)?window.FF_WELFARE_RECORDS:[];
-  const shared=window.FF_WELFARE_SUPPORT_STATE||{};
-  const localCases=Array.isArray(shared.cases)?shared.cases:[];
-  const published=Array.isArray(window.FF_WELFARE_SUPPORT_PUBLISHED_CASES)?window.FF_WELFARE_SUPPORT_PUBLISHED_CASES:[];
-  const deductions=[];
-  records.forEach(r=>(Array.isArray(r.allocationRegister)?r.allocationRegister:[]).forEach(x=>{
-   if(matching(x.member,member))deductions.push({record:r,item:x});
-  }));
-  localCases.forEach(r=>(Array.isArray(r.contributions)?r.contributions:[]).forEach(x=>{
-   if(matching(x.name,member)&&(/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''))))deductions.push({record:r,item:x});
-  }));
-  (Array.isArray(shared.generalWelfareContributions)?shared.generalWelfareContributions:[]).forEach(x=>{
-   if(matching(x.name,member)&&(/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''))))deductions.push({record:{type:'General welfare fund',beneficiary:'General Welfare Fund'},item:x});
-  });
-  const voluntary=[],seen=new Set();
-  const addVoluntary=(r,x)=>{
-   if(!matching(x.name,member))return;
-   if(/savings deduction/i.test(String(x.method||''))||/deducted/i.test(String(x.status||''))&&x.allocation===true)return;
-   const id=[r.ref||r.id||'',canonical(x.name),Number(x.amount||0),x.date||''].join('|');
-   if(seen.has(id))return;seen.add(id);voluntary.push({record:r,item:x});
-  };
-  published.forEach(r=>(Array.isArray(r.contributions)?r.contributions:[]).forEach(x=>addVoluntary(r,x)));
-  localCases.forEach(r=>{
-   (Array.isArray(r.contributions)?r.contributions:[]).forEach(x=>addVoluntary(r,x));
-   (Array.isArray(r.topUps)?r.topUps:[]).forEach(x=>addVoluntary(r,x));
-  });
-  const dTotal=deductions.reduce((a,z)=>a+Number(z.item.amount||0),0);
-  const vTotal=voluntary.reduce((a,z)=>a+(/pledged|pending|awaiting/i.test(String(z.item.status||''))?0:Number(z.item.amount||0)),0);
-  const dHtml=deductions.length?deductions.map(({record:r,item:x})=>`<article style="padding:13px;margin:9px 0;border:1px solid #cfe4da;border-radius:11px;background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.welfareType||r.type||'Welfare support')}</b><strong style="color:#087f5b">${money(x.amount)}</strong></div><p style="margin:6px 0;color:#334155;font-size:13px"><b>Beneficiary:</b> ${esc(r.member||r.beneficiary||'Not recorded')}<br><b>Date deducted:</b> ${esc(x.deductedDate||x.date||r.deductionsConfirmedDate||'Date not recorded')}<br><b>Status:</b> ${esc(x.status||'Deducted — confirmed')}<br><b>Reference:</b> ${esc(r.refNo||r.ref||r.id||x.reference||'Not recorded')}</p></article>`).join(''):`<p style="padding:14px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px">No savings deductions have been recorded under ${esc(member)}.</p>`;
-  const vHtml=voluntary.length?voluntary.map(({record:r,item:x})=>`<article style="padding:13px;margin:9px 0;border:1px solid #cfe4da;border-radius:11px;background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.type||r.welfareType||'Voluntary welfare support')} — ${esc(r.beneficiary||'Beneficiary not recorded')}</b><strong style="color:#087f5b">${money(x.amount)}</strong></div><p style="margin:6px 0;color:#334155;font-size:13px"><b>Date received:</b> ${esc(x.date||r.date||'Date not recorded')}<br><b>Method:</b> ${esc(x.method||'Not recorded')}<br><b>Status:</b> ${esc(x.status||'Received')}${x.reference?'<br><b>Reference:</b> '+esc(x.reference):''}</p>${/pledged|pending|awaiting/i.test(String(x.status||''))?'<small style="color:#92400e">Pending — excluded from received total.</small>':''}</article>`).join(''):`<p style="padding:14px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px">No itemized voluntary contributions were found under ${esc(member)}.</p>`;
-  return `<section style="color:#173f35"><div style="padding:12px;margin-bottom:12px;background:#f0fdf7;border:1px solid #cce7db;border-radius:10px;font-size:13px;line-height:1.5">This statement shows welfare savings deductions and voluntary welfare support recorded under your matching member name. Pending pledges are listed separately and are not counted as received.</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px"><div style="padding:14px;background:#effaf4;border:1px solid #cde8d9;border-radius:12px"><small>Savings deducted</small><div style="font-size:24px;font-weight:900;color:#075b45">${money(dTotal)}</div><small>${deductions.length} record(s)</small></div><div style="padding:14px;background:#effaf4;border:1px solid #cde8d9;border-radius:12px"><small>Voluntary support received</small><div style="font-size:24px;font-weight:900;color:#075b45">${money(vTotal)}</div><small>${voluntary.filter(z=>!/pledged|pending|awaiting/i.test(String(z.item.status||''))).length} confirmed record(s)</small></div></div><h3 style="margin:12px 0 6px;color:#075b45">💳 Savings deductions</h3>${dHtml}<h3 style="margin:18px 0 6px;color:#075b45">🤝 Voluntary welfare support</h3>${vHtml}</section>`;
  }
- window.ffWelfareToggleMySavingsSummary=function(){
-  let modal=document.getElementById('ffMySavingsSummaryModal');
-  if(modal&&modal.style.display==='block'){modal.style.display='none';document.body.style.overflow='';return;}
-  if(!modal){modal=document.createElement('div');modal.id='ffMySavingsSummaryModal';modal.style.cssText='display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.78);padding:14px;overflow:auto;box-sizing:border-box';document.body.appendChild(modal);}
-  const member=getMember();
-  modal.innerHTML=`<div style="max-width:980px;margin:2vh auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.35)"><header style="padding:16px 19px;background:linear-gradient(120deg,#064e3b,#0f9f6e,#0e7490);color:white;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><small style="font-weight:900;letter-spacing:1px">FUTURE FINDERS • MEMBER SUPPORT</small><h2 style="margin:4px 0;color:white">💳 My Savings & Welfare Contributions</h2><div style="font-size:12px">Personal statement for ${esc(member||'Member')}</div></div><button type="button" id="ffWelfareStatementClose" style="background:#fff;color:#075b45;border:0;border-radius:9px;padding:9px 13px;font-weight:900">✕ Close</button></header><main id="ffMySavingsSummaryBody" style="padding:17px;min-height:160px"></main></div>`;
-  const body=modal.querySelector('#ffMySavingsSummaryBody');
-  try{body.innerHTML=build();}catch(err){body.innerHTML=`<div style="padding:14px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:10px"><b>Unable to load this statement.</b><br>${esc(err&&err.message||err)}<br>Please contact the administrator.</div>`;}
-  modal.querySelector('#ffWelfareStatementClose').onclick=()=>{modal.style.display='none';document.body.style.overflow='';};
-  modal.style.display='block';document.body.style.overflow='hidden';
+ function matches(a,b){const x=canon(a),y=canon(b);return !!x&&!!y&&(x===y||(x.length>=8&&y.length>=8&&(x.includes(y)||y.includes(x))));}
+ function readRecords(){
+  const state=window.FF_WELFARE_SUPPORT_STATE||{};
+  const official=Array.isArray(window.FF_WELFARE_RECORDS)?window.FF_WELFARE_RECORDS:[];
+  const cases=Array.isArray(state.cases)?state.cases:[];
+  const published=Array.isArray(window.FF_WELFARE_SUPPORT_PUBLISHED_CASES)?window.FF_WELFARE_SUPPORT_PUBLISHED_CASES:[];
+  const deductions=[],voluntary=[],dedSeen=new Set(),volSeen=new Set();
+  const addDed=(record,item)=>{
+   const k=[record.ref||record.refNo||record.id||'',canon(item.member||item.name),Number(item.amount||0),item.deductedDate||item.date||''].join('|');
+   if(dedSeen.has(k))return;dedSeen.add(k);deductions.push({record,item});
+  };
+  const addVol=(record,item)=>{
+   if(/savings deduction/i.test(String(item.method||''))||(/deduct/i.test(String(item.status||''))&&item.allocation===true))return;
+   const k=[record.ref||record.refNo||record.id||'',canon(item.name),Number(item.amount||0),item.date||''].join('|');
+   if(volSeen.has(k))return;volSeen.add(k);voluntary.push({record,item});
+  };
+  official.forEach(r=>(Array.isArray(r.allocationRegister)?r.allocationRegister:[]).forEach(x=>{if(matches(x.member,memberName()))addDed(r,x);}));
+  cases.forEach(r=>(Array.isArray(r.contributions)?r.contributions:[]).forEach(x=>{if(matches(x.name,memberName())&&(/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''))))addDed(r,x);}));
+  (Array.isArray(state.generalWelfareContributions)?state.generalWelfareContributions:[]).forEach(x=>{if(matches(x.name,memberName())&&(/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''))))addDed({type:'General welfare fund',beneficiary:'General Welfare Fund'},x);});
+  published.forEach(r=>(Array.isArray(r.contributions)?r.contributions:[]).forEach(x=>{if(matches(x.name,memberName()))addVol(r,x);}));
+  cases.forEach(r=>{
+   (Array.isArray(r.contributions)?r.contributions:[]).forEach(x=>{if(matches(x.name,memberName())&&!(/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''))))addVol(r,x);});
+   (Array.isArray(r.topUps)?r.topUps:[]).forEach(x=>{if(matches(x.name,memberName()))addVol(r,x);});
+  });
+  return {deductions,voluntary};
+ }
+ function render(){
+  const member=memberName();
+  if(!member)return '<div style="padding:16px;border:1px solid #fcd34d;background:#fffbeb;border-radius:12px;color:#92400e"><b>Member account not identified.</b><p style="margin:6px 0 0">Please sign out and sign in again, then reopen this statement. The page could not identify the active member name.</p></div>';
+  const {deductions,voluntary}=readRecords();
+  const received=voluntary.filter(z=>!/pledged|pending|awaiting/i.test(String(z.item.status||'')));
+  const pending=voluntary.filter(z=>/pledged|pending|awaiting/i.test(String(z.item.status||'')));
+  const dTotal=deductions.reduce((n,z)=>n+Number(z.item.amount||0),0);
+  const vTotal=received.reduce((n,z)=>n+Number(z.item.amount||0),0);
+  const card=(label,amount,count)=>`<div style="padding:14px;border:1px solid #cde8d9;background:#effaf4;border-radius:12px"><div style="font-size:12px;color:#42675a">${label}</div><div style="font-size:24px;font-weight:900;color:#075b45;margin:4px 0">${money(amount)}</div><small style="color:#64748b">${count} record(s)</small></div>`;
+  const dRows=deductions.length?deductions.map(({record:r,item:x})=>`<article style="padding:13px;margin:9px 0;border:1px solid #cfe4da;border-radius:11px;background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.welfareType||r.type||'Welfare support')}</b><strong style="color:#087f5b">${money(x.amount)}</strong></div><div style="margin-top:7px;font-size:13px;line-height:1.7;color:#334155"><b>Beneficiary:</b> ${esc(r.member||r.beneficiary||'Not recorded')}<br><b>Date:</b> ${esc(x.deductedDate||x.date||r.deductionsConfirmedDate||'Date not recorded')}<br><b>Status:</b> ${esc(x.status||'Deducted / confirmed')}<br><b>Reference:</b> ${esc(r.refNo||r.ref||r.id||x.reference||'Not recorded')}</div></article>`).join(''):'<p style="padding:13px;border:1px dashed #94a3b8;border-radius:10px;background:#f8fafc">No savings deductions are currently recorded under your matching member name.</p>';
+  const vRows=received.length?received.map(({record:r,item:x})=>`<article style="padding:13px;margin:9px 0;border:1px solid #cfe4da;border-radius:11px;background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(r.type||r.welfareType||'Voluntary welfare support')} — ${esc(r.beneficiary||r.member||'Beneficiary not recorded')}</b><strong style="color:#087f5b">${money(x.amount)}</strong></div><div style="margin-top:7px;font-size:13px;line-height:1.7;color:#334155"><b>Date:</b> ${esc(x.date||r.date||'Date not recorded')}<br><b>Method:</b> ${esc(x.method||'Not recorded')}<br><b>Status:</b> ${esc(x.status||'Received')}${x.reference?'<br><b>Reference:</b> '+esc(x.reference):''}</div></article>`).join(''):'<p style="padding:13px;border:1px dashed #94a3b8;border-radius:10px;background:#f8fafc">No confirmed voluntary welfare contributions are currently recorded under your matching member name.</p>';
+  const pRows=pending.length?`<h3 style="margin:18px 0 7px;color:#92400e">Pending / pledged voluntary support</h3>`+pending.map(({record:r,item:x})=>`<article style="padding:12px;margin:8px 0;border:1px solid #f3d49b;border-radius:10px;background:#fffbeb"><b>${esc(r.type||'Welfare support')} — ${esc(r.beneficiary||'Beneficiary not recorded')}</b><div style="margin-top:5px;font-size:13px;line-height:1.6">${money(x.amount)} · ${esc(x.status||'Pending')} · ${esc(x.date||r.date||'Date not recorded')}</div></article>`).join(''):'';
+  return `<section style="color:#173f35"><p style="padding:12px;background:#f0fdf7;border:1px solid #cce7db;border-radius:10px;font-size:13px;line-height:1.6;margin:0 0 14px">Personal statement for <b>${esc(member)}</b>. This view shows matching welfare savings deductions and voluntary support amounts recorded in the published and available welfare registers. Pending pledges are kept separate from confirmed receipts.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:16px">${card('Savings deducted',dTotal,deductions.length)}${card('Voluntary support received',vTotal,received.length)}</div><h3 style="margin:12px 0 6px;color:#075b45">💳 Savings deductions</h3>${dRows}<h3 style="margin:18px 0 6px;color:#075b45">🤝 Voluntary welfare support</h3>${vRows}${pRows}<p style="margin:14px 0 0;font-size:11px;color:#64748b">Only records available in the website's published or current welfare data are displayed. Contact Admin if a confirmed payment is missing.</p></section>`;
+ }
+ window.ffFreshCloseMemberWelfareStatement=function(){const m=document.getElementById('ffFreshMemberWelfareStatementModal');if(m)m.remove();document.body.style.overflow='';const b=document.getElementById('ffFreshMemberWelfareStatementBtn');if(b){b.setAttribute('aria-expanded','false');b.innerHTML='💳 My Savings &amp; Welfare Statement <span style="float:right">＋</span>';}};
+ window.ffFreshOpenMemberWelfareStatement=function(){
+  const old=document.getElementById('ffFreshMemberWelfareStatementModal');if(old)old.remove();
+  const modal=document.createElement('div');modal.id='ffFreshMemberWelfareStatementModal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.78);padding:14px;overflow:auto;box-sizing:border-box';
+  modal.innerHTML=`<div style="max-width:980px;margin:2vh auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 22px 70px rgba(0,0,0,.35)"><header style="padding:18px 20px;background:linear-gradient(120deg,#064e3b,#0f9f6e,#0e7490);color:white;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><small style="font-weight:900;letter-spacing:1px">FUTURE FINDERS • MEMBER SUPPORT</small><h2 style="margin:5px 0;color:white">💳 My Savings &amp; Welfare Contributions</h2><div style="font-size:12px">Personal member statement</div></div><button type="button" id="ffFreshStatementClose" style="background:#fff;color:#075b45;border:0;border-radius:9px;padding:9px 13px;font-weight:900">✕ Close</button></header><main id="ffFreshStatementBody" style="padding:17px;min-height:160px"><p style="color:#64748b">Preparing your personal statement…</p></main></div>`;
+  document.body.appendChild(modal);document.body.style.overflow='hidden';
+  const body=modal.querySelector('#ffFreshStatementBody');
+  try{body.innerHTML=render();}catch(e){body.innerHTML=`<div style="padding:14px;border:1px solid #fecaca;background:#fff1f2;border-radius:10px;color:#991b1b"><b>Unable to load the statement.</b><br>${esc(e&&e.message||e)}<br>Please contact Admin.</div>`;}
+  modal.querySelector('#ffFreshStatementClose').addEventListener('click',window.ffFreshCloseMemberWelfareStatement);
+  modal.addEventListener('click',e=>{if(e.target===modal)window.ffFreshCloseMemberWelfareStatement();});
+  const b=document.getElementById('ffFreshMemberWelfareStatementBtn');if(b){b.setAttribute('aria-expanded','true');b.innerHTML='💳 My Savings &amp; Welfare Statement <span style="float:right">−</span>';}
  };
- window.ffWelfareCloseMySavingsSummary=function(){const m=document.getElementById('ffMySavingsSummaryModal');if(m)m.style.display='none';document.body.style.overflow='';};
- document.addEventListener('keydown',e=>{if(e.key==='Escape')window.ffWelfareCloseMySavingsSummary();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ffFreshMemberWelfareStatementModal'))window.ffFreshCloseMemberWelfareStatement();});
+})();
+</script>
+\n<script id="ff-member-welfare-statement-renderer-final-v2">
+/* Final visible renderer: independent of the earlier modal body and its CSS. */
+(function(){
+ 'use strict';
+ const clean=v=>String(v??'').replace(/[🔒🔐]/g,'').replace(/\s*(view[- ]?only|read[- ]?only|locked)\s*/ig,'').trim();
+ const key=v=>clean(v).toLowerCase().replace(/[^a-z0-9]/g,'');
+ const esc=v=>String(v??'Not recorded').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cash=v=>'KSh '+(Number(v)||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+ function activeMember(){
+  let n=''; try{ if(typeof loggedInUser!=='undefined'&&loggedInUser)n=clean(loggedInUser); }catch(e){}
+  if(!n && window.loggedInUser)n=clean(window.loggedInUser);
+  if(!n)n=clean(document.getElementById('memberDisplay')?.textContent||'');
+  return n;
+ }
+ function same(a,b){const x=key(a),y=key(b);return !!x&&!!y&&(x===y||(x.length>7&&y.length>7&&(x.includes(y)||y.includes(x))));}
+ function records(member){
+  const state=window.FF_WELFARE_SUPPORT_STATE||{};
+  const sources=[...(Array.isArray(window.FF_WELFARE_RECORDS)?window.FF_WELFARE_RECORDS:[]),...(Array.isArray(state.cases)?state.cases:[]),...(Array.isArray(window.FF_WELFARE_SUPPORT_PUBLISHED_CASES)?window.FF_WELFARE_SUPPORT_PUBLISHED_CASES:[])];
+  const deductions=[],voluntary=[],seenD=new Set(),seenV=new Set();
+  // De-duplicate identical welfare transactions across published sources.
+  // FFW-... and FW-... are aliases for the same Shamim Isiji case.
+  const normalDate=v=>{
+   const s=String(v??'').trim();
+   if(!s)return '';
+   const parsed=new Date(s);
+   if(!Number.isNaN(parsed.getTime()))return parsed.getFullYear()+'-'+String(parsed.getMonth()+1).padStart(2,'0')+'-'+String(parsed.getDate()).padStart(2,'0');
+   return key(s);
+  };
+  const add=(out,seen,r,x,kind)=>{
+   const rawRef=String(r.refNo||r.ref||r.id||x.reference||'').trim().toUpperCase();
+   const canonicalRef=rawRef.replace(/^FFW-/,'FW-');
+   const beneficiary=key(r.beneficiary||r.member||r.name||'');
+   const contributor=key(x.name||x.member||'');
+   const amount=(Number(x.amount)||0).toFixed(2);
+   const date=normalDate(x.deductedDate||x.date||r.deductionsConfirmedDate||r.date||'');
+   const purpose=key(r.purpose||r.reason||r.supportPurpose||r.title||r.type||'');
+   // Different date formats (e.g. 2026-12-17 and 17 December 2026)
+   // resolve to one date, so the same published contribution is shown once.
+   const id=[canonicalRef,beneficiary,contributor,amount,date,purpose,kind].join('|');
+   if(!seen.has(id)){seen.add(id);out.push({r,x});}
+  };
+  sources.forEach(r=>{
+   const allocations=Array.isArray(r.allocationRegister)?r.allocationRegister:[];
+   allocations.forEach(x=>{if(same(x.member||x.name,member))add(deductions,seenD,r,x,'deduction');});
+   const contributions=Array.isArray(r.contributions)?r.contributions:[];
+   contributions.forEach(x=>{if(!same(x.name||x.member,member))return;const isDed=/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''));if(isDed)add(deductions,seenD,r,x,'deduction');else add(voluntary,seenV,r,x,'voluntary');});
+   (Array.isArray(r.topUps)?r.topUps:[]).forEach(x=>{if(same(x.name||x.member,member))add(voluntary,seenV,r,x,'voluntary');});
+  });
+  (Array.isArray(state.generalWelfareContributions)?state.generalWelfareContributions:[]).forEach(x=>{if(same(x.name||x.member,member)&&(/deduct/i.test(String(x.status||''))||/savings deduction/i.test(String(x.method||''))))add(deductions,seenD,{type:'General welfare fund',beneficiary:'General Welfare Fund'},x,'deduction');});
+  return {deductions,voluntary};
+ }
+ function renderInto(body){
+  const member=activeMember();
+  if(!member){body.innerHTML='<div style="padding:16px;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;color:#78350f"><b>Member account not identified.</b><p>Please sign out and sign in again, then reopen this statement.</p></div>';return;}
+  const data=records(member),received=data.voluntary.filter(z=>!/pledged|pending|awaiting/i.test(String(z.x.status||''))),pending=data.voluntary.filter(z=>/pledged|pending|awaiting/i.test(String(z.x.status||'')));
+  const dt=data.deductions.reduce((a,z)=>a+(Number(z.x.amount)||0),0),vt=received.reduce((a,z)=>a+(Number(z.x.amount)||0),0);
+  const summary=(label,val,count)=>`<div style="padding:14px;border:1px solid #cfe4d8;background:#f0faf4;border-radius:11px"><div style="font-size:12px;color:#46675a">${label}</div><div style="font-size:24px;font-weight:900;color:#075b45;margin:5px 0">${cash(val)}</div><small>${count} record(s)</small></div>`;
+  const deductionRows=data.deductions.length?data.deductions.map(({r,x})=>`<article style="padding:12px;margin:8px 0;border:1px solid #d8e7df;border-radius:10px;background:#fff"><b>${esc(r.welfareType||r.type||'Welfare support')}</b> <strong style="float:right;color:#087f5b">${cash(x.amount)}</strong><div style="font-size:13px;line-height:1.7;margin-top:7px"><b>Beneficiary:</b> ${esc(r.member||r.beneficiary||'Not recorded')}<br><b>Date:</b> ${esc(x.deductedDate||x.date||r.deductionsConfirmedDate||'Not recorded')}<br><b>Status:</b> ${esc(x.status||'Confirmed deduction')}<br><b>Reference:</b> ${esc(r.refNo||r.ref||r.id||x.reference||'Not recorded')}</div></article>`).join(''):'<p style="padding:12px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px">No matching savings deductions were found.</p>';
+  const voluntaryRows=received.length?received.map(({r,x})=>`<article style="padding:12px;margin:8px 0;border:1px solid #d8e7df;border-radius:10px;background:#fff"><b>${esc(r.type||r.welfareType||'Voluntary welfare support')}</b> <strong style="float:right;color:#087f5b">${cash(x.amount)}</strong><div style="font-size:13px;line-height:1.7;margin-top:7px"><b>Beneficiary:</b> ${esc(r.beneficiary||r.member||'Not recorded')}<br><b>Date:</b> ${esc(x.date||r.date||'Not recorded')}<br><b>Method:</b> ${esc(x.method||'Not recorded')}<br><b>Status:</b> ${esc(x.status||'Received')}${x.reference?'<br><b>Reference:</b> '+esc(x.reference):''}</div></article>`).join(''):'<p style="padding:12px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px">No matching confirmed voluntary support records were found.</p>';
+  const pendingRows=pending.length?'<h3 style="color:#92400e;margin:18px 0 7px">Pending / pledged voluntary support</h3>'+pending.map(({r,x})=>`<article style="padding:11px;margin:7px 0;background:#fffbeb;border:1px solid #f3d49b;border-radius:10px"><b>${esc(r.type||r.welfareType||'Welfare support')}</b> — ${cash(x.amount)}<div style="font-size:13px;margin-top:5px">${esc(x.status||'Pending')} · ${esc(x.date||r.date||'Date not recorded')}</div></article>`).join(''):'';
+  body.innerHTML=`<section style="display:block!important;visibility:visible!important;opacity:1!important;color:#173f35!important;font:14px/1.55 Arial,sans-serif"><p style="padding:12px;margin:0 0 13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:10px">Personal statement for <b>${esc(member)}</b>. Confirmed deductions and voluntary contributions are listed separately. Pending pledges are not included in received totals.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">${summary('Savings deductions',dt,data.deductions.length)}${summary('Voluntary support received',vt,received.length)}</div><h3 style="color:#075b45;margin:18px 0 7px">💳 Savings deductions</h3>${deductionRows}<h3 style="color:#075b45;margin:18px 0 7px">🤝 Voluntary welfare contributions</h3>${voluntaryRows}${pendingRows}<p style="font-size:11px;color:#64748b;margin-top:14px">Statement data is based on the welfare records available in this website. Contact the administrator if a confirmed record is missing.</p></section>`;
+ }
+ window.ffFreshCloseMemberWelfareStatement=function(){document.getElementById('ffFreshMemberWelfareStatementModal')?.remove();document.body.style.overflow='';const b=document.getElementById('ffFreshMemberWelfareStatementBtn');if(b){b.setAttribute('aria-expanded','false');b.innerHTML='💳 My Savings &amp; Welfare Statement <span style="float:right">＋</span>';}};
+ window.ffFreshOpenMemberWelfareStatement=function(){
+  document.getElementById('ffFreshMemberWelfareStatementModal')?.remove();
+  const overlay=document.createElement('div');overlay.id='ffFreshMemberWelfareStatementModal';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.78);padding:14px;overflow:auto;box-sizing:border-box;display:block!important;visibility:visible!important;opacity:1!important';
+  const panel=document.createElement('div');panel.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;max-width:980px;margin:2vh auto;background:#fff;color:#173f35;border-radius:18px;overflow:visible;box-shadow:0 22px 70px rgba(0,0,0,.35)';
+  const head=document.createElement('div');head.style.cssText='padding:18px 20px;background:linear-gradient(120deg,#064e3b,#0f9f6e,#0e7490);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-radius:18px 18px 0 0';
+  head.innerHTML='<div><small style="font-weight:900;letter-spacing:1px">FUTURE FINDERS • MEMBER SUPPORT</small><h2 style="margin:5px 0;color:#fff">💳 My Savings &amp; Welfare Contributions</h2><div style="font-size:12px;color:#fff">Personal member statement</div></div><button type="button" id="ffFreshStatementCloseV2" style="background:#fff;color:#075b45;border:0;border-radius:9px;padding:9px 13px;font-weight:900">✕ Close</button>';
+  const body=document.createElement('div');body.id='ffFreshStatementBodyV2';body.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:160px;padding:17px;background:#fff;color:#173f35!important;';body.innerHTML='<p style="color:#64748b">Loading personal statement…</p>';
+  panel.appendChild(head);panel.appendChild(body);overlay.appendChild(panel);document.body.appendChild(overlay);document.body.style.overflow='hidden';
+  const btn=document.getElementById('ffFreshMemberWelfareStatementBtn');if(btn){btn.setAttribute('aria-expanded','true');btn.innerHTML='💳 My Savings &amp; Welfare Statement <span style="float:right">−</span>';}
+  head.querySelector('#ffFreshStatementCloseV2').addEventListener('click',window.ffFreshCloseMemberWelfareStatement);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)window.ffFreshCloseMemberWelfareStatement();});
+  try{renderInto(body);}catch(err){body.innerHTML='<div style="padding:14px;background:#fff1f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b"><b>Statement loading error:</b> '+esc(err?.message||err)+'</div>';}
+ };
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('ffFreshMemberWelfareStatementModal'))window.ffFreshCloseMemberWelfareStatement();});
 })();
 </script>
