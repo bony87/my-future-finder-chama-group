@@ -27364,7 +27364,7 @@ async function downloadIndividualSavingsReportsPDF() {
       <h3>11. Digital signature and declaration</h3>
       <p>By typing my name as my digital signature and submitting this form, I confirm that I have read and understood this contract, had an opportunity to review the Constitution and approved rules, selected the participation plan shown in this document, and voluntarily undertake to comply with the obligations that apply to that plan.</p>
       <section class="signature-panel"><div><span>DIGITAL SIGNATURE — MEMBER</span><strong class="signature-script">${esc(c.signatureName)}</strong><small>${esc(c.member)}</small></div><div><span>AUTOMATIC SIGNING TIMESTAMP</span><strong>${esc(signedDisplay)} EAT</strong><small>Recorded by the member contract system</small></div></section>
-      <section class="admin-panel"><h3>ADMINISTRATIVE USE ONLY</h3><div class="admin-grid"><div><span>Review status</span><strong>${esc(status(c))}</strong></div><div><span>Start date</span><strong>${esc(c.startDate ? fmtDate(c.startDate) : 'Pending Admin entry')}</strong></div><div><span>Expiry / review date</span><strong>${esc(c.expiryDate ? fmtDate(c.expiryDate) : 'Pending Admin entry')}</strong></div></div>${c.adminNotes?`<p><b>Administrative notes:</b> ${esc(c.adminNotes)}</p>`:'<p class="admin-note-placeholder">Administrative notes: Not entered</p>'}</section>
+      <section class="admin-panel"><h3>ADMINISTRATIVE USE ONLY</h3><div class="admin-grid"><div><span>Review status</span><strong>${esc(status(c))}</strong></div><div><span>Start date</span><strong>${esc(c.startDate ? fmtDate(c.startDate) : 'Pending Admin entry')}</strong></div><div><span>Expiry / review date</span><strong>${esc(c.expiryDate ? fmtDate(c.expiryDate) : 'Pending Admin entry')}</strong></div></div>${c.adminNotes?`<p><b>Administrative notes:</b> ${esc(c.adminNotes)}</p>`:'<p class="admin-note-placeholder">Administrative notes: Not entered</p>'}${c.adminSignatureData?`<div style="margin-top:5mm;border-top:1px solid #c6a75e;padding-top:3mm;break-inside:avoid;"><span style="display:block;font-size:7.4pt;font-weight:bold;letter-spacing:.5px;color:#566575;">ADMINISTRATOR HANDWRITTEN SIGNATURE</span><img src="${c.adminSignatureData}" alt="Administrator handwritten signature" style="display:block;max-width:65mm;max-height:24mm;object-fit:contain;margin:2mm 0;"><strong>${esc(c.adminSignerName||'Authorised Administrator')}</strong><br><small>Signed ${esc(c.adminSignedAt||'')}</small></div>`:'<p class="admin-note-placeholder">Administrator handwritten signature: Not yet added</p>'}</section>
       <div class="contract-stamp-wrap"><img class="contract-stamp" src="https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/WhatsApp%20Image%202026-08-27%20at%204.37.32%20PM.jpeg" alt="Official Future Finders stamp"></div><footer class="contract-footer"><strong>FUTURE FINDERS CHAMA GROUP</strong><br>Official electronic membership record · Contract reference ${esc(c.id)}<br>“Together We Save. Together We Grow. Together We Succeed.”</footer>
       </div></div>`;
   }
@@ -27382,6 +27382,60 @@ async function downloadIndividualSavingsReportsPDF() {
     if(actions){if(isPending(latest)){actions.innerHTML='<span style="color:#92400e;font-weight:700;">Your contract is awaiting review. You may edit it until Admin approves it.</span>';}else if(String(status(latest)).toLowerCase().includes('rejected')){actions.innerHTML='<button type="button" onclick="startNewMemberContract()" style="padding:11px 16px;border:0;border-radius:9px;background:#087f5b;color:white;font-weight:700;cursor:pointer;">＋ Submit a New Contract</button>';}else{actions.innerHTML='<span style="color:#15803d;font-weight:700;">🔒 Approved contract — locked. You can view or download your history, but editing is disabled.</span>';}}
   }
 
+
+  let ffAdminSigningContractId=null;
+  let ffAdminSignatureCanvas=null, ffAdminSignatureDrawing=false, ffAdminSignatureHasInk=false;
+  function ensureAdminSignatureModal(){
+    if(byId('ffAdminContractSignatureModal'))return;
+    const modal=document.createElement('div');
+    modal.id='ffAdminContractSignatureModal';
+    modal.style.cssText='display:none;position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,.72);padding:16px;overflow:auto;align-items:center;justify-content:center;';
+    modal.innerHTML=`<div style="width:min(620px,100%);margin:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 style="margin:0;color:#0c526b;">✍️ Administrator Handwritten Signature</h2><button type="button" onclick="closeAdminContractSignature()" style="border:0;background:#e2e8f0;border-radius:8px;padding:8px 11px;cursor:pointer;">✕ Close</button></div>
+      <p id="ffAdminSignatureContractLabel" style="color:#475569;line-height:1.5;"></p>
+      <label for="ffAdminSignerName" style="display:block;font-weight:700;margin:12px 0 6px;">Administrator full name</label>
+      <input id="ffAdminSignerName" type="text" autocomplete="name" placeholder="Enter administrator's full name" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #94a3b8;border-radius:8px;">
+      <p style="font-weight:700;margin:14px 0 7px;">Sign in the box below using your mouse, finger or stylus:</p>
+      <canvas id="ffAdminSignatureCanvas" width="1100" height="330" style="display:block;width:100%;height:190px;border:2px dashed #64748b;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair;"></canvas>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" onclick="clearAdminContractSignature()" style="padding:10px 14px;border:1px solid #94a3b8;border-radius:8px;background:#f8fafc;cursor:pointer;">↻ Clear & Sign Again</button>
+        <button type="button" onclick="saveAdminContractSignature()" style="padding:10px 16px;border:0;border-radius:8px;background:#087f5b;color:#fff;font-weight:800;cursor:pointer;">✓ Confirm & Save Signature</button>
+      </div>
+      <p style="font-size:12px;color:#64748b;line-height:1.5;margin-bottom:0;">The signature is saved with this contract in this browser and appears on its downloaded PDF. To make it permanent across devices, publish the signed contract record in the website's hardcoded member contract data and redeploy the index.</p>
+    </div>`;
+    document.body.appendChild(modal);
+    ffAdminSignatureCanvas=byId('ffAdminSignatureCanvas');
+    const ctx=ffAdminSignatureCanvas.getContext('2d');
+    ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#123b58';
+    const point=e=>{const r=ffAdminSignatureCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*ffAdminSignatureCanvas.width/r.width,y:(e.clientY-r.top)*ffAdminSignatureCanvas.height/r.height};};
+    ffAdminSignatureCanvas.addEventListener('pointerdown',e=>{e.preventDefault();ffAdminSignatureDrawing=true;ffAdminSignatureCanvas.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();ffAdminSignatureHasInk=true;});
+    ffAdminSignatureCanvas.addEventListener('pointermove',e=>{if(!ffAdminSignatureDrawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();ffAdminSignatureHasInk=true;});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>ffAdminSignatureCanvas.addEventListener(ev,()=>{ffAdminSignatureDrawing=false;}));
+  }
+  window.openAdminContractSignature=function(id){
+    const c=getContracts().find(x=>String(x.id)===String(id));if(!c){alert('Contract record not found.');return;}
+    ensureAdminSignatureModal();ffAdminSigningContractId=String(id);
+    byId('ffAdminSignatureContractLabel').textContent='Contract: '+c.id+' · Member: '+c.member;
+    byId('ffAdminSignerName').value=c.adminSignerName||'';
+    const modal=byId('ffAdminContractSignatureModal');modal.style.display='flex';
+    clearAdminContractSignature();
+    if(c.adminSignatureData){const img=new Image();img.onload=()=>{const ctx=ffAdminSignatureCanvas.getContext('2d');ctx.drawImage(img,0,0,ffAdminSignatureCanvas.width,ffAdminSignatureCanvas.height);ffAdminSignatureHasInk=true;};img.src=c.adminSignatureData;}
+  };
+  window.clearAdminContractSignature=function(){if(!ffAdminSignatureCanvas)return;const ctx=ffAdminSignatureCanvas.getContext('2d');ctx.clearRect(0,0,ffAdminSignatureCanvas.width,ffAdminSignatureCanvas.height);ffAdminSignatureHasInk=false;};
+  window.closeAdminContractSignature=function(){const m=byId('ffAdminContractSignatureModal');if(m)m.style.display='none';ffAdminSigningContractId=null;};
+  window.saveAdminContractSignature=function(){
+    const name=byId('ffAdminSignerName')?.value.trim()||'';
+    if(!ffAdminSigningContractId){alert('No contract selected.');return;}
+    if(!name){alert('Enter the administrator full name before saving.');return;}
+    if(!ffAdminSignatureHasInk){alert('Please draw your handwritten signature in the signature box.');return;}
+    const all=getContracts();const i=all.findIndex(x=>String(x.id)===ffAdminSigningContractId);if(i<0){alert('Contract record not found.');return;}
+    all[i].adminSignatureData=ffAdminSignatureCanvas.toDataURL('image/png');
+    all[i].adminSignerName=name;
+    all[i].adminSignedAt=new Date().toLocaleString('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'})+' EAT';
+    all[i].adminSignedAtISO=new Date().toISOString();
+    putContracts(all);const id=ffAdminSigningContractId;renderAdmin();closeAdminContractSignature();
+    alert('Administrator signature saved. Download the contract PDF to view the signature.');
+  };
   function renderAdmin(){
     const tbody=byId('ffAdminContractsTable');if(!tbody)return;
     const rows=getContracts().slice().sort((a,b)=>{
@@ -27397,7 +27451,7 @@ async function downloadIndividualSavingsReportsPDF() {
       const feeStatus=feeInfo.partial?`Part-paid: ${money(feeInfo.paid)} received; ${money(feeInfo.balance)} balance`:feeInfo.balance>0.009?`Balance due: ${money(feeInfo.balance)}`:feeInfo.exempt?'No fee due / exempt':feeInfo.total===0?'Fee amount not specified — verify':'Paid in full';
       const feeText=`<b>${feeLabel}:</b> ${money(feeInfo.total)}<br>Paid: ${money(feeInfo.paid)}<br>Balance: ${money(feeInfo.balance)}<br>${esc(c.feeCategory||'Payment status not recorded')}<br><strong style="color:${feeInfo.partial?'#92400e':feeInfo.balance>0.009?'#9a3412':'#166534'}">${feeStatus}</strong>`;
       let expiryFlag='';if(c.expiryDate){const today=new Date();today.setHours(0,0,0,0);const expiry=new Date(c.expiryDate+'T00:00:00');if(!isNaN(expiry)){const days=Math.ceil((expiry-today)/86400000);if(days<0)expiryFlag='<br><span style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:11px;font-weight:800;">Expired</span>';else if(days<=60)expiryFlag=`<br><span style="display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:800;">Renewal due in ${days} day(s)</span>`;}}
-      return `<tr style="background:${index%2?'#f8fafc':'#ffffff'};"><td style="${cell}font-weight:800;text-align:center;">${index+1}</td><td style="${cell}min-width:190px;"><strong>${esc(c.member)}</strong><br><span style="font-size:12px;color:#475569;">${esc(c.id)}</span></td><td style="${cell}min-width:180px;">${esc(c.type||'Not recorded')}</td><td style="${cell}min-width:230px;">${esc(c.participation||'Not recorded')}</td><td style="${cell}min-width:190px;">${feeText}</td><td style="${cell}min-width:190px;">${esc(c.signedAt||c.createdAt||'Not recorded')}</td><td style="${cell}min-width:190px;"><select id="ff-status-${esc(c.id)}" ${dis} style="width:100%;min-width:170px;box-sizing:border-box;padding:9px;border:1px solid #94a3b8;border-radius:6px;background:#fff;">${['Submitted — Awaiting Admin Review','Under Review','Approved / Active','Pending Correction','Rejected','Renewal Due','Expired'].map(v=>`<option ${status(c)===v?'selected':''}>${v}</option>`).join('')}</select></td><td style="${cell}min-width:130px;"><input id="ff-start-${esc(c.id)}" type="date" value="${esc(c.startDate||'')}" ${dis} style="width:100%;min-width:125px;box-sizing:border-box;padding:8px;"></td><td style="${cell}min-width:140px;"><input id="ff-expiry-${esc(c.id)}" type="date" value="${esc(c.expiryDate||'')}" ${dis} style="width:100%;min-width:130px;box-sizing:border-box;padding:8px;">${expiryFlag}</td><td style="${cell}min-width:220px;"><textarea id="ff-notes-${esc(c.id)}" rows="3" ${dis} style="width:100%;min-width:200px;box-sizing:border-box;padding:8px;white-space:pre-wrap;">${esc(c.adminNotes||'')}</textarea></td><td style="${cell}min-width:130px;white-space:nowrap;">${editable?`<button type="button" onclick="saveAdminContractStatus('${esc(c.id)}')" style="display:block;margin-bottom:7px;padding:9px 11px;cursor:pointer;">Save update</button>`:'<span style="display:block;color:#64748b;font-size:12px;margin-bottom:7px;">Locked</span>'}<button type="button" aria-label="Download contract PDF for ${esc(c.member)}" title="Download contract PDF" onclick="downloadContractById('${esc(c.id)}')" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:8px;background:#e0f2fe;color:#075985;font-size:19px;font-weight:800;cursor:pointer;" onmouseover="this.style.background='#bae6fd'" onmouseout="this.style.background='#e0f2fe'">⬇</button></td></tr>`;
+      return `<tr style="background:${index%2?'#f8fafc':'#ffffff'};"><td style="${cell}font-weight:800;text-align:center;">${index+1}</td><td style="${cell}min-width:190px;"><strong>${esc(c.member)}</strong><br><span style="font-size:12px;color:#475569;">${esc(c.id)}</span></td><td style="${cell}min-width:180px;">${esc(c.type||'Not recorded')}</td><td style="${cell}min-width:230px;">${esc(c.participation||'Not recorded')}</td><td style="${cell}min-width:190px;">${feeText}</td><td style="${cell}min-width:190px;">${esc(c.signedAt||c.createdAt||'Not recorded')}</td><td style="${cell}min-width:190px;"><select id="ff-status-${esc(c.id)}" ${dis} style="width:100%;min-width:170px;box-sizing:border-box;padding:9px;border:1px solid #94a3b8;border-radius:6px;background:#fff;">${['Submitted — Awaiting Admin Review','Under Review','Approved / Active','Pending Correction','Rejected','Renewal Due','Expired'].map(v=>`<option ${status(c)===v?'selected':''}>${v}</option>`).join('')}</select></td><td style="${cell}min-width:130px;"><input id="ff-start-${esc(c.id)}" type="date" value="${esc(c.startDate||'')}" ${dis} style="width:100%;min-width:125px;box-sizing:border-box;padding:8px;"></td><td style="${cell}min-width:140px;"><input id="ff-expiry-${esc(c.id)}" type="date" value="${esc(c.expiryDate||'')}" ${dis} style="width:100%;min-width:130px;box-sizing:border-box;padding:8px;">${expiryFlag}</td><td style="${cell}min-width:220px;"><textarea id="ff-notes-${esc(c.id)}" rows="3" ${dis} style="width:100%;min-width:200px;box-sizing:border-box;padding:8px;white-space:pre-wrap;">${esc(c.adminNotes||'')}</textarea></td><td style="${cell}min-width:130px;white-space:nowrap;">${editable?`<button type="button" onclick="saveAdminContractStatus('${esc(c.id)}')" style="display:block;margin-bottom:7px;padding:9px 11px;cursor:pointer;">Save update</button>`:'<span style="display:block;color:#64748b;font-size:12px;margin-bottom:7px;">Locked</span>'}<button type="button" onclick="openAdminContractSignature('${esc(c.id)}')" style="display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 10px;margin-right:6px;border:0;border-radius:8px;background:#dcfce7;color:#166534;font-size:13px;font-weight:800;cursor:pointer;">✍️ ${c.adminSignatureData?'View / Update Admin Signature':'Admin Sign'}</button><button type="button" aria-label="Download contract PDF for ${esc(c.member)}" title="Download contract PDF" onclick="downloadContractById('${esc(c.id)}')" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:8px;background:#e0f2fe;color:#075985;font-size:19px;font-weight:800;cursor:pointer;" onmouseover="this.style.background='#bae6fd'" onmouseout="this.style.background='#e0f2fe'">⬇</button></td></tr>`;
     }).join('');
   }
 
@@ -33480,7 +33534,8 @@ function read(){
    const birthdayPayments=[
      {aliases:['devis mokaya'],name:'Devis Mokaya',amount:200,id:'receipt-devis-mokaya-2026-12-25-200'},
      {aliases:['bernard nyatuka','benard nyatuka'],name:'Bernard Nyatuka',amount:200,id:'receipt-benard-nyatuka-2026-12-25-200'},
-     {aliases:['sarah moraa'],name:'Sarah Moraa',amount:500,id:'receipt-sarah-moraa-2026-12-28-500',date:'2026-12-28'}
+     {aliases:['sarah moraa'],name:'Sarah Moraa',amount:500,id:'receipt-sarah-moraa-2026-12-28-500',date:'2026-12-28'},
+     {aliases:['japheth muli'],name:'Japheth Muli',amount:500,id:'receipt-japheth-muli-2026-12-30-500',date:'2026-12-30'}
    ];
    birthdayPayments.forEach(p=>{
      const member=x.members.find(m=>p.aliases.includes(String(m.name||'').trim().toLowerCase()));
