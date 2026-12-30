@@ -32623,6 +32623,31 @@ const FF_MGR_LEDGER = [
     "scheme": "weekly"
   },
   {
+    "id": "FFC-MGR-C-W-20270103-KEPHA-MOMANYI",
+    "member": "Kepha",
+    "receiptName": "Kepha Momanyi",
+    "cycle": "2027-01-03",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 0,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-30T12:00:00+03:00",
+    "receivedTimeNote": "30/12/2026 — exact time not supplied",
+    "payments": [
+      {"amount": 300, "paidAt": "2026-12-30T12:00:00+03:00", "method": "M-Pesa", "note": "Weekly contribution for 3 January 2027 payout; exact time not supplied"}
+    ],
+    "method": "M-Pesa",
+    "paymentMethod": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
     "id": "FFC-MGR-PAYOUT-W-20261227-JULIUSKEBASO",
     "cycle": "2026-12-27",
     "member": "Julius Kebaso",
@@ -36092,11 +36117,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const contributor=key(x.name||x.member||'');
    const amount=(Number(x.amount)||0).toFixed(2);
    const date=normalDate(x.deductedDate||x.date||r.deductionsConfirmedDate||r.date||'');
-   const purpose=key(r.purpose||r.reason||r.supportPurpose||r.title||r.type||'');
-   // Different date formats (e.g. 2026-12-17 and 17 December 2026)
-   // resolve to one date, so the same published contribution is shown once.
-   const id=[canonicalRef,beneficiary,contributor,amount,date,purpose,kind].join('|');
-   if(!seen.has(id)){seen.add(id);out.push({r,x});}
+   // Use transaction identity, not the wording of the purpose/title.
+   // Alias references FFW-... and FW-... and different date formats collapse
+   // to one record when beneficiary, contributor, amount and date match.
+   const semanticId=[beneficiary,contributor,amount,date,kind].join('|');
+   const id=canonicalRef ? kind+'|ref|'+canonicalRef : kind+'|record|'+semanticId;
+   const duplicate=[...seen].some(existing=>existing===id || existing===kind+'|record|'+semanticId || (canonicalRef && existing===kind+'|ref|'+canonicalRef));
+   if(!duplicate){seen.add(id);seen.add(kind+'|record|'+semanticId);out.push({r,x});}
   };
   sources.forEach(r=>{
    const allocations=Array.isArray(r.allocationRegister)?r.allocationRegister:[];
@@ -36112,12 +36139,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const member=activeMember();
   if(!member){body.innerHTML='<div style="padding:16px;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;color:#78350f"><b>Member account not identified.</b><p>Please sign out and sign in again, then reopen this statement.</p></div>';return;}
   const data=records(member),received=data.voluntary.filter(z=>!/pledged|pending|awaiting/i.test(String(z.x.status||''))),pending=data.voluntary.filter(z=>/pledged|pending|awaiting/i.test(String(z.x.status||'')));
-  const dt=data.deductions.reduce((a,z)=>a+(Number(z.x.amount)||0),0),vt=received.reduce((a,z)=>a+(Number(z.x.amount)||0),0);
-  const summary=(label,val,count)=>`<div style="padding:14px;border:1px solid #cfe4d8;background:#f0faf4;border-radius:11px"><div style="font-size:12px;color:#46675a">${label}</div><div style="font-size:24px;font-weight:900;color:#075b45;margin:5px 0">${cash(val)}</div><small>${count} record(s)</small></div>`;
+  const dt=data.deductions.reduce((a,z)=>a+(Number(z.x.amount)||0),0),vt=received.reduce((a,z)=>a+(Number(z.x.amount)||0),0),pt=pending.reduce((a,z)=>a+(Number(z.x.amount)||0),0),confirmedTotal=dt+vt;
+  // Read the member's hardcoded savings figure directly from the existing const members register.
+  // Match names without punctuation/spacing differences; do not alter the underlying savings record.
+  let memberSavingsRecord=null;
+  try {
+   if(typeof members!=='undefined'&&members){
+    const wanted=key(member);
+    const found=Object.keys(members).find(n=>key(n)===wanted || (key(n).length>7&&wanted.length>7&&(key(n).includes(wanted)||wanted.includes(key(n)))));
+    if(found)memberSavingsRecord=members[found];
+   }
+  } catch(e) {}
+  if(!memberSavingsRecord&&window.members){
+   const wanted=key(member),found=Object.keys(window.members).find(n=>key(n)===wanted);
+   if(found)memberSavingsRecord=window.members[found];
+  }
+  const totalSavingsRecorded=Math.max(0,Number(memberSavingsRecord?.savings)||0);
+  const savingsRemaining=Math.max(0,totalSavingsRecorded-dt);
+  const summary=(label,val,count,accent='#075b45',bg='#f0faf4',border='#cfe4d8')=>`<div style="padding:14px;border:1px solid ${border};background:${bg};border-radius:11px;min-width:0"><div style="font-size:12px;color:#46675a">${label}</div><div style="font-size:24px;font-weight:900;color:${accent};margin:5px 0;overflow-wrap:anywhere">${cash(val)}</div><small>${count} record(s)</small></div>`;
   const deductionRows=data.deductions.length?data.deductions.map(({r,x})=>`<article style="padding:12px;margin:8px 0;border:1px solid #d8e7df;border-radius:10px;background:#fff"><b>${esc(r.welfareType||r.type||'Welfare support')}</b> <strong style="float:right;color:#087f5b">${cash(x.amount)}</strong><div style="font-size:13px;line-height:1.7;margin-top:7px"><b>Beneficiary:</b> ${esc(r.member||r.beneficiary||'Not recorded')}<br><b>Date:</b> ${esc(x.deductedDate||x.date||r.deductionsConfirmedDate||'Not recorded')}<br><b>Status:</b> ${esc(x.status||'Confirmed deduction')}<br><b>Reference:</b> ${esc(r.refNo||r.ref||r.id||x.reference||'Not recorded')}</div></article>`).join(''):'<p style="padding:12px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px">No matching savings deductions were found.</p>';
   const voluntaryRows=received.length?received.map(({r,x})=>`<article style="padding:12px;margin:8px 0;border:1px solid #d8e7df;border-radius:10px;background:#fff"><b>${esc(r.type||r.welfareType||'Voluntary welfare support')}</b> <strong style="float:right;color:#087f5b">${cash(x.amount)}</strong><div style="font-size:13px;line-height:1.7;margin-top:7px"><b>Beneficiary:</b> ${esc(r.beneficiary||r.member||'Not recorded')}<br><b>Date:</b> ${esc(x.date||r.date||'Not recorded')}<br><b>Method:</b> ${esc(x.method||'Not recorded')}<br><b>Status:</b> ${esc(x.status||'Received')}${x.reference?'<br><b>Reference:</b> '+esc(x.reference):''}</div></article>`).join(''):'<p style="padding:12px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px">No matching confirmed voluntary support records were found.</p>';
   const pendingRows=pending.length?'<h3 style="color:#92400e;margin:18px 0 7px">Pending / pledged voluntary support</h3>'+pending.map(({r,x})=>`<article style="padding:11px;margin:7px 0;background:#fffbeb;border:1px solid #f3d49b;border-radius:10px"><b>${esc(r.type||r.welfareType||'Welfare support')}</b> — ${cash(x.amount)}<div style="font-size:13px;margin-top:5px">${esc(x.status||'Pending')} · ${esc(x.date||r.date||'Date not recorded')}</div></article>`).join(''):'';
-  body.innerHTML=`<section style="display:block!important;visibility:visible!important;opacity:1!important;color:#173f35!important;font:14px/1.55 Arial,sans-serif"><p style="padding:12px;margin:0 0 13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:10px">Personal statement for <b>${esc(member)}</b>. Confirmed deductions and voluntary contributions are listed separately. Pending pledges are not included in received totals.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">${summary('Savings deductions',dt,data.deductions.length)}${summary('Voluntary support received',vt,received.length)}</div><h3 style="color:#075b45;margin:18px 0 7px">💳 Savings deductions</h3>${deductionRows}<h3 style="color:#075b45;margin:18px 0 7px">🤝 Voluntary welfare contributions</h3>${voluntaryRows}${pendingRows}<p style="font-size:11px;color:#64748b;margin-top:14px">Statement data is based on the welfare records available in this website. Contact the administrator if a confirmed record is missing.</p></section>`;
+  body.innerHTML=`<section style="display:block!important;visibility:visible!important;opacity:1!important;color:#173f35!important;font:14px/1.55 Arial,sans-serif"><p style="padding:12px;margin:0 0 13px;background:#f0fdf7;border:1px solid #cce7db;border-radius:10px">Personal statement for <b>${esc(member)}</b>. Confirmed deductions and received voluntary contributions are shown separately. Pending pledges are displayed separately and are not included in the confirmed total.</p><div style="margin:0 0 12px;padding:13px;border:1px solid #b7d9ca;border-radius:12px;background:linear-gradient(135deg,#f0fdf4,#ecfeff)"><div style="font-size:12px;font-weight:800;letter-spacing:.4px;color:#0f766e">💰 PERSONAL SAVINGS POSITION</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:10px">${summary('TOTAL SAVINGS RECORDED',totalSavingsRecorded,memberSavingsRecord?'Member record':'No savings record','#064e3b','#fff','#b7d9ca')}${summary('TOTAL DEDUCTED FOR WELFARE',dt,data.deductions.length,'#92400e','#fff7ed','#fdba74')}${summary('BALANCE AFTER DEDUCTIONS',savingsRemaining,memberSavingsRecord?'Calculated balance':'Awaiting savings record','#075985','#eff6ff','#93c5fd')}</div><p style="font-size:11px;line-height:1.5;color:#475569;margin:10px 0 0">Balance shown = savings amount in the existing hardcoded member record minus confirmed welfare savings deductions listed below. Voluntary cash/M-Pesa support is not deducted from personal savings. Please reconcile the figure with the official savings ledger before treating it as a final account balance.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${summary('TOTAL CONFIRMED WELFARE CONTRIBUTIONS',confirmedTotal,data.deductions.length+received.length,'#064e3b','#e5f7ee','#86c9a9')}${summary('Savings deductions',dt,data.deductions.length)}${summary('Voluntary support received',vt,received.length)}${summary('Pending / pledged (not received)',pt,pending.length,'#92400e','#fffbeb','#f3d49b')}</div><div style="margin-top:12px;padding:11px 13px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155;font-size:12px"><b>How totals are calculated:</b> Personal savings balance = hardcoded member savings − confirmed welfare savings deductions. Confirmed welfare contributions = savings deductions + voluntary support received. Pending / pledged amounts are excluded until marked received.</div><details style="margin-top:16px;border:1px solid #cfe4da;border-radius:12px;background:#fff;overflow:hidden"><summary style="list-style:none;cursor:pointer;padding:14px 15px;background:#f0faf4;color:#075b45;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:10px"><span>💳 Savings deductions</span><span aria-hidden="true" style="font-size:18px">＋</span></summary><div style="padding:10px 13px 13px">${deductionRows}</div></details><details style="margin-top:11px;border:1px solid #cfe4da;border-radius:12px;background:#fff;overflow:hidden"><summary style="list-style:none;cursor:pointer;padding:14px 15px;background:#f0faf4;color:#075b45;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:10px"><span>🤝 Voluntary welfare contributions</span><span aria-hidden="true" style="font-size:18px">＋</span></summary><div style="padding:10px 13px 13px">${voluntaryRows}${pendingRows}</div></details><p style="font-size:11px;color:#64748b;margin-top:14px">Statement data is based on the welfare records available in this website. Each matching transaction is counted once. Contact the administrator if a confirmed record is missing or needs correction.</p></section>`;
  }
  window.ffFreshCloseMemberWelfareStatement=function(){document.getElementById('ffFreshMemberWelfareStatementModal')?.remove();document.body.style.overflow='';const b=document.getElementById('ffFreshMemberWelfareStatementBtn');if(b){b.setAttribute('aria-expanded','false');b.innerHTML='💳 My Savings &amp; Welfare Statement <span style="float:right">＋</span>';}};
  window.ffFreshOpenMemberWelfareStatement=function(){
