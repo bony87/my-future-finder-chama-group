@@ -15273,16 +15273,18 @@ const members = {
         member: "LILIAN KERUBO",
         type: "Membership Contract Renewal",
         participation: "Weekly merry-go-round plus savings",
-        feeCategory: "Registration fee outstanding — payable on 2027 renewal",
+        feeCategory: "2027 renewal fee paid via M-Pesa on 30 December 2026",
         contractFee: 200,
-        registrationFeePaid: false,
+        registrationFeePaid: true,
+        registrationFeePaidAt: "2026-12-30",
+        registrationFeePaymentMethod: "M-Pesa",
         signatureName: "LILIAN KERUBO",
         signedAt: "8 November 2026 at 20:18 (EAT)",
         signedAtISO: "2026-11-08T20:18:00+03:00",
         adminStatus: "Approved / Active",
         startDate: "2027-01-01",
         expiryDate: "2027-12-31",
-        adminNotes: "Approved and activated for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Registration fee of KSh 200 has NOT been paid and remains outstanding for 2027 renewal.",
+        adminNotes: "Approved and activated for the 2027 membership year, effective 1 January 2027 to 31 December 2027. KSh 200 contract renewal fee received via M-Pesa on 30 December 2026 and recorded as PAID.",
         createdAt: "2026-11-08T20:18:00+03:00",
         version: 3
       }
@@ -15702,16 +15704,18 @@ const members = {
         member: "PURITY MOMANYI",
         type: "Membership Contract Renewal",
         participation: "Monthly merry-go-round only",
-        feeCategory: "Registration fee outstanding — payable on 2027 renewal",
+        feeCategory: "2027 renewal fee paid via M-Pesa on 30 December 2026",
         contractFee: 200,
-        registrationFeePaid: false,
+        registrationFeePaid: true,
+        registrationFeePaidAt: "2026-12-30",
+        registrationFeePaymentMethod: "M-Pesa",
         signatureName: "PURITY MOMANYI",
         signedAt: "9 November 2026 at 12:57 (EAT)",
         signedAtISO: "2026-11-09T12:57:00+03:00",
         adminStatus: "Approved / Active",
         startDate: "2027-01-01",
         expiryDate: "2027-12-31",
-        adminNotes: "Approved and activated for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Registration fee of KSh 200 has NOT been paid and remains outstanding for 2027 renewal.",
+        adminNotes: "Approved and activated for the 2027 membership year, effective 1 January 2027 to 31 December 2027. KSh 200 contract renewal fee received via M-Pesa on 30 December 2026 and recorded as PAID IN FULL.",
         createdAt: "2026-11-09T12:57:00+03:00",
         version: 3
       }
@@ -32648,6 +32652,57 @@ const FF_MGR_LEDGER = [
     "scheme": "weekly"
   },
   {
+    "id": "FFC-MGR-C-W-20270103-DAMIANONYANGO",
+    "member": "Damian",
+    "receiptName": "Damian Onyango",
+    "cycle": "2027-01-03",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 900,
+    "fine": 0,
+    "total": 900,
+    "creditBroughtForward": 0,
+    "available": 900,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 600,
+    "receivedAt": "2026-12-30T12:00:00+03:00",
+    "receivedTimeNote": "30/12/2026 — exact time not supplied",
+    "payments": [
+      {"amount": 900, "paidAt": "2026-12-30T12:00:00+03:00", "method": "M-Pesa", "note": "KSh 300 applied to the 3 January 2027 weekly cycle; KSh 600 carried forward"}
+    ],
+    "method": "M-Pesa",
+    "paymentMethod": "M-Pesa",
+    "status": "PAID — KSh 600 CREDIT CARRIED FORWARD",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-M-20270106-PURITYMOMANYI",
+    "member": "Purity Momanyi",
+    "receiptName": "Purity Momanyi",
+    "cycle": "2027-01-06",
+    "category": "Monthly Merry-Go-Round",
+    "amount": 2200,
+    "fine": 0,
+    "total": 2200,
+    "creditBroughtForward": 0,
+    "available": 2200,
+    "applied": 1500,
+    "outstanding": 0,
+    "creditCarriedForward": 700,
+    "receivedAt": "2026-12-30T12:00:00+03:00",
+    "receivedTimeNote": "30/12/2026 — KSh 1,500 initial monthly payment plus KSh 700 additional payment; exact time not supplied",
+    "payments": [
+      {"amount": 1500, "paidAt": "2026-12-30T12:00:00+03:00", "method": "M-Pesa", "note": "Monthly Chama payment"},
+      {"amount": 700, "paidAt": "2026-12-30T12:00:00+03:00", "method": "M-Pesa", "note": "Additional monthly Chama payment; KSh 700 carried forward"}
+    ],
+    "method": "M-Pesa",
+    "paymentMethod": "M-Pesa",
+    "status": "PAID — KSh 700 CREDIT CARRIED FORWARD",
+    "recordType": "contribution",
+    "scheme": "monthly"
+  },
+  {
     "id": "FFC-MGR-PAYOUT-W-20261227-JULIUSKEBASO",
     "cycle": "2026-12-27",
     "member": "Julius Kebaso",
@@ -33606,7 +33661,7 @@ const KEY='ff_birthday_register_awards_v1';
 const seed=[
 {name:'Damian Onyango',date:'1995-01-22',phone:'0757167195',notes:'Date of birth added by Admin: 22 January 1995.'},
 {name:'Boaz Kokonya',date:'2003-09-10',phone:'',notes:'Date of birth added by Admin: 10 September 2003.'},
-{name:'Purity Momanyi',date:'2003-01-09',phone:'0103155480',notes:''},
+{name:'Purity Momanyi',date:'2003-01-09',phone:'0103155480',notes:'Birthday fund contribution: KSh 400 received via M-Pesa on 30 December 2026.',contributed:400,contributionDate:'2026-12-30',contributionRef:'',contributionHistory:[{id:'receipt-purity-momanyi-2026-12-30-400',amount:400,date:'2026-12-30',method:'M-Pesa',ref:'',recordedAt:'2026-12-30T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'}]},
 {name:'Jacky Nyarangi',date:'2007-02-12',phone:'0790206224',notes:''},{name:'Joel Egesa',date:'2002-02-24',phone:'0768039551',notes:''},
 {name:'Shamim Isiji',date:'2004-03-02',phone:'0725979420',notes:''},{name:'Bernard Nyatuka',date:'2008-04-20',phone:'0788927292',notes:'Birthday fund contributions: KSh 200 plus an additional KSh 100 received on 25 December 2026 via M-Pesa (total KSh 300).',contributed:300,contributionDate:'2026-12-25',contributionRef:'',contributionHistory:[{id:'receipt-benard-nyatuka-2026-12-25-200',amount:200,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'},{id:'receipt-benard-nyatuka-2026-12-25-100',amount:100,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T13:00:00.000+03:00',source:'Hardcoded additional payment from Admin instruction'}]},
 
@@ -33665,7 +33720,31 @@ function read(){
    });
    if(idRedirect.size)x.awards.forEach(a=>{if(idRedirect.has(a.memberId))a.memberId=idRedirect.get(a.memberId);});
    const known=new Set(x.members.map(m=>String(m.name||'').trim().toLowerCase()));
-   seed.forEach((m,i)=>{const k=m.name.toLowerCase();if(!known.has(k)){x.members.push({...m,id:'seed-'+i});known.add(k);}else{const found=x.members.find(v=>String(v.name||'').trim().toLowerCase()===k);if(found){if(!found.date&&m.date)found.date=m.date;if(!found.month&&Number.isInteger(m.month))found.month=m.month;if(m.phone)found.phone=m.phone;if(m.notes&&(!found.notes||/year to be confirmed/i.test(found.notes)===false&&/Phone not matched|surname|record listed/i.test(m.notes)))found.notes=m.notes;}}});
+   seed.forEach((m,i)=>{
+     const k=m.name.toLowerCase();
+     if(!known.has(k)){
+       x.members.push({...m,id:'seed-'+i});
+       known.add(k);
+       return;
+     }
+     const found=x.members.find(v=>String(v.name||'').trim().toLowerCase()===k);
+     if(!found)return;
+     if(!found.date&&m.date)found.date=m.date;
+     if(!found.month&&Number.isInteger(m.month))found.month=m.month;
+     if(m.phone)found.phone=m.phone;
+     if(m.notes&&(!found.notes||(/year to be confirmed/i.test(found.notes)===false&&/Phone not matched|surname|record listed/i.test(m.notes))))found.notes=m.notes;
+     if(Array.isArray(m.contributionHistory)){
+       if(!Array.isArray(found.contributionHistory))found.contributionHistory=[];
+       m.contributionHistory.forEach(payment=>{
+         const pid=String(payment.id||'');
+         if(!found.contributionHistory.some(existing=>String(existing.id||'')===pid))found.contributionHistory.push({...payment});
+       });
+       const historyTotal=found.contributionHistory.reduce((total,payment)=>total+Number(payment.amount||0),0);
+       found.contributed=Math.max(Number(found.contributed||0),Number(m.contributed||0),historyTotal);
+       if(m.contributionDate)found.contributionDate=m.contributionDate;
+       if(m.contributionRef!==undefined)found.contributionRef=m.contributionRef;
+     }
+   });
    // Admin-confirmed correction: ensure saved browser records receive the verified birthday details.
    const esther=x.members.find(m=>String(m.name||'').trim().toLowerCase()==='esther obegi');
    if(esther){esther.name='Esther Obegi';esther.date='1998-06-07';esther.month=5;esther.notes='Date of birth added by Admin: 7 June 1998.';}
