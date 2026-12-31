@@ -7484,6 +7484,79 @@ window.FF_WELFARE_RECORDS = window.FF_WELFARE_RECORDS || [
       signingPlace: "Vihiga"
     }
   }
+  ,
+  {
+    refNo: "FFW-20261231-4776",
+    member: "Simba Kamash",
+    welfareType: "Burial",
+    applicationDate: "31 December 2026",
+    status: "Awaiting Supporting Documents",
+    approvedAmount: 0,
+    payoutStatus: "Not approved — supporting documents pending",
+    reviewedBy: "Claudia Moraa & Boniface Chelluget",
+    reviewerRole: "Head of Welfare and Admin",
+    adminReviewedAt: "31 December 2026",
+    lastUpdated: "2026-12-31T23:00:00+03:00",
+    adminNotes: "Application received on 31 December 2026 and reviewed on the same date by the Head of Welfare and Admin. Progress stage 3: awaiting submission and verification of the required supporting documents. No approval or payout has been recorded.",
+    requiredDocuments: [
+      "Burial Permit",
+      "Death Notification",
+      "Funeral Programme or Obituary",
+      "Clear copy of the applicant's National ID"
+    ],
+    statusHistory: [
+      {
+        date: "31 December 2026",
+        status: "Application Submitted",
+        reviewer: "Simba Kamash",
+        reviewerRole: "Applicant",
+        note: "Burial welfare application submitted. Application reference FFW-20261231-4776."
+      },
+      {
+        date: "31 December 2026",
+        status: "Application Received and Reviewed",
+        reviewer: "Claudia Moraa & Boniface Chelluget",
+        reviewerRole: "Head of Welfare and Admin",
+        note: "Application received and reviewed by the Head of Welfare and Admin on 31 December 2026."
+      },
+      {
+        date: "31 December 2026",
+        status: "Awaiting Supporting Documents",
+        reviewer: "Claudia Moraa & Boniface Chelluget",
+        reviewerRole: "Head of Welfare and Admin",
+        note: "Progress stage 3. The application is awaiting the supporting documents for verification: Burial Permit, Death Notification, Funeral Programme or Obituary, and a clear copy of the applicant's National ID. Approval remains pending."
+      }
+    ],
+    applicant: {
+      fullName: "Simba Kamash",
+      memberNo: "0798577851",
+      idNo: "41187551",
+      phone: "0798577851",
+      county: "Vihiga",
+      currentPlace: "Mbale"
+    },
+    burial: {
+      deceasedName: "Yvonnerese Kamadi",
+      relationship: "Sister",
+      dateOfDeath: "2026-12-25",
+      burialDate: "2027-01-07",
+      burialLocation: "Munoywa",
+      county: "Vihiga",
+      deceasedLivedWithApplicant: "",
+      additionalInformation: "None"
+    },
+    newborn: {},
+    wedding: {},
+    declarations: {
+      eligibilityAgree: "Yes",
+      documentsAgreement: "Yes",
+      welfareDeclaration: "Yes",
+      communicationConsent: "Yes",
+      signature: "Simba kamash",
+      signingPlace: "Vihiga"
+    }
+  }
+
 ];
 
 const FF_MEMBER_WELFARE_STORAGE_KEY = "ff_member_welfare_applications_v1";
@@ -31429,8 +31502,9 @@ const FF_MGR_LEDGER = [
     "fine": 0,
     "total": 300,
     "receivedAt": "2026-12-13T12:00:00+03:00",
+    "method": "M-Pesa",
     "status": "PAID — PAYMENT ACKNOWLEDGED",
-    "receiptName": "Carren",
+    "receiptName": "Defters Pholius",
     "recordType": "contribution",
     "scheme": "weekly"
   },
@@ -31910,10 +31984,51 @@ const FF_MGR_LEDGER = [
     "total": 1200,
     "receivedAt": "2026-12-23T12:00:00+03:00",
     "receivedTimeNote": "23/12/2026",
-    "status": "PAID — KSh 1,200 APPLIED TO PREVIOUS WEEKLY BALANCE; SEPARATE KSh 30 PENALTY UNPAID",
-    "creditCarriedForward": 900,
+    "method": "M-Pesa",
+    "status": "PAID — KSh 1,200 RECEIVED; KSh 600 ALLOCATED TO 3 AND 10 JANUARY 2027; KSh 300 CREDIT REMAINS; SEPARATE KSh 30 PENALTY UNPAID",
+    "creditCarriedForward": 300,
     "previousBalanceCleared": true,
     "penaltyOutstanding": 30,
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20270103-DEFTERS-CREDIT",
+    "member": "Defters",
+    "cycle": "2027-01-03",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 300,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-23T12:00:00+03:00",
+    "receivedTimeNote": "Covered by KSh 1,200 M-Pesa advance received 23/12/2026",
+    "method": "M-Pesa — advance credit",
+    "status": "PAID — FULLY COVERED BY ADVANCE CREDIT",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-W-20270110-DEFTERS-CREDIT",
+    "member": "Defters",
+    "cycle": "2027-01-10",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "creditBroughtForward": 300,
+    "available": 300,
+    "applied": 300,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-23T12:00:00+03:00",
+    "receivedTimeNote": "Covered by KSh 1,200 M-Pesa advance received 23/12/2026",
+    "method": "M-Pesa — advance credit",
+    "status": "PAID — FULLY COVERED BY ADVANCE CREDIT",
     "recordType": "contribution",
     "scheme": "weekly"
   },
@@ -31956,6 +32071,48 @@ const FF_MGR_LEDGER = [
     "status": "PAID — PAYMENT ACKNOWLEDGED",
     "recordType": "contribution",
     "scheme": "weekly"
+  },
+  {
+    "id": "FFC-MGR-C-M-20270106-SHALIK-SLOT1",
+    "receiptNo": "FFC-MGR-C-M-20270106-SHALIK-SLOT1",
+    "member": "Shalik Shiverenge 1",
+    "cycle": "2027-01-06",
+    "category": "Monthly Merry-Go-Round",
+    "amount": 750,
+    "fine": 0,
+    "total": 750,
+    "creditBroughtForward": 0,
+    "available": 750,
+    "applied": 750,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-31T12:00:00+03:00",
+    "receivedTimeNote": "31/12/2026 — M-Pesa",
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "monthly"
+  },
+  {
+    "id": "FFC-MGR-C-M-20270106-SHALIK-SLOT2",
+    "receiptNo": "FFC-MGR-C-M-20270106-SHALIK-SLOT2",
+    "member": "Shalik Shiverenge 2",
+    "cycle": "2027-01-06",
+    "category": "Monthly Merry-Go-Round",
+    "amount": 750,
+    "fine": 0,
+    "total": 750,
+    "creditBroughtForward": 0,
+    "available": 750,
+    "applied": 750,
+    "outstanding": 0,
+    "creditCarriedForward": 0,
+    "receivedAt": "2026-12-31T12:00:00+03:00",
+    "receivedTimeNote": "31/12/2026 — M-Pesa",
+    "method": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "monthly"
   },
   {
     "id": "FFC-MGR-C-M-20270106-SHAMIMIS",
