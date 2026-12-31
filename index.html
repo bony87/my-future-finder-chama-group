@@ -3876,25 +3876,60 @@ function closeSystemUpdatePopup(){
 <!-- FUTURE FINDERS: ADMIN OVERVIEW DASHBOARD (hardcoded-record snapshot) -->
 <section id="ffAdminOverviewDashboard" style="margin:24px auto;padding:22px;border:1px solid #cbd5e1;border-top:5px solid #075985;border-radius:12px;background:#f8fafc;max-width:1200px;box-shadow:0 3px 12px rgba(15,23,42,.06);">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-    <div><h2 style="margin:0;color:#075985;text-align:left;">📊 Chama Admin Dashboard</h2><p style="margin:6px 0;color:#64748b;">Live summary calculated from the member and contract records currently hardcoded in this index.</p></div>
+    <div><h2 style="margin:0;color:#075985;text-align:left;">💼 COMPLETE FINANCIAL DASHBOARD</h2><p style="margin:6px 0;color:#64748b;">Full financial control centre — live summary, advanced analytics, member performance, portfolio health and exportable reports from the records currently published in this index.</p></div>
     <button type="button" onclick="ffRefreshAdminDashboard()" style="padding:10px 14px;border:0;border-radius:8px;background:#075985;color:#fff;font-weight:700;cursor:pointer;">↻ Refresh summary</button>
   </div>
   <div id="ffAdminMetricCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:16px;">
     <div style="padding:15px;background:#fff;border:1px solid #dbeafe;border-radius:10px;color:#64748b;">Loading dashboard…</div>
   </div>
-  <section id="ffAdminFinancialPosition" aria-label="Additional financial position details" style="margin-top:16px;padding:15px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;">
+  <div id="ffFinancialDashboardNav" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px;">
+    <button type="button" onclick="ffShowFinancialPanel('ffAdvancedControlDashboard')" style="padding:13px 12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">📈 Advanced Analytics</button>
+    <button type="button" onclick="ffShowFinancialPanel('ffAdminCommunityDashboard')" style="padding:13px 12px;border:0;border-radius:10px;background:#075985;color:#fff;font-weight:700;cursor:pointer;">🎂 Community & MGR</button>
+    <button type="button" onclick="ffShowFinancialPanel('ffAdminFinancialPosition')" style="padding:13px 12px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-weight:700;cursor:pointer;">💼 Financial Breakdown</button>
+    <button type="button" onclick="ffShowFinancialPanel('ffAdminActionsPanel')" style="padding:13px 12px;border:0;border-radius:10px;background:#9a3412;color:#fff;font-weight:700;cursor:pointer;">🔔 Admin Alerts & Reports</button>
+  </div>
+  <p style="margin:8px 2px 0;color:#64748b;font-size:12px;">Choose a section above to open it. Only the selected section is displayed; use its Close button to return to this menu.</p>
+  <section id="ffAdvancedControlDashboard" hidden aria-label="Advanced Chama financial tracking" style="margin-top:18px;padding:18px;background:#fff;border:1px solid #cbd5e1;border-top:5px solid #0f766e;border-radius:14px;box-shadow:0 3px 12px rgba(15,23,42,.05);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;color:#134e4a;text-align:left;font-size:21px;">📈 Advanced Financial Control Centre</h3><p style="margin:5px 0;color:#64748b;font-size:13px;">Member-level analytics from the published index. This is a read-only analysis layer; it does not create, edit or verify payments.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" onclick="ffShowFinancialPanel(null)" style="padding:9px 12px;border:0;border-radius:8px;background:#64748b;color:white;font-weight:700;cursor:pointer;">✕ Close</button><button type="button" onclick="ffAdvancedRefresh()" style="padding:9px 12px;border:0;border-radius:8px;background:#0f766e;color:white;font-weight:700;cursor:pointer;">↻ Recalculate</button><button type="button" onclick="ffAdvancedExport()" style="padding:9px 12px;border:0;border-radius:8px;background:#14532d;color:white;font-weight:700;cursor:pointer;">⬇ Export analytics CSV</button></div>
+    </div>
+    <div id="ffAdvancedMetrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:15px;"><div style="padding:13px;color:#64748b;">Calculating financial indicators…</div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px;margin-top:15px;">
+      <div style="padding:14px;border:1px solid #dbeafe;border-radius:11px;background:#f8fafc;"><h4 style="margin:0 0 10px;text-align:left;color:#075985;">🏆 Top 10 members by recorded savings</h4><div id="ffAdvancedTopSavers" style="font-size:13px;color:#475569;">Preparing ranking…</div></div>
+      <div style="padding:14px;border:1px solid #dbeafe;border-radius:11px;background:#f8fafc;"><h4 style="margin:0 0 10px;text-align:left;color:#075985;">🧭 Portfolio health indicators</h4><div id="ffAdvancedHealth" style="font-size:13px;color:#475569;line-height:1.8;">Preparing indicators…</div></div>
+    </div>
+    <div style="margin-top:16px;padding:14px;border:1px solid #e2e8f0;border-radius:11px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h4 style="margin:0;color:#075985;text-align:left;">👥 Member financial performance register</h4><span id="ffAdvancedCount" style="font-size:12px;color:#64748b;"></span></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin:12px 0;"><input id="ffAdvancedSearch" type="search" placeholder="Search member name…" oninput="ffAdvancedRenderTable()" style="flex:1;min-width:190px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;"><select id="ffAdvancedSort" onchange="ffAdvancedRenderTable()" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;"><option value="savings">Sort: Highest savings</option><option value="name">Sort: Member name</option><option value="monthly">Sort: Monthly entries total</option><option value="loans">Sort: Loan count</option><option value="contracts">Sort: Contract count</option></select></div>
+      <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;min-width:760px;font-size:12px;"><thead><tr style="background:#e2e8f0;color:#0f172a;"><th style="padding:9px;text-align:left;">Member</th><th style="padding:9px;text-align:right;">Savings snapshot</th><th style="padding:9px;text-align:right;">Monthly entries*</th><th style="padding:9px;text-align:center;">Contracts</th><th style="padding:9px;text-align:center;">Contract status</th><th style="padding:9px;text-align:center;">Loans</th><th style="padding:9px;text-align:right;">Registration fee balance</th></tr></thead><tbody id="ffAdvancedMemberRows"><tr><td colspan="7" style="padding:14px;text-align:center;color:#64748b;">Preparing member records…</td></tr></tbody></table></div>
+      <p style="font-size:11px;color:#64748b;margin:9px 0 0;">* Monthly entries are summed from each member’s existing <code>monthly</code> array. If an entry has no date, it is not assigned to a month or year. Savings are the existing member savings fields, not a reconstructed bank balance.</p>
+    </div>
+    <div style="margin-top:13px;padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;color:#78350f;font-size:12px;line-height:1.6;"><b>Accounting boundary:</b> This dashboard analyses the data already published in this HTML file and available browser registers. It does not claim M-Pesa/bank reconciliation, cash-on-hand, or a complete dated cashbook. For a true cash position, every receipt and payment needs a dated, uniquely referenced transaction record.</div>
+  </section>
+  <section id="ffAdminCommunityDashboard" hidden aria-label="Birthday and merry-go-round dashboard" style="margin-top:16px;padding:15px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><h3 style="margin:0;color:#075985;text-align:left;">🎂 Community & Merry-Go-Round Tracker</h3><p style="margin:5px 0 0;color:#64748b;font-size:12px;">Read-only overview from the existing birthday and merry-go-round registers. No payments or balances are created or changed.</p></div><div style="display:flex;align-items:center;gap:10px;"><span id="ffAdminCommunityUpdated" style="font-size:11px;color:#64748b;">Preparing figures…</span><button type="button" onclick="ffShowFinancialPanel(null)" style="padding:8px 11px;border:0;border-radius:8px;background:#64748b;color:#fff;font-weight:700;cursor:pointer;">✕ Close</button></div></div>
+    <div id="ffAdminCommunityCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:13px;"><div style="padding:12px;color:#64748b;">Loading community records…</div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px;">
+      <div style="padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"><b style="color:#075985;">🎉 Upcoming birthdays — next 30 days</b><div id="ffAdminUpcomingBirthdays" style="margin-top:8px;color:#475569;font-size:13px;line-height:1.7;">Loading birthday register…</div></div>
+      <div style="padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"><b style="color:#075985;">🔄 Merry-go-round collection overview</b><div id="ffAdminMGROverview" style="margin-top:8px;color:#475569;font-size:13px;line-height:1.7;">Loading existing MGR records…</div></div>
+    </div>
+  </section>
+  <section id="ffAdminFinancialPosition" hidden aria-label="Additional financial position details" style="margin-top:16px;padding:15px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
       <div><h3 style="margin:0;color:#075985;text-align:left;">💼 Financial Position — Additional Breakdown</h3><p style="margin:5px 0 0;color:#64748b;font-size:12px;">Live figures from the existing loan, penalty and welfare registers. Savings, loans issued and total interest remain in the existing summary cards above.</p></div>
-      <span id="ffAdminFinancialPositionUpdated" style="font-size:11px;color:#64748b;">Preparing figures…</span>
+      <div style="display:flex;align-items:center;gap:10px;"><span id="ffAdminFinancialPositionUpdated" style="font-size:11px;color:#64748b;">Preparing figures…</span><button type="button" onclick="ffShowFinancialPanel(null)" style="padding:8px 11px;border:0;border-radius:8px;background:#64748b;color:#fff;font-weight:700;cursor:pointer;">✕ Close</button></div>
     </div>
     <div id="ffAdminFinancialPositionCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:13px;"><div style="padding:12px;color:#64748b;">Loading financial details…</div></div>
     <p style="margin:11px 0 0;color:#64748b;font-size:11px;line-height:1.5;">Loan repayments and balances follow the same accounting method as the existing loan summaries. Penalties and welfare payouts are shown separately and are not added to member savings. These are hardcoded/browser records, not a bank or M-Pesa reconciliation.</p>
   </section>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
+  <div id="ffAdminActionsPanel" hidden style="margin-top:16px;padding:15px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button type="button" onclick="ffShowFinancialPanel(null)" style="padding:8px 11px;border:0;border-radius:8px;background:#64748b;color:#fff;font-weight:700;cursor:pointer;">✕ Close</button></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:0;">
     <div style="padding:15px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;"><h3 style="margin:0 0 10px;color:#075985;text-align:left;">🔔 Admin attention list</h3><div id="ffAdminAttentionList" style="color:#475569;line-height:1.6;">Preparing alerts…</div></div>
     <div style="padding:15px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;"><h3 style="margin:0 0 10px;color:#075985;text-align:left;">📤 Quick reports</h3><p style="margin:0 0 12px;color:#64748b;">Exports are snapshots of the records currently stored in this HTML index. They do not create or verify payments.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" onclick="ffExportDashboardMembers()" style="padding:9px 12px;border:0;border-radius:7px;background:#166534;color:#fff;font-weight:700;cursor:pointer;">⬇ Member summary CSV</button><button type="button" onclick="ffExportDashboardContracts()" style="padding:9px 12px;border:0;border-radius:7px;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer;">⬇ Contract register CSV</button><button type="button" onclick="ffExportFinancialSnapshot()" style="padding:9px 12px;border:0;border-radius:7px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer;">⬇ Financial snapshot CSV</button></div></div>
   </div>
-
+  </div>
   <div id="ffAdminRegistrationFeesPanel" hidden style="margin-top:18px;padding:18px;background:#fff;border:1px solid #c4b5fd;border-top:5px solid #7c3aed;border-radius:12px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <div><h3 style="margin:0;color:#6d28d9;text-align:left;">💳 Registration Fees Report</h3><p style="margin:5px 0;color:#64748b;font-size:13px;">Payment status is read from each member's Contract Submission Register in this published index. This report does not create or verify payments.</p></div>
@@ -15092,16 +15127,19 @@ const members = {
         member: "SHAMIM ISIJI",
         type: "Membership Contract Renewal",
         participation: "Savings Only (No Merry-Go-Round)",
-        feeCategory: "Previously paid registration fee — 2027 renewal exempt",
-        contractFee: 0,
+        feeCategory: "2027 contract renewal fee — KSh 200 PAID on 31 December 2026",
+        contractFee: 200,
         registrationFeePaid: true,
+        registrationFeeAmountPaid: 200,
+        registrationFeeBalance: 0,
+        feePaidDate: "31 December 2026",
         signatureName: "SHAMIM ISIJI",
         signedAt: "10 November 2026 at 15:40 (EAT)",
         signedAtISO: "2026-11-10T15:40:00+03:00",
         adminStatus: "Approved / Active",
         startDate: "2027-01-01",
         expiryDate: "2027-12-31",
-        adminNotes: "Approved by Admin on 10 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. Previously paid registration fee recorded; 2027 renewal exempt. Savings Only plan; no Merry-Go-Round participation or payouts.",
+        adminNotes: "Approved by Admin on 10 November 2026. Contract is approved and active for the 2027 membership year, effective 1 January 2027 to 31 December 2027. KSh 200 contract renewal fee received and marked PAID on 31 December 2026; balance KSh 0. Savings Only plan; no Merry-Go-Round participation or payouts.",
         createdAt: "2026-11-10T15:40:00+03:00",
         approvedAt: "2026-11-10T15:40:00+03:00",
         version: 2
@@ -27066,7 +27104,17 @@ async function downloadIndividualSavingsReportsPDF() {
             dashboard.style.setProperty('opacity','1','important');
             dashboard.style.setProperty('width','100%','important');
             dashboard.style.setProperty('max-width','100%','important');
+            dashboard.style.setProperty('height','auto','important');
+            dashboard.style.setProperty('max-height','none','important');
+            dashboard.style.setProperty('overflow','visible','important');
+            // Explicitly reveal the full dashboard content in this selected view.
+            // Keep the registration-fee panel hidden because it has its own menu item.
+            ['ffAdminMetricCards','ffAdvancedControlDashboard','ffAdminCommunityDashboard','ffAdminFinancialPosition','ffAdminAttentionList'].forEach(id=>{
+              const el=document.getElementById(id);
+              if(el){el.hidden=false;el.removeAttribute('hidden');el.style.setProperty('display',id==='ffAdminMetricCards'?'grid':'block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');el.style.setProperty('height','auto','important');el.style.setProperty('max-height','none','important');}
+            });
             if(typeof window.ffRefreshAdminDashboard==='function')window.ffRefreshAdminDashboard();
+            if(typeof window.ffAdvancedRefresh==='function')window.ffAdvancedRefresh();
           }else{
             pane.insertAdjacentHTML('beforeend','<p style="color:#b91c1c;font-weight:700;">The Complete Financial Dashboard could not be found. Please refresh the page or republish the latest index.html.</p>');
           }
@@ -28161,6 +28209,32 @@ async function downloadIndividualSavingsReportsPDF() {
   function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');}
   function download(name,content){const blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function card(label,value,detail){return `<div style="padding:15px;background:#fff;border:1px solid #dbeafe;border-radius:10px;min-height:92px;"><div style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.04em;">${esc(label)}</div><div style="font-size:25px;color:#0f172a;font-weight:800;margin:7px 0;">${esc(value)}</div><div style="font-size:12px;color:#64748b;">${esc(detail)}</div></div>`;}
+  window.ffShowFinancialPanel=function(panelId){
+    const ids=['ffAdvancedControlDashboard','ffAdminCommunityDashboard','ffAdminFinancialPosition','ffAdminActionsPanel'];
+    const nav=byId('ffFinancialDashboardNav');
+    const hint=nav&&nav.nextElementSibling;
+    // Use explicit display styles as well as the hidden attribute: some site-wide
+    // CSS rules can override the browser's default [hidden] presentation.
+    ids.forEach(id=>{
+      const el=byId(id);
+      if(!el)return;
+      const isSelected=Boolean(panelId)&&id===panelId;
+      el.hidden=!isSelected;
+      el.style.setProperty('display',isSelected?'block':'none','important');
+      el.setAttribute('aria-hidden',isSelected?'false':'true');
+    });
+    const isViewing=ids.includes(panelId);
+    if(nav){nav.hidden=isViewing;nav.style.setProperty('display',isViewing?'none':'grid','important');}
+    if(hint){hint.hidden=isViewing;hint.style.setProperty('display',isViewing?'none':'block','important');}
+    if(isViewing){
+      const selected=byId(panelId);
+      if(selected)selected.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  };
+  // Start with every detail panel closed; the summary and four section buttons stay visible.
+  ['ffAdvancedControlDashboard','ffAdminCommunityDashboard','ffAdminFinancialPosition','ffAdminActionsPanel'].forEach(id=>{
+    const el=byId(id);if(el){el.hidden=true;el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true');}
+  });
   window.ffRefreshAdminDashboard=function(){
     const list=rows(),contracts=allContracts(list),loans=allLoans(list);
     const active=list.filter(x=>contracts.some(c=>String(c.member).toLowerCase()===x.name.toLowerCase()&&/approved|active/i.test(String(c.adminStatus||c.status||''))&&!/not approved|unapproved|rejected/i.test(String(c.adminStatus||c.status||''))));
@@ -28189,6 +28263,38 @@ async function downloadIndividualSavingsReportsPDF() {
       card('Welfare pending review',welfarePending,'Awaiting a final decision'),
       card('Welfare approved / rejected',welfareApproved+' / '+welfareRejected,'Final application decisions')
     ].join('');
+    // Community metrics are read-only snapshots from the existing registers.
+    try{
+      const birthday=typeof window.FFBirthdayDashboardSummary==='function'?window.FFBirthdayDashboardSummary():null;
+      const mgr=typeof window.ffMGRDashboardSummary==='function'?window.ffMGRDashboardSummary():null;
+      const community=byId('ffAdminCommunityCards');
+      const bdayMoney=n=>'KSh '+Number(n||0).toLocaleString('en-KE');
+      if(community){
+        const extra=[];
+        if(birthday){
+          extra.push(card('Birthday register members',birthday.total,'Confirmed birthday register entries'));
+          extra.push(card('Birthdays in next 30 days',birthday.upcomingCount,'Upcoming celebrations'));
+          extra.push(card('Birthdays this month',birthday.thisMonth,'Based on recorded dates of birth'));
+          extra.push(card('Birthday awards pending',birthday.pending,'Members without an award record'));
+        }
+        if(mgr){
+          extra.push(card('Weekly MGR rounds',mgr.weekly.rounds,'Existing weekly round records'));
+          extra.push(card('Monthly MGR rounds',mgr.monthly.rounds,'Existing monthly round records'));
+          extra.push(card('Weekly MGR contributions',bdayMoney(mgr.weekly.received),'Recorded contributions only'));
+          extra.push(card('Monthly MGR contributions',bdayMoney(mgr.monthly.received),'Recorded contributions only'));
+        }
+        community.innerHTML=extra.length?extra.join(''):'<p style="color:#64748b">Birthday and merry-go-round registers are not currently available.</p>';
+      }
+      const birthdayList=byId('ffAdminUpcomingBirthdays');
+      if(birthdayList){
+        birthdayList.innerHTML=birthday?(birthday.upcoming.length?'<ul style="margin:0;padding-left:20px">'+birthday.upcoming.map(x=>'<li><b>'+esc(x.name)+'</b> — '+esc(x.date.toLocaleDateString('en-GB'))+' ('+(x.days===0?'Today':x.days+' day'+(x.days===1?'':'s'))+')</li>').join('')+'</ul>':'No recorded birthdays fall within the next 30 days.'):'Birthday register unavailable.';
+      }
+      const mgrBox=byId('ffAdminMGROverview');
+      if(mgrBox){
+        mgrBox.innerHTML=mgr?'<b>Weekly:</b> '+mgr.weekly.paid+' paid entries across '+mgr.weekly.rounds+' rounds; recorded contributions '+bdayMoney(mgr.weekly.received)+'; calculated outstanding '+bdayMoney(mgr.weekly.outstanding)+'.<br><b>Monthly:</b> '+mgr.monthly.paid+' paid entries across '+mgr.monthly.rounds+' rounds; recorded contributions '+bdayMoney(mgr.monthly.received)+'; calculated outstanding '+bdayMoney(mgr.monthly.outstanding)+'.<p style="font-size:11px;color:#64748b;margin:8px 0 0">Outstanding figures are register-based estimates from the existing round records; this dashboard does not post transactions or alter balances.</p>':'Merry-go-round register unavailable.';
+      }
+      const stamp=byId('ffAdminCommunityUpdated');if(stamp)stamp.textContent='Read-only snapshot • '+new Date().toLocaleString('en-GB');
+    }catch(communityError){console.warn('Community dashboard summary unavailable:',communityError);}
     const alerts=[];
     if(pending.length)alerts.push(`<li><b>${pending.length}</b> contract(s) marked pending / awaiting review.</li>`);
     if(unpaid.length)alerts.push(`<li><b>${unpaid.length}</b> contract(s) have fees with no payment recorded and a balance outstanding.</li>`);
@@ -28196,6 +28302,7 @@ async function downloadIndividualSavingsReportsPDF() {
     if(loanPending)alerts.push(`<li><b>${loanPending}</b> loan application(s) appear pending in the hardcoded loan records.</li>`);
     if(welfarePending)alerts.push(`<li><b>${welfarePending}</b> welfare application(s) are awaiting Admin review.</li>`);
     if(expiry.length)alerts.push(`<li><b>${expiry.length}</b> contract(s) expire within 60 days: ${expiry.map(c=>esc(c.member)+' ('+esc(c.expiryDate)+')').join('; ')}.</li>`);
+    try{const b=window.FFBirthdayDashboardSummary?.();if(b&&b.upcomingCount)alerts.push(`<li><b>${b.upcomingCount}</b> member birthday(s) are coming up in the next 30 days.</li>`);}catch(e){}
     const attention=byId('ffAdminAttentionList');if(attention)attention.innerHTML=alerts.length?'<ul style="margin:0;padding-left:20px;">'+alerts.join('')+'</ul>':'<p style="margin:0;color:#166534;">No pending contract, fee, loan or 60-day expiry flags were found in the current hardcoded records.</p>';
   };
   window.ffExportDashboardMembers=function(){const list=rows();const data=[['Member','Phone','Savings snapshot (KSh)','Monthly deposit entries','Contract count','Loan count','Member note'],...list.map(x=>[x.name,x.member.phone||'',x.member.savings||0,Array.isArray(x.member.monthly)?x.member.monthly.length:0,Array.isArray(x.member.contracts)?x.member.contracts.length:0,Array.isArray(x.member.loans)?x.member.loans.length:0,x.member.note||''])];download('Future_Finders_Member_Summary.csv',csv(data));};
@@ -33635,6 +33742,22 @@ while(weeklyData.weekly?.[wd.value]?.payout && !weeklyData.weekly[wd.value].payo
  wd.value=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0')+'-'+String(next.getDate()).padStart(2,'0');
 }
 wp.value=wd.value;if(!mp.value)mp.value='2027-01-06';ffMGRArrangeWorkspace();ffMGRRenderWeekly();ffMGRRenderMonthly();ffMGRRenderWeeklyArchive();ffMGRRenderDataCentre();renderFFMGRPublishedAdminReceipts();ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();ffMGRShowTab('monthly');}
+window.ffMGRDashboardSummary=function(){
+ // Read persisted register JSON directly. Do not call load(), which performs legacy migrations and saves.
+ let d={weekly:{},monthly:{},payoutHistory:[]};
+ try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&typeof raw==='object')d=raw;}catch(readError){}
+ d.weekly=d.weekly&&typeof d.weekly==='object'?d.weekly:{};d.monthly=d.monthly&&typeof d.monthly==='object'?d.monthly:{};
+ const summarize=type=>{
+  let rounds=0,paid=0,received=0,expected=0;
+  Object.entries(d[type]||{}).forEach(([cycle,r])=>{
+   rounds++;const participants=type==='weekly'?WEEKLY:(Array.isArray(r.participants)?r.participants:MONTHLY_PARTICIPANTS);
+   expected+=participants.length*(type==='weekly'?300:750);
+   Object.values(r.contributions||{}).forEach(c=>{if(c&&c.paidAt){paid++;received+=Number(c.amount||(type==='weekly'?300:750));}});
+  });
+  return {rounds,paid,received,expected,outstanding:Math.max(0,expected-received)};
+ };
+ return {weekly:summarize('weekly'),monthly:summarize('monthly'),weeklySlots:WEEKLY.length,monthlySlots:MONTHLY_PARTICIPANTS.length};
+};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 document.addEventListener('DOMContentLoaded',function(){ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();}); ffMGRRenderPayoutLedger();ffMGRRefreshFinancials();
@@ -33663,7 +33786,7 @@ const seed=[
 {name:'Boaz Kokonya',date:'2003-09-10',phone:'',notes:'Date of birth added by Admin: 10 September 2003.'},
 {name:'Purity Momanyi',date:'2003-01-09',phone:'0103155480',notes:'Birthday fund contribution: KSh 400 received via M-Pesa on 30 December 2026.',contributed:400,contributionDate:'2026-12-30',contributionRef:'',contributionHistory:[{id:'receipt-purity-momanyi-2026-12-30-400',amount:400,date:'2026-12-30',method:'M-Pesa',ref:'',recordedAt:'2026-12-30T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'}]},
 {name:'Jacky Nyarangi',date:'2007-02-12',phone:'0790206224',notes:''},{name:'Joel Egesa',date:'2002-02-24',phone:'0768039551',notes:''},
-{name:'Shamim Isiji',date:'2004-03-02',phone:'0725979420',notes:''},{name:'Bernard Nyatuka',date:'2008-04-20',phone:'0788927292',notes:'Birthday fund contributions: KSh 200 plus an additional KSh 100 received on 25 December 2026 via M-Pesa (total KSh 300).',contributed:300,contributionDate:'2026-12-25',contributionRef:'',contributionHistory:[{id:'receipt-benard-nyatuka-2026-12-25-200',amount:200,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'},{id:'receipt-benard-nyatuka-2026-12-25-100',amount:100,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T13:00:00.000+03:00',source:'Hardcoded additional payment from Admin instruction'}]},
+{name:'Shamim Isiji',date:'2004-03-02',phone:'0725979420',notes:'Birthday fund contribution: KSh 500 received on 31 December 2026.',contributed:500,contributionDate:'2026-12-31',contributionRef:'',contributionHistory:[{id:'receipt-shamim-isiji-2026-12-31-500',amount:500,date:'2026-12-31',method:'M-Pesa',ref:'',recordedAt:'2026-12-31T16:59:00.000+03:00',source:'Hardcoded from Admin payment instruction'}]},{name:'Bernard Nyatuka',date:'2008-04-20',phone:'0788927292',notes:'Birthday fund contributions: KSh 200 plus an additional KSh 100 received on 25 December 2026 via M-Pesa (total KSh 300).',contributed:300,contributionDate:'2026-12-25',contributionRef:'',contributionHistory:[{id:'receipt-benard-nyatuka-2026-12-25-200',amount:200,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'},{id:'receipt-benard-nyatuka-2026-12-25-100',amount:100,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T13:00:00.000+03:00',source:'Hardcoded additional payment from Admin instruction'}]},
 
 {name:'Japheth Muli',date:'2002-05-17',phone:'0746989737',notes:''},{name:'Shalik Shiverenge',date:'2003-05-25',phone:'0746277086',notes:'Date of birth added by Admin: 25 May 2003. Phone number matched to the approved member contract FFC-2026-5326358.'},{name:'Faith Kwamboka',date:'1997-05-22',month:4,phone:'0706918919',notes:'Date of birth confirmed by Admin: 22 May 1997. Phone number matched to the member record for Faith Mokogi, confirmed by Admin.'},
 {name:'Edinah Nancy',date:'2003-07-25',phone:'0717684177',notes:'Matched to member record listed as Edinah Nancy.'},
@@ -33938,6 +34061,20 @@ window.FFBirthdayAPI={
  getRegistrationRef:m=>{const raw=String(m.id||m.name);let h=0;for(let i=0;i<raw.length;i++)h=(h*31+raw.charCodeAt(i))>>>0;return 'FF-BDAY-REG-'+String(h%100000).padStart(5,'0');},
  downloadLetter:async m=>{if(!window.jspdf?.jsPDF){alert('PDF service is unavailable. Refresh while connected to the internet.');return;}const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});await ffBirthdayAddPdfBrand(doc,'BIRTHDAY AWARDS & SUPPORT — REGISTRATION CONFIRMATION');const share=contributionShare(),monthly=share*4,ref=window.FFBirthdayAPI.getRegistrationRef(m),a=data.awards.find(x=>x.memberId===m.id);doc.setDrawColor(185,145,55);doc.setLineWidth(.8);doc.roundedRect(8,31,194,244,3,3,'S');doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(18,48,74);doc.text('REGISTRATION CONFIRMATION LETTER',105,43,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(35,45,55);const paragraphs=[['Issue date',new Date().toLocaleDateString('en-GB')],['Registration reference',ref],['Member full name',m.name],['Date of birth',fmt(m.date)],['Registration status','Registered in the Future Finders Chama Birthday Awards & Support programme'],['Birthday award amount','KSh 5,000'],['Transaction charge','KSh 50'],['Total amount to be raised','KSh 5,050'],['Current weekly contribution','KSh '+share.toLocaleString('en-KE')],['Four-week monthly target','KSh '+monthly.toLocaleString('en-KE')],['Current contribution status',contributionBalance(m)===0?'Weekly target met for the current week':'Outstanding this week: KSh '+contributionBalance(m).toLocaleString('en-KE')],['Lifetime contributions','KSh '+contributed(m).toLocaleString('en-KE')],['Award payment status',a?'Paid / recorded: KSh '+Number(a.amount||0).toLocaleString('en-KE')+' on '+fmt(a.date)+' · Ref: '+(a.ref||'Not supplied'):'Not yet recorded']];let y=57;paragraphs.forEach(([k,v])=>{doc.setFont('helvetica','bold');doc.text(k+':',16,y);doc.setFont('helvetica','normal');const split=doc.splitTextToSize(String(v),120);doc.text(split,77,y);y+=Math.max(8,split.length*5+2);});y+=4;doc.setFont('helvetica','bold');doc.text('PROGRAMME GUIDELINES',16,y);y+=7;doc.setFont('helvetica','normal');const rules='Contributions are pooled and shared equally among registered birthday members. The weekly contribution is recalculated automatically whenever the number of registered members changes. The four-week monthly target is four times the current weekly share. Members may contribute extra amounts at any time. Payment records and balances are based on the entries currently recorded in the Chama birthday register.';doc.text(doc.splitTextToSize(rules,174),16,y);y+=30;doc.setFont('helvetica','italic');doc.text('This letter confirms registration in the programme; it is not proof that the birthday award has already been paid.',16,y,{maxWidth:174});y+=15;const signers=[['Faith Kwamboka','Chairperson'],['Boniface Kaiser Chelluget','Founder & Chief Administrator'],['Claudia Moraa','Head of Welfare & Member Relations']];const x=[16,78,140],lineW=54;signers.forEach((v,i)=>{doc.setDrawColor(70,80,90);doc.line(x[i],y+7,x[i]+lineW,y+7);doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.text(v[0],x[i]+lineW/2,y+12,{align:'center',maxWidth:lineW});doc.setFont('helvetica','normal');doc.setFontSize(6.8);doc.text(v[1],x[i]+lineW/2,y+17,{align:'center',maxWidth:lineW});doc.setFont('helvetica','italic');doc.setFontSize(6.5);doc.text('System-generated signature',x[i]+lineW/2,y+22,{align:'center',maxWidth:lineW});});doc.save('Future_Finders_Birthday_Registration_'+String(m.name).replace(/[^a-z0-9]+/gi,'_')+'.pdf');},
  downloadPaymentReceipt:async(m,index)=>{const p=ffBirthdayPayments(m)[index];if(!p)return;if(!window.jspdf?.jsPDF){alert('PDF service is unavailable. Refresh while connected to the internet.');return;}const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});await ffBirthdayAddPdfBrand(doc,'BIRTHDAY CONTRIBUTION PAYMENT RECEIPT');const ref=p.ref||('FF-BDAY-RCPT-'+String(m.id).replace(/[^a-z0-9]/gi,'').slice(-8)+'-'+String(index+1).padStart(3,'0'));doc.setDrawColor(185,145,55);doc.roundedRect(12,38,186,145,4,4,'S');doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('PAYMENT RECEIPT',105,55,{align:'center'});doc.setFontSize(11);doc.text('Receipt reference: '+ref,22,72);doc.setFont('helvetica','normal');[['Member',m.name],['Date paid',fmt(p.date)],['Amount received','KSh '+Number(p.amount||0).toLocaleString('en-KE')],['Payment reference',p.ref||'Not provided'],['Current weekly target','KSh '+contributionShare().toLocaleString('en-KE')],['Recorded on',p.recordedAt?new Date(p.recordedAt).toLocaleString('en-GB'):'Not recorded']].forEach((v,i)=>{doc.setFont('helvetica','bold');doc.text(v[0]+':',22,88+i*12);doc.setFont('helvetica','normal');doc.text(String(v[1]),78,88+i*12);});doc.setFont('helvetica','italic');doc.text('Thank you for supporting Future Finders Chama Birthday Awards.',22,166);ffBirthdayAddSignatures(doc,205);doc.save('Birthday_Contribution_Receipt_'+String(m.name).replace(/[^a-z0-9]+/gi,'_')+'_'+(index+1)+'.pdf');}
+};
+window.FFBirthdayDashboardSummary=function(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const upcoming=[];let thisMonth=0,known=0;
+  data.members.forEach(m=>{
+    const d=parseDate(m.date);if(!d)return;known++;
+    if(d.getMonth()===today.getMonth())thisMonth++;
+    let next=new Date(today.getFullYear(),d.getMonth(),d.getDate());next.setHours(0,0,0,0);
+    if(next<today)next.setFullYear(next.getFullYear()+1);
+    const days=Math.round((next-today)/86400000);
+    if(days<=30)upcoming.push({name:m.name,date:next,days});
+  });
+  upcoming.sort((a,b)=>a.days-b.days||a.name.localeCompare(b.name));
+  return {total:data.members.length,known,upcoming:upcoming.slice(0,8),upcomingCount:upcoming.length,thisMonth,awarded:new Set(data.awards.map(a=>a.memberId)).size,pending:Math.max(0,data.members.length-new Set(data.awards.map(a=>a.memberId)).size)};
 };
 save();
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',render,{once:true});}else{render();}
@@ -34906,6 +35043,52 @@ window.ffWelfareSupportDownloadShamimReceipt=function(){
     const panel=byId('ffMGRFinancePanel');
     if(panel&&!panel.hidden&&panel.style.display!=='none')try{showFinance();}catch(err){console.error(err);}
   });
+})();
+</script>
+
+<script id="ff-advanced-financial-control-centre-v1">
+(function(){
+  const $=id=>document.getElementById(id);
+  const money=n=>'KSh '+(Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let cached=[];
+  function collect(){
+    const source=(typeof members==='object'&&members)?members:{};
+    return Object.entries(source).map(([name,m])=>{
+      m=m&&typeof m==='object'?m:{};
+      const contracts=Array.isArray(m.contracts)?m.contracts:[];
+      const loans=Array.isArray(m.loans)?m.loans:[];
+      const monthly=Array.isArray(m.monthly)?m.monthly:[];
+      const monthlyTotal=monthly.reduce((a,v)=>a+(typeof v==='number'?Math.max(0,v):Math.max(0,Number(v&&typeof v==='object'?(v.amount??v.paid??v.value):0)||0)),0);
+      const feeBalance=contracts.reduce((a,c)=>a+Math.max(0,Number(c.registrationFeeBalance??c.feeBalance??(Number(c.contractFee||0)-Number(c.registrationFeeAmountPaid??c.feeAmountPaid??c.amountPaid??0)))||0),0);
+      const status=contracts.some(c=>/approved|active/i.test(String(c.adminStatus||c.status||''))&&!/rejected|not approved/i.test(String(c.adminStatus||c.status||'')))?'Active':contracts.length?'Review':'No contract';
+      return {name, savings:Math.max(0,Number(m.savings)||0),monthlyTotal,monthlyCount:monthly.length,contracts:contracts.length,status,loans:loans.length,feeBalance};
+    });
+  }
+  function metric(label,value,detail){return `<div style="padding:13px;border:1px solid #dbeafe;border-radius:10px;background:#f8fafc;"><div style="font-size:11px;color:#64748b;font-weight:800;text-transform:uppercase;">${esc(label)}</div><div style="font-size:22px;color:#0f172a;font-weight:850;margin:6px 0;">${esc(value)}</div><div style="font-size:11px;color:#64748b;">${esc(detail)}</div></div>`;}
+  function renderTable(){
+    const host=$('ffAdvancedMemberRows');if(!host)return;
+    const q=String($('ffAdvancedSearch')?.value||'').trim().toLowerCase();
+    const sort=$('ffAdvancedSort')?.value||'savings';
+    let data=cached.filter(x=>x.name.toLowerCase().includes(q));
+    data.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='monthly'?b.monthlyTotal-a.monthlyTotal:sort==='loans'?b.loans-a.loans:sort==='contracts'?b.contracts-a.contracts:b.savings-a.savings);
+    $('ffAdvancedCount').textContent=data.length+' of '+cached.length+' member records';
+    host.innerHTML=data.length?data.map(x=>`<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;text-align:left;font-weight:700;">${esc(x.name)}</td><td style="padding:9px;text-align:right;white-space:nowrap;">${money(x.savings)}</td><td style="padding:9px;text-align:right;white-space:nowrap;">${money(x.monthlyTotal)} <span style="color:#64748b;">(${x.monthlyCount})</span></td><td style="padding:9px;text-align:center;">${x.contracts}</td><td style="padding:9px;text-align:center;"><span style="padding:3px 7px;border-radius:20px;background:${x.status==='Active'?'#dcfce7':'#f1f5f9'};color:${x.status==='Active'?'#166534':'#475569'};font-weight:700;">${x.status}</span></td><td style="padding:9px;text-align:center;">${x.loans}</td><td style="padding:9px;text-align:right;white-space:nowrap;">${money(x.feeBalance)}</td></tr>`).join(''):'<tr><td colspan="7" style="padding:16px;text-align:center;color:#64748b;">No matching member records.</td></tr>';
+  }
+  function render(){
+    cached=collect();
+    const n=cached.length, savings=cached.reduce((a,x)=>a+x.savings,0), monthly=cached.reduce((a,x)=>a+x.monthlyTotal,0), active=cached.filter(x=>x.status==='Active').length, fees=cached.reduce((a,x)=>a+x.feeBalance,0), loans=cached.reduce((a,x)=>a+x.loans,0), contracts=cached.reduce((a,x)=>a+x.contracts,0);
+    const avg=n?savings/n:0, noSavings=cached.filter(x=>x.savings<=0).length, noContract=cached.filter(x=>!x.contracts).length;
+    const metrics=$('ffAdvancedMetrics');if(metrics)metrics.innerHTML=[metric('Member accounts',n,'Published member objects'),metric('Savings snapshot',money(savings),'Sum of member.savings fields'),metric('Average savings/member',money(avg),'Snapshot divided by member count'),metric('Monthly array total',money(monthly),'Undated monthly-array entries'),metric('Active contract holders',active,contracts+' contract records'),metric('Registration fee balances',money(fees),'Computed from contract fee fields'),metric('Loan records',loans,'Loan entries attached to members'),metric('Members with zero savings',noSavings,'Savings field currently zero or empty')].join('');
+    const top=$('ffAdvancedTopSavers');if(top){const leaders=[...cached].sort((a,b)=>b.savings-a.savings).slice(0,10);const max=Math.max(1,...leaders.map(x=>x.savings));top.innerHTML=leaders.length?leaders.map((x,i)=>`<div style="margin:9px 0;"><div style="display:flex;justify-content:space-between;gap:8px;"><b>${i+1}. ${esc(x.name)}</b><b>${money(x.savings)}</b></div><div style="height:8px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin-top:4px;"><div style="height:8px;width:${Math.max(0,Math.min(100,x.savings/max*100))}%;background:#0f766e;border-radius:8px;"></div></div></div>`).join(''):'No member records available.';}
+    const health=$('ffAdvancedHealth');if(health)health.innerHTML=`<div>Active contract coverage: <b>${n?Math.round(active/n*100):0}%</b> (${active}/${n})</div><div>Members without a contract record: <b>${noContract}</b></div><div>Members with zero savings snapshot: <b>${noSavings}</b></div><div>Total registration fee balance found: <b>${money(fees)}</b></div><div>Average recorded savings: <b>${money(avg)}</b></div><div>Member records with loan entries: <b>${cached.filter(x=>x.loans>0).length}</b></div><p style="margin:8px 0 0;color:#64748b;font-size:11px;">Coverage ratios describe published fields only; they are not proof of payment compliance.</p>`;
+    renderTable();
+  }
+  window.ffAdvancedRefresh=render;
+  window.ffAdvancedRenderTable=renderTable;
+  window.ffAdvancedExport=function(){const data=[['Member','Savings snapshot KSh','Monthly array total KSh','Monthly entries count','Contract count','Contract status','Loan count','Registration fee balance KSh'],...cached.map(x=>[x.name,x.savings,x.monthlyTotal,x.monthlyCount,x.contracts,x.status,x.loans,x.feeBalance])];const csv=data.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Future_Finders_Advanced_Financial_Analytics.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+  const old=window.ffRefreshAdminDashboard;window.ffRefreshAdminDashboard=function(){if(typeof old==='function')old();render();};
 })();
 </script>
 </body>
