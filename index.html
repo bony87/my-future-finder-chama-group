@@ -16130,33 +16130,39 @@ const members = {
     occupation: "Student",
     comm: "WhatsApp",
     applicationReference: "FFC-APP-07819272",
-    category: "Category A (Weekly)",
-    participation: "Weekly merry-go-round plus monthly chama",
-    participationPlan: "Weekly merry-go-round plus monthly chama",
-    registrationFee: "Outstanding — KSh 400 unpaid; no M-Pesa confirmation provided",
-    registrationFeeAmount: 400,
-    mpesaCode: "",
+    category: "Category C (Other - Savings Only)",
+    participation: "Savings Only",
+    participationPlan: "Savings only",
+    registrationFee: "PAID — KSh 200 received via M-Pesa on 1 January 2027; balance KSh 0",
+    registrationFeeAmount: 200,
+    registrationFeeAmountPaid: 200,
+    registrationFeeBalance: 0,
+    registrationFeePaidAt: "1 January 2027",
+    registrationFeePaymentMethod: "M-Pesa",
+    registrationFeePaymentStatus: "Paid in Full",
+    mpesaCode: "Not supplied",
     savings: 0,
     monthly: [],
-    note: "New member account created and activated on 18 December 2026. Participation plan: weekly merry-go-round plus monthly chama. Membership contract FFC-2026-781927 approved and active from 18 December 2026 through 31 December 2027. The KSh 400 registration fee stated on application FFC-APP-07819272 remains fully outstanding and unpaid. The application lists KSh 50 as initial savings, but no savings deposit is recorded; current savings balance is KSh 0.",
+    note: "Membership contract FFC-2026-781927 approved and active from 18 December 2026 through 31 December 2027. Member participation plan changed to Savings Only. Applicable registration fee is KSh 200, paid in full via M-Pesa on 1 January 2027. Registration fee balance is KSh 0. No savings deposit has been recorded; current savings balance is KSh 0.",
     applicationStatus: "Approved / Active",
     contracts: [{
       id: "FFC-2026-781927",
       member: "RUTH ANYANZWA",
       type: "New Membership Contract",
-      participation: "Weekly merry-go-round plus monthly chama",
-      feeCategory: "Registration fee outstanding — KSh 400 unpaid",
-      contractFee: 400,
-      registrationFeePaid: false,
-      registrationFeeAmountPaid: 0,
-      registrationFeeBalance: 400,
+      participation: "Savings Only",
+      feeCategory: "PAID IN FULL — KSh 200 received via M-Pesa on 1 January 2027; balance KSh 0",
+      contractFee: 200,
+      registrationFeePaid: true,
+      registrationFeeAmountPaid: 200,
+      registrationFeeBalance: 0,
+      registrationFeePaymentHistory: [{amount:200,date:"2027-01-01",method:"M-Pesa",reference:"Not supplied"}],
       signatureName: "RUTH ANYANZWA — electronic registration record",
       signedAt: "18 December 2026 (EAT) — registration application timestamp; contract approved by Admin",
       signedAtISO: "2026-12-18T18:41:00+03:00",
       adminStatus: "Approved / Active",
       startDate: "2026-12-18",
       expiryDate: "2027-12-31",
-      adminNotes: "Approved by Admin on 18 December 2026. New membership account and contract activated from 18 December 2026 through 31 December 2027. Participation plan is weekly merry-go-round plus monthly chama. The KSh 400 registration fee declared on application FFC-APP-07819272 remains fully outstanding and unpaid; no M-Pesa confirmation or payment has been recorded. The application states KSh 50 initial savings, but no savings deposit has been recorded, so current savings balance remains KSh 0.",
+      adminNotes: "Approved by Admin on 18 December 2026. Member participation plan updated to Savings Only. Applicable registration fee is KSh 200 and was paid in full via M-Pesa on 1 January 2027. Registration fee balance is KSh 0. M-Pesa confirmation code was not supplied. No savings deposit has been recorded, so current savings balance remains KSh 0.",
       createdAt: "2026-12-18T18:41:00+03:00",
       approvedAt: "2026-12-18T18:41:00+03:00",
       version: 1
@@ -32981,7 +32987,23 @@ const FF_MGR_LEDGER = [
     "deleted": false,
     "recordType": "payout",
     "scheme": "weekly"
-  }
+  },
+  {
+    "id": "FFC-MGR-C-W-20270103-VANESSAMUHONJA",
+    "member": "Vannessa",
+    "receiptName": "Vanessa Muhonja",
+    "cycle": "2027-01-03",
+    "category": "Weekly Merry-Go-Round",
+    "amount": 300,
+    "fine": 0,
+    "total": 300,
+    "receivedAt": "2027-01-01T12:00:00+03:00",
+    "method": "M-Pesa",
+    "paymentMethod": "M-Pesa",
+    "status": "PAID — PAYMENT ACKNOWLEDGED",
+    "recordType": "contribution",
+    "scheme": "weekly"
+  },
 ];
 const FF_MGR_PUBLISHED_RECEIPTS = FF_MGR_LEDGER.filter(x=>x.recordType==='contribution'&&x.scheme==='weekly').map(({recordType,scheme,...x})=>x);
 const FF_MGR_PUBLISHED_MONTHLY_RECEIPTS = FF_MGR_LEDGER.filter(x=>x.recordType==='contribution'&&x.scheme==='monthly').map(({recordType,scheme,...x})=>x);
@@ -33947,7 +33969,7 @@ const seed=[
 
 {name:'Japheth Muli',date:'2002-05-17',phone:'0746989737',notes:''},{name:'Shalik Shiverenge',date:'2003-05-25',phone:'0746277086',notes:'Date of birth added by Admin: 25 May 2003. Phone number matched to the approved member contract FFC-2026-5326358.'},{name:'Faith Kwamboka',date:'1997-05-22',month:4,phone:'0706918919',notes:'Date of birth confirmed by Admin: 22 May 1997. Phone number matched to the member record for Faith Mokogi, confirmed by Admin.'},
 {name:'Edinah Nancy',date:'2003-07-25',phone:'0717684177',notes:'Matched to member record listed as Edinah Nancy.'},
-{name:'Vannessa Muhonja',date:'2000-07-29',phone:'0795473438',notes:'Date of birth added by Admin: 29 July 2000.'},
+{name:'Vanessa Muhonja',date:'2000-07-29',phone:'0795473438',notes:'Date of birth added by Admin: 29 July 2000. Birthday contribution: KSh 500 received via M-Pesa on 1 January 2027.',contributed:500,contributionDate:'2027-01-01',contributionRef:'',contributionHistory:[{id:'receipt-vanessa-muhonja-2027-01-01-500',amount:500,date:'2027-01-01',method:'M-Pesa',ref:'',recordedAt:'2027-01-01T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'}]},
 {name:'Kepha Momanyi',date:'2002-09-08',phone:'0759237482',notes:'Phone number matched to the confirmed member record.'},{name:'Lilian Kerubo',date:'2007-09-15',phone:'0796476808',notes:''},{name:'Canzedena Onyango',date:'2005-09-20',phone:'0716031999',notes:'Member record spells surname Anyango; phone matched by unique first name.'},{name:'Claudia Moraa',date:'2007-09-20',phone:'0741520782',notes:'Birthday fund contribution: KSh 800 received on 23 December 2026.',contributed:800,contributionDate:'2026-12-23',contributionRef:'',contributionHistory:[{id:'receipt-claudia-moraa-2026-12-23-800',amount:800,date:'2026-12-23',ref:'',recordedAt:'2026-12-23T12:00:00.000Z',source:'Hardcoded from Admin payment instruction'}]},
 {name:'Teleza Ayilo',date:'1999-10-07',month:9,phone:'0113456032',notes:'Date of birth updated by Admin: 7 October 1999.'},{name:'Hilda Odero',date:'2003-10-12',phone:'0795341320',notes:''},{name:'Simba Kamash 🦁',date:'2003-10-27',phone:'0798577851',notes:'Birthday fund contribution: KSh 400 received on 23 December 2026.',contributed:400,contributionDate:'2026-12-23',contributionRef:'',contributionHistory:[{id:'receipt-simba-kamash-2026-12-23-400',amount:400,date:'2026-12-23',ref:'',recordedAt:'2026-12-23T12:00:00.000Z',source:'Hardcoded from Admin payment instruction'}]},{name:'Devis Mokaya',date:'2005-10-07',phone:'0717708098',notes:'Birthday fund contribution: KSh 200 received on 25 December 2026 via M-Pesa.',contributed:200,contributionDate:'2026-12-25',contributionRef:'',contributionHistory:[{id:'receipt-devis-mokaya-2026-12-25-200',amount:200,date:'2026-12-25',method:'M-Pesa',ref:'',recordedAt:'2026-12-25T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'}]},
 {name:'Nelly Karimi',date:'2000-11-19',phone:'0757905172',notes:''},{name:'Boniface Chelluget',date:'2002-12-01',phone:'0713953004',notes:'Birthday savings receipt hardcoded by Admin: KSh 800 received on 18 December 2026.' ,contributed:800,contributionDate:'2026-12-18',contributionRef:'',contributionHistory:[{id:'receipt-boniface-2026-12-18-800',amount:800,date:'2026-12-18',ref:'',recordedAt:'2026-12-18T00:00:00.000Z',source:'Hardcoded from official uploaded receipt'}]},
@@ -34115,7 +34137,11 @@ function read(){
    return x;
  }}catch(e){}return {members:seed.filter(m=>String(m.date||'').trim()!=='').map((m,i)=>({...m,id:'seed-'+i})),awards:[]};
 }
-let data=read();if(!Number.isFinite(Number(data.targetPerAward)))data.targetPerAward=5000;data.targetPerAward=5000;
+let data=read();
+// Permanent Admin payment: Vanessa Muhonja — KSh 500 birthday contribution via M-Pesa, 1 January 2027.
+const vanessaBirthday=data.members.find(m=>String(m.name||'').trim().toLowerCase()==='vanessa muhonja'||String(m.name||'').trim().toLowerCase()==='vannessa muhonja');
+if(vanessaBirthday){vanessaBirthday.name='Vanessa Muhonja';vanessaBirthday.contributionHistory=Array.isArray(vanessaBirthday.contributionHistory)?vanessaBirthday.contributionHistory.filter(p=>p.id!=='receipt-vanessa-muhonja-2027-01-01-500'):[];vanessaBirthday.contributionHistory.push({id:'receipt-vanessa-muhonja-2027-01-01-500',amount:500,date:'2027-01-01',method:'M-Pesa',ref:'',recordedAt:'2027-01-01T12:00:00.000+03:00',source:'Hardcoded from Admin payment instruction'});vanessaBirthday.contributed=vanessaBirthday.contributionHistory.reduce((n,p)=>n+Number(p.amount||0),0);vanessaBirthday.contributionDate='2027-01-01';vanessaBirthday.contributionRef='';vanessaBirthday.notes='Birthday contribution: KSh 500 received via M-Pesa on 1 January 2027.';}
+if(!Number.isFinite(Number(data.targetPerAward)))data.targetPerAward=5000;data.targetPerAward=5000;
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 // Persist the cleaned register immediately so duplicate rows do not return on refresh.
 save();
@@ -34128,6 +34154,23 @@ function status(id){return data.awards.some(a=>a.memberId===id)?'Awarded':'Pendi
 function stats(){let awarded=data.awards.length,amount=data.awards.reduce((n,a)=>n+(Number(a.amount)||0),0);return {count:data.members.length,awarded,pending:Math.max(0,data.members.length-new Set(data.awards.map(a=>a.memberId)).size),amount};}
 function monthOf(m){if(m.date){const d=parseDate(m.date);if(d)return d.getMonth();}if(Number.isInteger(m.month))return m.month;const n=String(m.notes||'').toLowerCase();const months=['january','february','march','april','may','june','july','august','september','october','november','december'];return months.findIndex(x=>n.includes(x));}
 const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+// Ensure every birthday member has a stable unique ID. Receipt and payment actions
+// use this ID; without it, undefined IDs can resolve to the first member (e.g. Teleza).
+// Repair missing AND duplicate IDs before any table buttons or receipt actions are rendered.
+// A duplicate ID makes find(id) return the first member in the array, which can download
+// another person's receipt (for example, Vanessa's button opening Teleza's statement).
+const ffBirthdayUsedIds=new Set();
+const ffBirthdayIdBase=name=>'ff-birthday-'+String(name||'member').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+data.members.forEach(m=>{
+ const current=String(m.id||'').trim();
+ if(!current || ffBirthdayUsedIds.has(current)){
+  const base=ffBirthdayIdBase(m.name);
+  let candidate=base,n=2;
+  while(ffBirthdayUsedIds.has(candidate))candidate=base+'-'+n++;
+  m.id=candidate;
+ }
+ ffBirthdayUsedIds.add(String(m.id));
+});
 function orderedMembers(){return data.members.slice().sort((a,b)=>{const ma=monthOf(a),mb=monthOf(b);if(ma!==mb)return (ma<0?99:ma)-(mb<0?99:mb);const day=m=>m.date?(parseDate(m.date)?.getDate()||99):Number((String(m.notes||'').match(/(\d{1,2})\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)/i)||[])[1]||99);return day(a)-day(b)||a.name.localeCompare(b.name);});}
 const FF_BIRTHDAY_AWARD_AMOUNT=5000;const FF_BIRTHDAY_GENERAL_TRANSACTION_FEE=50;function birthdayTransactionFee(){return FF_BIRTHDAY_GENERAL_TRANSACTION_FEE;}function contributionTarget(){return FF_BIRTHDAY_AWARD_AMOUNT+birthdayTransactionFee();}
 function exactContributionShare(){return 200;}
@@ -34146,7 +34189,7 @@ function renderContributions(){const sum=document.getElementById('ffBirthdayCont
 window.ffBirthdayUndoPayment=function(id,index){const m=data.members.find(x=>x.id===id);if(!m||!Array.isArray(m.contributionHistory)||!m.contributionHistory[index])return;const p=m.contributionHistory[index];if(!confirm('Undo this recorded payment for '+m.name+'?\\nAmount: KSh '+Number(p.amount||0).toLocaleString('en-KE')+'\\nDate: '+(p.date||'—')+'\\nReference: '+(p.ref||'—')+'\\n\\nThis will remove only this transaction and recalculate the member total and balances.'))return;m.contributed=Math.max(0,contributed(m)-Number(p.amount||0));m.contributionHistory.splice(index,1);const latest=m.contributionHistory[m.contributionHistory.length-1];m.contributionDate=latest?.date||'';m.contributionRef=latest?.ref||'';save();render();if(typeof window.ffBirthdayAdminViewMember==='function'){const modal=document.getElementById('ffBirthdayAdminProfileModal');if(modal&&modal.style.display==='block')window.ffBirthdayAdminViewMember(id);}alert('Payment successfully undone. The totals and balances have been updated.');};
 window.ffBirthdayUndoLastPayment=function(id){const m=data.members.find(x=>x.id===id);if(!m)return;const payments=ffBirthdayPayments(m);if(!payments.length)return alert('There are no payments to undo.');window.ffBirthdayUndoPayment(id,payments.length-1);};
 window.ffBirthdayRecordContribution=function(id){const m=data.members.find(x=>x.id===id);if(!m)return;const amount=prompt('Weekly birthday saving received from '+m.name+' (KSh). Minimum weekly target: '+contributionShare()+'. You may record a higher or extra deposit.',''+contributionShare());if(amount===null)return;const n=Number(amount);if(!Number.isFinite(n)||n<=0)return alert('Enter a valid amount greater than zero.');const ref=prompt('Payment reference (optional):','')||'';const date=new Date().toISOString().slice(0,10);if(!Array.isArray(m.contributionHistory))m.contributionHistory=[];m.contributionHistory.push({amount:n,date,ref:ref.trim(),recordedAt:new Date().toISOString()});m.contributed=contributed(m)+n;m.contributionDate=date;m.contributionRef=ref.trim();save();render();};
-window.ffBirthdayDownloadMemberReceipt=async function(id){const m=data.members.find(x=>x.id===id);if(!m)return;if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF service is not available. Refresh the website while connected to the internet.');return;}const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});await ffBirthdayAddPdfBrand(doc,'INDIVIDUAL BIRTHDAY SAVINGS STATEMENT & RECEIPT');const share=contributionShare(),monthlyTarget=share*4,payments=ffBirthdayPayments(m).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));doc.setDrawColor(25,91,75);doc.setLineWidth(.7);doc.roundedRect(8,31,194,68,3,3,'S');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('MEMBER SAVINGS DETAILS',14,40);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Member: '+m.name,14,49);doc.text('Phone: '+(m.phone||'Not recorded'),14,56);doc.text('Date of birth: '+fmt(m.date),14,63);doc.text('Receipt generated: '+new Date().toLocaleDateString('en-GB'),14,70);doc.text('Weekly saving target: KSh '+share.toLocaleString('en-KE'),110,49);doc.text('Monthly minimum (4 weeks): KSh '+monthlyTarget.toLocaleString('en-KE'),110,56);doc.text('Total savings recorded: KSh '+contributed(m).toLocaleString('en-KE'),110,63);doc.text('Saved this week: KSh '+ffBirthdayWeekPaid(m).toLocaleString('en-KE'),110,70);doc.text('Saved this month: KSh '+ffBirthdayMonthPaid(m).toLocaleString('en-KE'),110,77);doc.setFont('helvetica','bold');doc.text('PAYMENT HISTORY',14,110);doc.autoTable({startY:115,head:[['#','Payment date','Amount (KSh)','Payment reference']],body:payments.length?payments.map((p,i)=>[String(i+1),fmt(p.date),Number(p.amount||0).toLocaleString('en-KE'),p.ref||'—']):[['—','No payments recorded yet','—','—']],styles:{fontSize:8,cellPadding:3},headStyles:{fillColor:[23,75,56]},theme:'grid',margin:{left:12,right:12}});let y=(doc.lastAutoTable?.finalY||125)+12;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('Weekly minimum: KSh '+share.toLocaleString('en-KE')+'  |  Monthly minimum: KSh '+monthlyTarget.toLocaleString('en-KE'),14,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Members may save more than the weekly minimum or make additional deposits at any time. The weekly target is recalculated automatically when the number of registered birthday members changes.',14,y+7,{maxWidth:180});ffBirthdayAddSignatures(doc,y+20);doc.save('Future_Finders_Birthday_Savings_Receipt_'+m.name.replace(/[^a-z0-9]+/gi,'_')+'.pdf');};
+window.ffBirthdayDownloadMemberReceipt=async function(id){const matches=data.members.filter(x=>String(x.id)===String(id));if(matches.length!==1){alert('Receipt not generated: this member ID is missing or duplicated. Refresh the page and try again.');return;}const m=matches[0];if(!m)return;if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF service is not available. Refresh the website while connected to the internet.');return;}const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});await ffBirthdayAddPdfBrand(doc,'INDIVIDUAL BIRTHDAY SAVINGS STATEMENT & RECEIPT');const share=contributionShare(),monthlyTarget=share*4,payments=ffBirthdayPayments(m).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));doc.setDrawColor(25,91,75);doc.setLineWidth(.7);doc.roundedRect(8,31,194,68,3,3,'S');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('MEMBER SAVINGS DETAILS',14,40);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Member: '+m.name,14,49);doc.text('Phone: '+(m.phone||'Not recorded'),14,56);doc.text('Date of birth: '+fmt(m.date),14,63);doc.text('Receipt generated: '+new Date().toLocaleDateString('en-GB'),14,70);doc.text('Weekly saving target: KSh '+share.toLocaleString('en-KE'),110,49);doc.text('Monthly minimum (4 weeks): KSh '+monthlyTarget.toLocaleString('en-KE'),110,56);doc.text('Total savings recorded: KSh '+contributed(m).toLocaleString('en-KE'),110,63);doc.text('Saved this week: KSh '+ffBirthdayWeekPaid(m).toLocaleString('en-KE'),110,70);doc.text('Saved this month: KSh '+ffBirthdayMonthPaid(m).toLocaleString('en-KE'),110,77);doc.setFont('helvetica','bold');doc.text('PAYMENT HISTORY',14,110);doc.autoTable({startY:115,head:[['#','Payment date','Amount (KSh)','Payment reference']],body:payments.length?payments.map((p,i)=>[String(i+1),fmt(p.date),Number(p.amount||0).toLocaleString('en-KE'),p.ref||'—']):[['—','No payments recorded yet','—','—']],styles:{fontSize:8,cellPadding:3},headStyles:{fillColor:[23,75,56]},theme:'grid',margin:{left:12,right:12}});let y=(doc.lastAutoTable?.finalY||125)+12;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('Weekly minimum: KSh '+share.toLocaleString('en-KE')+'  |  Monthly minimum: KSh '+monthlyTarget.toLocaleString('en-KE'),14,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Members may save more than the weekly minimum or make additional deposits at any time. The weekly target is recalculated automatically when the number of registered birthday members changes.',14,y+7,{maxWidth:180});ffBirthdayAddSignatures(doc,y+20);doc.save('Future_Finders_Birthday_Savings_Receipt_'+m.name.replace(/[^a-z0-9]+/gi,'_')+'.pdf');};
 function render(){let rows=document.getElementById('ffBirthdayRegisterRows');if(!rows)return;const ordered=orderedMembers();let html='',idx=0;monthNames.forEach((month,mi)=>{const group=ordered.filter(m=>monthOf(m)===mi);html+=`<tr style="background:#ede9fe;color:#581c87;"><td colspan="8" style="padding:10px;font-weight:900;letter-spacing:1px;">🎂 ${month} <span style="font-weight:600;font-size:11px;">(${group.length} member${group.length===1?'':'s'})</span></td></tr>`;group.forEach(m=>{idx++;html+=`<tr style="border-bottom:1px solid #f3e8ff;background:${idx%2?'#fff':'#fdfaff'}"><td style="padding:9px;">${idx}</td><td style="padding:9px;font-weight:800;color:#581c87;">${esc(m.name)}</td><td style="padding:9px;">${esc(m.phone||'Not recorded')}</td><td style="padding:9px;">${fmt(m.date)}${m.notes?`<div style="font-size:10px;color:#b45309;">${esc(m.notes)}</div>`:''}</td><td style="padding:9px;font-weight:800;color:#166534;">${ageDetails(m.date).age}</td><td style="padding:9px;">${nextBirthday(m.date)}</td><td style="padding:9px;">${status(m.id)}</td><td style="padding:9px;white-space:nowrap;"><button onclick="ffBirthdayOpenAward('${esc(m.id)}')">🏆 Award</button> <button onclick="ffBirthdayEditMember('${esc(m.id)}')">Edit</button></td></tr>`;});});rows.innerHTML=html;
 const monthly=document.getElementById('ffBirthdayMonthlyCards');
 if(monthly){
