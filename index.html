@@ -10170,6 +10170,15 @@ function openIndividualContributionTable(year){
     const months=document.createElement('div');months.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;';
     monthIndexes.forEach(i=>{const card=document.createElement('div');card.style.cssText='padding:12px 10px;border-radius:10px;background:#f5f9fb;border:1px solid #e1eaf0;';const l=document.createElement('div');l.textContent=headers[i]||'Month';l.style.cssText='font-size:11px;color:#64748b;font-weight:700;';const v=document.createElement('div');v.textContent=money(values[i]);v.style.cssText='font-weight:800;color:#164e63;margin-top:5px;';card.append(l,v);months.appendChild(card);});
     if(months.children.length)profile.appendChild(months);
+    const reportAction=document.createElement('div');
+    reportAction.style.cssText='display:flex;justify-content:center;margin:16px 0 8px;';
+    const reportButton=document.createElement('button');
+    reportButton.type='button';
+    reportButton.textContent='📄 Download '+year+' Progress Report';
+    reportButton.style.cssText='padding:12px 18px;border:0;border-radius:9px;background:#123d73;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(18,61,115,.18);';
+    reportButton.addEventListener('click',()=>window.downloadMemberSavingsProgressPDF(row,year));
+    reportAction.appendChild(reportButton);
+    profile.appendChild(reportAction);
     const note=document.createElement('p');note.textContent='This profile is a read-only view of the published hardcoded records. To change a contribution, update the relevant hardcoded table in the HTML and republish the website.';note.style.cssText='font-size:12px;color:#64748b;margin:16px 0 0;';profile.appendChild(note);
   });
   controls.append(select,view);panel.append(intro,controls,profile);host.appendChild(panel);
@@ -10683,10 +10692,23 @@ GRAND TOTAL
       if(savedCell) savedCell.textContent=ffMoney(saved2027);
       if(rewardCell) rewardCell.textContent=ffMoney(reward);
       if(statusCell){
-        if(contributions>=1500) statusCell.textContent="🟢 YOU ARE ELIGIBLE";
-        else if(contributions>=1000) statusCell.textContent="🟡 YOU ARE PARTIALLY ELIGIBLE";
-        else if(contributions>0) statusCell.textContent="🔴 YOU ARE NOT ELIGIBLE";
-        else statusCell.textContent="⚪ NO SAVINGS YET";
+        let statusText="";
+        if(contributions>=1500) statusText="🟢 YOU ARE ELIGIBLE";
+        else if(contributions>=1000) statusText="🟡 YOU ARE PARTIALLY ELIGIBLE";
+        else if(contributions>0) statusText="🔴 YOU ARE NOT ELIGIBLE";
+        else statusText="⚪ NO SAVINGS YET";
+        statusCell.innerHTML="";
+        const statusLabel=document.createElement("div");
+        statusLabel.textContent=statusText;
+        statusLabel.style.cssText="font-weight:800;line-height:1.4;margin-bottom:7px;";
+        statusCell.appendChild(statusLabel);
+        const reportBtn=document.createElement("button");
+        reportBtn.type="button";
+        reportBtn.textContent="📄 Download Progress Report";
+        reportBtn.title="Download this member's branded 2027 savings progress report";
+        reportBtn.style.cssText="display:inline-block;background:linear-gradient(135deg,#123d73,#1769aa);color:#fff;border:0;border-radius:7px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:normal;min-width:150px;box-shadow:0 2px 6px rgba(18,61,115,.2);";
+        reportBtn.onclick=()=>window.download2027MemberProgressPDF(row);
+        statusCell.appendChild(reportBtn);
       }
       if(name.toUpperCase().replace(/\s+/g," ")!=="BONIFACE CHELLUGET"){
         prior2025Total+=prior2025; openingTotal+=retained2026; contributionTotal+=contributions;
@@ -10698,6 +10720,126 @@ GRAND TOTAL
     set("grandTotal_2027",grand); set("savedTotal_2027",savedTotal); set("rewardTotal_2027",rewardTotal);
     set("summaryPrior2025_2027",prior2025Total); set("summaryOpening2027",openingTotal); set("summaryOpeningCombined2027",prior2025Total+openingTotal); set("summaryContributions2027",contributionTotal);
     set("summaryGrand2027",grand); set("summarySaved2027",savedTotal); set("summaryReward2027",rewardTotal);
+  };
+
+  // Branded, individual member progress report. This reads the existing
+  // table only; it does not create or alter any financial records.
+  window.download2027MemberProgressPDF = async function(row){
+    if(!row || !window.jspdf || !window.jspdf.jsPDF){
+      alert("The PDF service is not ready. Please refresh the page and try again.");
+      return;
+    }
+    calculate2027();
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
+    const name=(row.cells[0]?.textContent||"Member").trim().replace(/\s+/g," ");
+    const inputs=row.querySelectorAll("input[type='number']");
+    const money=n=>"KSh "+Math.round(Number(n)||0).toLocaleString("en-KE");
+    const prior=Number(String(row.cells[1]?.textContent||"0").replace(/[^0-9.-]/g,""))||0;
+    const retained=Math.max(0,Number(inputs[0]?.value)||0);
+    const opening=prior+retained;
+    const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const monthValues=months.map((m,i)=>({month:m,amount:Math.max(0,Number(inputs[i+1]?.value)||0)}));
+    const contributions=monthValues.reduce((a,b)=>a+b.amount,0);
+    const active=monthValues.filter(x=>x.amount>0).length;
+    let rewardRate=0;
+    if(contributions>=1500 && active>=10) rewardRate=.75;
+    else if(contributions>=1500 && active>=6) rewardRate=.70;
+    else if(contributions>=1000) rewardRate=.30;
+    const reward=Math.round(contributions*rewardRate);
+    const net=contributions-reward;
+    const closing=opening+net;
+    let status="NO SAVINGS YET",statusColor=[100,116,139],encouragement="Every strong savings journey begins with a first step. Start when you are ready, stay consistent and remember that the Chama grows stronger when we grow together.";
+    if(contributions>=1500){status="ELIGIBLE";statusColor=[22,130,75];encouragement="Excellent commitment! Your consistent participation is helping build a stronger financial future. Keep up the good work and continue growing with Future Finders.";}
+    else if(contributions>=1000){status="PARTIALLY ELIGIBLE";statusColor=[180,120,15];encouragement="You are making meaningful progress. Keep building on the effort you have already made; every contribution brings you closer to your goals. Consistency is the key to growth.";}
+    else if(contributions>0){status="NOT YET ELIGIBLE";statusColor=[185,55,55];encouragement="Thank you for taking a step towards your savings goals. Do not be discouraged by the current position. With steady contributions and commitment, progress is possible.";}
+
+    const W=doc.internal.pageSize.getWidth(),M=16;
+    doc.setFillColor(13,49,99);doc.rect(0,0,W,43,"F");
+    doc.setFillColor(235,177,45);doc.rect(0,43,W,2,"F");
+    // Load the official logo when available; the report remains readable if offline.
+    const logoUrl="https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/FUTURE%20FINDERS%20LOGO.jpeg";
+    try{
+      const logo=await new Promise((resolve,reject)=>{
+        const img=new Image();img.crossOrigin="anonymous";
+        img.onload=()=>{try{const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);resolve(c.toDataURL("image/jpeg",.9));}catch(e){reject(e);}};
+        img.onerror=reject;img.src=logoUrl;
+      });
+      doc.addImage(logo,"JPEG",M,7,28,28);
+    }catch(e){}
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(16);
+    doc.text("FUTURE FINDERS CHAMA GROUP",W/2+10,15,{align:"center"});
+    doc.setFont("helvetica","normal");doc.setFontSize(9);
+    doc.text("OUR IDENTITY, OUR STRENGTH",W/2+10,22,{align:"center"});
+    doc.setFont("helvetica","bold");doc.setFontSize(11);
+    doc.text("2027 MEMBER SAVINGS PROGRESS REPORT",W/2+10,32,{align:"center"});
+
+    let y=56;
+    doc.setTextColor(13,49,99);doc.setFont("helvetica","bold");doc.setFontSize(15);
+    doc.text(name,W/2,y,{align:"center"});y+=7;
+    doc.setTextColor(100,116,139);doc.setFont("helvetica","normal");doc.setFontSize(8.5);
+    doc.text("PERSONAL CONTRIBUTION & SAVINGS STATEMENT",W/2,y,{align:"center"});y+=11;
+
+    doc.setFillColor(241,246,252);doc.setDrawColor(210,222,235);doc.roundedRect(M,y,W-2*M,31,3,3,"FD");
+    doc.setTextColor(71,85,105);doc.setFont("helvetica","bold");doc.setFontSize(8);
+    doc.text("CURRENT PAYMENT STATUS",M+5,y+8);
+    doc.setTextColor(...statusColor);doc.setFontSize(12);doc.text(status,W- M-5,y+9,{align:"right"});
+    doc.setTextColor(30,41,59);doc.setFont("helvetica","normal");doc.setFontSize(8.5);
+    doc.text("2027 contributions recorded: "+money(contributions),M+5,y+19);
+    doc.text("Active contribution months: "+active+" of 12",W-M-5,y+19,{align:"right"});
+    y+=40;
+
+    doc.setTextColor(13,49,99);doc.setFont("helvetica","bold");doc.setFontSize(10.5);
+    doc.text("SAVINGS SUMMARY",M,y);y+=4;
+    const summary=[
+      ["2025 savings carried forward",money(prior)],
+      ["2026 retained savings",money(retained)],
+      ["2027 opening balance",money(opening)],
+      ["2027 contributions recorded",money(contributions)],
+      ["Reward back",money(reward)],
+      ["2027 savings after reward",money(net)],
+      ["Cumulative savings balance",money(closing)]
+    ];
+    doc.autoTable({startY:y,head:[["DESCRIPTION","AMOUNT (KSh)"]],body:summary,theme:"grid",
+      styles:{font:"helvetica",fontSize:9,cellPadding:3.2,textColor:[45,55,72],lineColor:[220,228,238]},
+      headStyles:{fillColor:[13,65,119],textColor:255,fontStyle:"bold"},
+      columnStyles:{1:{halign:"right",fontStyle:"bold"}},
+      alternateRowStyles:{fillColor:[247,250,253]},margin:{left:M,right:M}});
+    y=doc.lastAutoTable.finalY+10;
+    doc.setTextColor(13,49,99);doc.setFont("helvetica","bold");doc.setFontSize(10.5);
+    doc.text("MONTHLY CONTRIBUTION RECORD",M,y);y+=4;
+    doc.autoTable({startY:y,head:[["MONTH","AMOUNT (KSh)"]],body:monthValues.map(x=>[x.month,money(x.amount)]),
+      theme:"grid",styles:{font:"helvetica",fontSize:8.5,cellPadding:2.5,textColor:[45,55,72],lineColor:[220,228,238]},
+      headStyles:{fillColor:[13,65,119],textColor:255},columnStyles:{1:{halign:"right"}},
+      alternateRowStyles:{fillColor:[247,250,253]},margin:{left:M,right:M}});
+    y=doc.lastAutoTable.finalY+10;
+    if(y>245){doc.addPage();y=22;}
+    doc.setFillColor(255,248,225);doc.setDrawColor(235,198,105);doc.roundedRect(M,y,W-2*M,27,3,3,"FD");
+    doc.setTextColor(126,79,10);doc.setFont("helvetica","bold");doc.setFontSize(9);
+    doc.text("A NOTE OF ENCOURAGEMENT",M+5,y+7);
+    doc.setFont("helvetica","normal");doc.setFontSize(8.2);
+    doc.text(doc.splitTextToSize(encouragement,W-2*M-10),M+5,y+14);
+
+    y+=37;
+    if(y>265){doc.addPage();y=25;}
+    doc.setTextColor(13,49,99);doc.setFont("helvetica","bold");doc.setFontSize(9);
+    doc.text("LEADERSHIP ACKNOWLEDGEMENT",M,y);y+=8;
+    const gap=8,colW=(W-2*M-gap)/2;
+    [[M,"BONIFACE CHELLUGET","ADMINISTRATOR"],[M+colW+gap,"FAITH KWAMBOKA","CHAIRPERSON"]].forEach(([x,n,r])=>{
+      doc.setDrawColor(125,145,165);doc.line(x,y+9,x+colW,y+9);
+      doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(30,41,59);doc.text(n,x+colW/2,y+5,{align:"center"});
+      doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(71,85,105);doc.text(r,x+colW/2,y+14,{align:"center"});
+      doc.setFontSize(6.5);doc.text("Digitally issued acknowledgement",x+colW/2,y+19,{align:"center"});
+    });
+    y+=31;
+    doc.setTextColor(100,116,139);doc.setFont("helvetica","italic");doc.setFontSize(7);
+    doc.text("Generated automatically from the published 2027 savings table on "+new Date().toLocaleString("en-KE")+".",W/2,y,{align:"center"});
+    doc.text("This progress report is an informational statement, not a bank/M-Pesa receipt or proof of an individual transaction.",W/2,y+5,{align:"center",maxWidth:W-2*M});
+    doc.setDrawColor(220,228,238);doc.line(M,286,W-M,286);
+    doc.setFont("helvetica","bold");doc.setTextColor(13,49,99);doc.setFontSize(7.5);
+    doc.text("SAVE  |  SUPPORT  |  GROW  |  SUCCEED",W/2,291,{align:"center"});
+    const safeName=name.replace(/[^A-Za-z0-9_-]+/g,"_");
+    doc.save("Future_Finders_2027_Progress_Report_"+safeName+".pdf");
   };
 
   // Keep the carry-forward columns and all summaries live when prior-year
@@ -12556,6 +12698,17 @@ function calculate2026() {
         statusCell.style.backgroundColor = "#f8fafc";
         row.style.backgroundColor = "";
       }
+      // Always show the individual savings progress report action in the 2026 table.
+      if (statusCell && !statusCell.querySelector(".ff-2026-progress-report-btn")) {
+        const progressBtn = document.createElement("button");
+        progressBtn.type = "button";
+        progressBtn.className = "ff-2026-progress-report-btn";
+        progressBtn.textContent = "📄 Download Progress Report";
+        progressBtn.title = "Download this member's 2026 savings progress report";
+        progressBtn.style.cssText = "display:block;margin:9px auto 2px;background:#123d73;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:normal;min-width:175px;box-shadow:0 2px 6px rgba(18,61,115,.2);";
+        progressBtn.addEventListener("click", () => window.download2026MemberProgressPDF(row));
+        statusCell.appendChild(progressBtn);
+      }
     }
 
     // The six-member exclusion applies ONLY to the separate 2025 table.
@@ -12588,6 +12741,173 @@ function calculate2026() {
   if (typeof updateSavingsCard === "function") updateSavingsCard();
   if (typeof updateMembersCount === "function") updateMembersCount();
 }
+
+
+// Read-only individual savings progress PDF for the 2026 table and profile view.
+window.download2026MemberProgressPDF = function(row) {
+  return window.downloadMemberSavingsProgressPDF(row, "2026");
+};
+window.downloadMemberSavingsProgressPDF = async function(row, year) {
+  if (!row || !window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) {
+    alert("The PDF service is not ready. Please refresh the page and try again.");
+    return;
+  }
+  if (year === "2026" && typeof window.calculate2026 === "function") window.calculate2026();
+  const table = row.closest("table") || document.getElementById("table" + year);
+  const sourceRow = row.closest("tr") || row;
+  const name = (sourceRow.cells[0]?.textContent || "Member").trim().replace(/\s+/g, " ");
+  const headers = Array.from((table?.querySelectorAll("thead th") || []))
+    .map(th => (th.textContent || "").trim().replace(/\s+/g, " "));
+  const values = Array.from(sourceRow.cells).map((cell, i) => {
+    if (i === 0) return name;
+    const input = cell.querySelector("input");
+    if (input) return input.value;
+    const clone = cell.cloneNode(true);
+    clone.querySelectorAll("button,a,svg,.ff-2026-progress-report-btn").forEach(el => el.remove());
+    return (clone.textContent || "").replace(/\s+/g, " ").trim();
+  });
+  const cleanStatus = value => {
+    let s = String(value || "").replace(/\s+/g, " ").trim();
+    // Keep the meaningful status phrase and discard emoji/mojibake prefixes.
+    const phrase = s.match(/(YOU ARE\s+)?(FULLY ELIGIBLE|PARTIALLY ELIGIBLE|NOT ELIGIBLE|NO SAVINGS YET|PAID|UNPAID|PENDING)(?:\b.*)?/i);
+    if (phrase) return phrase[0].replace(/\s+/g, " ").trim().toUpperCase();
+    return s.replace(/[^A-Za-z0-9 ,()./-]/g, " ").replace(/\s+/g, " ").trim() || "Not recorded";
+  };
+  const money = value => {
+    const raw = String(value ?? "").replace(/,/g, "").replace(/[^0-9.-]/g, "");
+    const n = Number(raw);
+    return "KSh " + (Number.isFinite(n) ? n : 0).toLocaleString("en-KE", {minimumFractionDigits:2, maximumFractionDigits:2});
+  };
+  const isMonth = label => /^(JAN|FEB|MAR|APR|MAY|JUNE|JULY|AUG|SEPT|OCT|NOV|DEC)(\s|$)/i.test(label);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({orientation:"portrait", unit:"mm", format:"a4"});
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+  const logoUrl = "https://raw.githubusercontent.com/bony87/my-future-finder-chama-group/main/FUTURE%20FINDERS%20LOGO.jpeg";
+
+  // Render the official logo as a circular badge when the hosted image is available.
+  const loadCircularLogo = () => new Promise(resolve => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 320;
+        const ctx = canvas.getContext("2d");
+        ctx.save(); ctx.beginPath(); ctx.arc(160,160,156,0,Math.PI*2); ctx.clip();
+        const side = Math.min(img.naturalWidth, img.naturalHeight);
+        const sx = (img.naturalWidth-side)/2, sy = (img.naturalHeight-side)/2;
+        ctx.drawImage(img,sx,sy,side,side,4,4,312,312);
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(160,160,156,0,Math.PI*2);
+        ctx.lineWidth=8; ctx.strokeStyle="#e9b32d"; ctx.stroke();
+        resolve(canvas.toDataURL("image/png"));
+      } catch(e) { resolve(null); }
+    };
+    img.onerror = () => resolve(null);
+    img.src = logoUrl;
+  });
+
+  const logo = await loadCircularLogo();
+  // Branded header with a clear logo zone and no text collision.
+  doc.setFillColor(13,49,99); doc.rect(0,0,W,48,"F");
+  doc.setFillColor(235,177,45); doc.rect(0,48,W,2,"F");
+  if (logo) {
+    doc.addImage(logo,"PNG",13,7,34,34,undefined,"FAST");
+    doc.setDrawColor(235,177,45); doc.setLineWidth(0.6); doc.circle(30,24,17);
+  }
+  const titleX = logo ? 112 : W/2;
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(15);
+  doc.text("FUTURE FINDERS CHAMA GROUP", titleX, 17, {align:"center", maxWidth: logo ? 125 : W-24});
+  doc.setFont("helvetica","normal"); doc.setFontSize(9);
+  doc.text("INDIVIDUAL SAVINGS PROGRESS REPORT", titleX, 27, {align:"center"});
+  doc.setFontSize(8.5);
+  doc.text(year+" • Published Member Savings Record", titleX, 36, {align:"center"});
+
+  let y=62;
+  doc.setTextColor(13,49,99); doc.setFont("helvetica","bold"); doc.setFontSize(15);
+  doc.text(name, W/2, y, {align:"center", maxWidth:W-30}); y+=10;
+  doc.setDrawColor(235,177,45); doc.setLineWidth(0.8); doc.line(55,y,W-55,y); y+=8;
+
+  const summary = headers.map((label,i)=>({label,value:values[i],i}))
+    .filter(x=>x.i>0 && !isMonth(x.label));
+  const summaryRows = summary.map(x=>[
+    x.label,
+    /STATUS/i.test(x.label) ? cleanStatus(x.value) : money(x.value)
+  ]);
+  doc.autoTable({
+    startY:y, margin:{left:15,right:15,bottom:20},
+    head:[["SAVINGS SUMMARY","RECORDED VALUE"]],
+    body:summaryRows,
+    theme:"grid",
+    headStyles:{fillColor:[18,61,115],textColor:255,fontStyle:"bold",fontSize:9},
+    styles:{font:"helvetica",fontSize:8.5,cellPadding:{top:3.2,right:4,bottom:3.2,left:4},overflow:"linebreak",valign:"middle",textColor:[45,55,72],lineColor:[210,218,228],lineWidth:0.2},
+    columnStyles:{0:{cellWidth:93,fontStyle:"bold"},1:{cellWidth:87,halign:"right"}},
+    didParseCell:data=>{
+      if(data.section==="body" && /STATUS/i.test(String(data.row.raw?.[0]||""))) {
+        data.cell.styles.fontSize=8;
+        data.cell.styles.fontStyle="bold";
+        data.cell.styles.overflow="linebreak";
+        data.cell.styles.cellWidth=87;
+        data.cell.styles.minCellHeight=10;
+      }
+    }
+  });
+  y=doc.lastAutoTable.finalY+9;
+
+  const monthRows=headers.map((label,i)=>({label,value:values[i],i}))
+    .filter(x=>x.i>0 && isMonth(x.label));
+  if(monthRows.length){
+    if(y>245){doc.addPage();y=22;}
+    doc.autoTable({
+      startY:y, margin:{left:15,right:15,bottom:20},
+      head:[["MONTH","CONTRIBUTION"]],
+      body:monthRows.map(x=>[x.label,money(x.value)]),
+      theme:"striped",
+      headStyles:{fillColor:[8,127,140],textColor:255,fontStyle:"bold",fontSize:9},
+      styles:{font:"helvetica",fontSize:8.5,cellPadding:3,overflow:"linebreak",textColor:[45,55,72]},
+      columnStyles:{0:{cellWidth:93},1:{cellWidth:87,halign:"right"}}
+    });
+    y=doc.lastAutoTable.finalY+9;
+  }
+
+  // Encouragement panel.
+  if(y>225){doc.addPage();y=22;}
+  doc.setFillColor(240,247,250); doc.setDrawColor(215,226,235);
+  doc.roundedRect(15,y,W-30,25,3,3,"FD");
+  doc.setTextColor(35,65,80); doc.setFont("helvetica","bold"); doc.setFontSize(9);
+  doc.text("A NOTE TO OUR MEMBER",W/2,y+7,{align:"center"});
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.2);
+  const encouragement="Thank you for being part of Future Finders Chama Group. Keep building consistent savings habits—every contribution supports our shared progress.";
+  doc.text(doc.splitTextToSize(encouragement,W-42), W/2, y+14, {align:"center"});
+  y+=35;
+
+  // Leadership acknowledgement/signatory area, kept together on one page.
+  if(y>238){doc.addPage();y=22;}
+  doc.setTextColor(13,49,99); doc.setFont("helvetica","bold"); doc.setFontSize(9);
+  doc.text("OFFICIAL LEADERSHIP ACKNOWLEDGEMENT",W/2,y,{align:"center"}); y+=17;
+  const left=18, right=W/2+8, colW=78;
+  doc.setDrawColor(70,85,105); doc.setLineWidth(0.35);
+  // Stylized italic name treatments provide a clear typed signature appearance.
+  doc.setTextColor(25,48,82); doc.setFont("times","italic"); doc.setFontSize(17);
+  doc.text("Boniface Chelluget",left+2,y-3,{maxWidth:colW-4});
+  doc.text("Faith Kwamboka",right+2,y-3,{maxWidth:colW-4});
+  doc.setDrawColor(70,85,105); doc.setLineWidth(0.35);
+  doc.line(left,y+2,left+colW,y+2); doc.line(right,y+2,right+colW,y+2);
+  doc.setTextColor(30,41,59); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
+  doc.text("BONIFACE CHELLUGET",left,y+9);
+  doc.text("FAITH KWAMBOKA",right,y+9);
+  doc.setFont("helvetica","normal"); doc.setFontSize(8);
+  doc.text("Administrator",left,y+15);
+  doc.text("Chairperson",right,y+15);
+  doc.setFontSize(6.8); doc.setTextColor(100,116,139);
+  doc.text("Auto-generated typed digital signature",left,y+21,{maxWidth:colW});
+  doc.text("Auto-generated typed digital signature",right,y+21,{maxWidth:colW});
+
+  doc.setTextColor(100,116,139); doc.setFontSize(7.2);
+  doc.text("Read-only report generated from the published contribution table. This is not a bank or M-Pesa transaction receipt.", W/2, H-9, {align:"center", maxWidth:W-25});
+  const safe=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  doc.save("Future-Finders-"+year+"-Savings-Progress-"+safe+".pdf");
+};
 
 /* =========================
    AUTO RECALCULATE
